@@ -73,3 +73,224 @@ document.querySelectorAll('.sbook').forEach(function(b){b.classList.toggle('on',
 var h=document.querySelector('.bhint');if(h)h.hidden=!!id}
 s.addEventListener('click',function(e){var a=e.target.closest('.sbook');if(!a)return;e.preventDefault();open(a.dataset.bk);history.replaceState(null,'','#'+a.dataset.bk)});
 var h=location.hash.slice(1);if(h)open(h)})();
+
+/* ===== toggle de idioma com bandeiras (BR / US / ES) + shimmer ===== */
+(function(){
+var K='pith-lang';
+var FLAGS={
+  pt:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#009c3b"/><polygon points="12,3 22,12 12,21 2,12" fill="#ffdf00"/><circle cx="12" cy="12" r="4.6" fill="#002776"/><path d="M7.8 11.4c2.8-.9 5.9-.5 8.5 1.1" fill="none" stroke="#fff" stroke-width="1.15" stroke-linecap="round"/></svg>',
+  en:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#fff"/><path fill="#b22234" d="M0 0h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0zm0 4h24v2H0z"/><rect width="12" height="12" fill="#3c3b6e"/><g fill="#fff"><circle cx="3" cy="3" r=".9"/><circle cx="6.5" cy="3" r=".9"/><circle cx="10" cy="3" r=".9"/><circle cx="4.7" cy="6" r=".9"/><circle cx="8.2" cy="6" r=".9"/><circle cx="3" cy="9" r=".9"/><circle cx="6.5" cy="9" r=".9"/><circle cx="10" cy="9" r=".9"/></g></svg>',
+  es:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#aa151b"/><rect y="6" width="24" height="12" fill="#f1bf00"/><rect x="6.5" y="9.5" width="3.2" height="4.8" rx=".8" fill="#aa151b"/><rect x="7.4" y="10.6" width="1.4" height="2.4" fill="#f1bf00"/></svg>'
+};
+var TEXT={
+  'Início':{en:'Home',es:'Inicio'},
+  'Volumes':{en:'Volumes',es:'Volúmenes'},
+  'Livros':{en:'Books',es:'Libros'},
+  'Sobre':{en:'About',es:'Acerca'},
+  'Ver todos':{en:'See all',es:'Ver todos'},
+  'Na fila':{en:'Up next',es:'En cola'},
+  'Lucas Buarque · série Pith · © 2026':{en:'Lucas Buarque · Pith series · © 2026',es:'Lucas Buarque · serie Pith · © 2026'},
+  'Meu espaço':{en:'My space',es:'Mi espacio'},
+  'Fundador da IndiqAI':{en:'Founder of IndiqAI',es:'Fundador de IndiqAI'},
+  'Escrevo aqui o que aprendo construindo negócios com IA, em casos curtos com uma ação para aplicar na mesma semana.':{en:'I write here about what I learn building businesses with AI, in short cases with one action to apply the same week.',es:'Escribo aquí lo que aprendo construyendo negocios con IA, en casos breves con una acción para aplicar la misma semana.'},
+  'Negócios':{en:'Business',es:'Negocios'},
+  'IA aplicada':{en:'Applied AI',es:'IA aplicada'},
+  'Mestrando na UFRN':{en:'M.Sc. candidate at UFRN',es:'Maestrando en la UFRN'},
+  'Sobre mim':{en:'About me',es:'Sobre mí'},
+  'volumes':{en:'volumes',es:'volúmenes'},
+  'livros':{en:'books',es:'libros'},
+  'caso por semana':{en:'case per week',es:'caso por semana'},
+  'O miolo dos negócios, um caso por vez.':{en:'The core of business, one case at a time.',es:'La esencia de los negocios, un caso a la vez.'},
+  'Novo':{en:'New',es:'Nuevo'},
+  'O que aprendi com o livro':{en:'What I learned from the book',es:'Lo que aprendí del libro'},
+  'Multiplicar por 10 é mais fácil que dobrar':{en:'Growing 10x is easier than doubling',es:'Multiplicar por 10 es más fácil que duplicar'},
+  '10x é mais fácil que 2x · Dan Sullivan':{en:'10x Is Easier Than 2x · Dan Sullivan',es:'10x es más fácil que 2x · Dan Sullivan'},
+  'Estratégia':{en:'Strategy',es:'Estrategia'},
+  'Dobrar o negócio parece mais realista do que multiplicar por dez. O livro defende exatamente o contrário.':{en:'Doubling your business sounds more realistic than growing it tenfold. The book argues the exact opposite.',es:'Duplicar el negocio parece más realista que multiplicarlo por diez. El libro defiende exactamente lo contrario.'},
+  'Volumes anteriores':{en:'Previous volumes',es:'Volúmenes anteriores'},
+  'Estudo de 2006 · fidelização':{en:'2006 study · loyalty',es:'Estudio de 2006 · fidelización'},
+  'Quase o dobro terminou o cartão fidelidade':{en:'Nearly twice as many finished the loyalty card',es:'Casi el doble completó la tarjeta de fidelidad'},
+  'Com 2 selos de graça: 34% contra 19%.':{en:'With 2 free stamps: 34% vs. 19%.',es:'Con 2 sellos gratis: 34% frente a 19%.'},
+  'Fidelização':{en:'Loyalty',es:'Fidelización'},
+  'A ideia da Amazon que cabe numa planilha':{en:'The Amazon idea that fits in a spreadsheet',es:'La idea de Amazon que cabe en una hoja de cálculo'},
+  'Pense como a Amazon · John Rossman':{en:'Think Like Amazon · John Rossman',es:'Piensa como Amazon · John Rossman'},
+  'Gestão':{en:'Management',es:'Gestión'},
+  'Caso pessoal · IA':{en:'Personal case · AI',es:'Caso personal · IA'},
+  'Uma IA organiza meu dia antes de eu acordar':{en:'An AI organizes my day before I wake up',es:'Una IA organiza mi día antes de que despierte'},
+  'Ela ouve, descarta o ruído e entrega a lista de amanhã.':{en:'It listens, filters out the noise, and delivers tomorrow’s list.',es:'Escucha, descarta el ruido y entrega la lista de mañana.'},
+  'Produtividade':{en:'Productivity',es:'Productividad'},
+  'Caso de negócio · varejo':{en:'Business case · retail',es:'Caso de negocio · retail'},
+  'Mensalidade de R$ 89. Receita de R$ 7 bilhões.':{en:'R$ 89/month fee. R$ 7 billion in revenue.',es:'Mensualidad de R$ 89. Ingresos de R$ 7 mil millones.'},
+  'O segredo não é o preço.':{en:'The secret isn’t the price.',es:'El secreto no es el precio.'},
+  'Varejo':{en:'Retail',es:'Retail'},
+  'Estante':{en:'Bookshelf',es:'Estantería'},
+  'Livros que moldam como eu penso':{en:'Books that shape how I think',es:'Libros que moldean cómo pienso'},
+  'Projetos':{en:'Projects',es:'Proyectos'},
+  'IndiqAI e o que já fundei':{en:'IndiqAI and what I’ve founded',es:'IndiqAI y lo que he fundado'},
+  'Hábito':{en:'Habits',es:'Hábito'},
+  'Plataformas':{en:'Platforms',es:'Plataformas'},
+  'Toda semana':{en:'Every week',es:'Cada semana'},
+  'Um caso novo no seu e-mail.':{en:'A new case in your inbox.',es:'Un caso nuevo en tu correo.'},
+  'O que fez a empresa crescer e a ação para aplicar na mesma semana.':{en:'What made the company grow and the action to apply the same week.',es:'Qué hizo crecer a la empresa y la acción para aplicar la misma semana.'},
+  'Assinar por RSS':{en:'Subscribe via RSS',es:'Suscribirse por RSS'},
+  'E-mail chegando em breve.':{en:'Email newsletter coming soon.',es:'Newsletter por correo próximamente.'},
+  'Um caso por semana. Cada um em poucas telas, com um treino no fim.':{en:'One case per week. Each in a few screens, with a practice prompt at the end.',es:'Un caso por semana. Cada uno en pocas pantallas, con un ejercicio al final.'},
+  'Livros que moldam como eu penso. Toque num deles.':{en:'Books that shape how I think. Click on any of them.',es:'Libros que moldean cómo pienso. Toca cualquiera de ellos.'},
+  'Escolha um livro na estante.':{en:'Choose a book from the shelf.',es:'Elige un libro de la estantería.'},
+  'Citado em':{en:'Cited in',es:'Citado en'},
+  'Ainda não citado em nenhum caso.':{en:'Not cited in a case yet.',es:'Aún no citado en ningún caso.'},
+  'Colin Bryar e Bill Carr':{en:'Colin Bryar & Bill Carr',es:'Colin Bryar y Bill Carr'},
+  'Dan Sullivan e Benjamin Hardy':{en:'Dan Sullivan & Benjamin Hardy',es:'Dan Sullivan y Benjamin Hardy'},
+  'Como a Amazon organiza times e decisões a partir do cliente.':{en:'How Amazon organizes teams and decisions starting from the customer.',es:'Cómo Amazon organiza equipos y decisiones partiendo del cliente.'},
+  'Usabilidade sem complicação: o produto bom é o que não faz o cliente pensar.':{en:'Effortless usability: a great product never makes the user think.',es:'Usabilidad sin complicaciones: el buen producto no hace pensar al cliente.'},
+  'Pense como a Amazon':{en:'Think Like Amazon',es:'Piensa como Amazon'},
+  '50 ideias e meia de quem construiu o Marketplace da Amazon. Curtas, diretas, aplicáveis.':{en:'50½ ideas from the executive who built Amazon Marketplace. Short, direct, actionable.',es:'50 ideas y media de quien construyó Amazon Marketplace. Cortas, directas, aplicables.'},
+  '10x é mais fácil que 2x':{en:'10x Is Easier Than 2x',es:'10x es más fácil que 2x'},
+  'Por que mirar um salto grande simplifica as decisões e tira o dono do operacional.':{en:'Why aiming for a big leap simplifies decisions and gets the founder out of daily operations.',es:'Por qué apuntar a un gran salto simplifica decisiones y saca al dueño de lo operativo.'},
+  'O Almanaque de Naval Ravikant':{en:'The Almanack of Naval Ravikant',es:'El Almanaque de Naval Ravikant'},
+  'Riqueza e felicidade em frases curtas. Um livro para ler e reler.':{en:'Wealth and happiness in short, sharp ideas. A book to read and reread.',es:'Riqueza y felicidad en frases cortas. Un libro para leer y releer.'},
+  'Gosto de tirar ideias do papel.':{en:'I like bringing ideas to life.',es:'Me gusta llevar las ideas del papel a la realidad.'},
+  'Principalmente as que parecem difíceis demais para sair de lá.':{en:'Especially the ones that seem too hard to get off the ground.',es:'Especialmente las que parecen demasiado difíciles de concretar.'},
+  'Escrevo aqui o que aprendo construindo negócios com inteligência artificial.':{en:'I write here about what I learn building businesses with artificial intelligence.',es:'Escribo aquí lo que aprendo construyendo negocios con inteligencia artificial.'},
+  'Mestrado em CTI · UFRN':{en:'M.Sc. in CTI · UFRN',es:'Maestría en CTI · UFRN'},
+  '1º lugar':{en:'1st place',es:'1.er lugar'},
+  'no processo seletivo, aos 25 anos.':{en:'in the admission exam, at age 25.',es:'en el proceso de selección, a los 25 años.'},
+  'Trajetória':{en:'Journey',es:'Trayectoria'},
+  'Agora':{en:'Now',es:'Ahora'},
+  'Participei do Startup Nordeste, do Sebrae, com o produto ainda em construção.':{en:'Joined Sebrae’s Startup Nordeste program while the product was still being built.',es:'Participé en Startup Nordeste, de Sebrae, con el producto aún en construcción.'},
+  'No GO!RN, o interesse pelo problema apareceu antes mesmo da operação.':{en:'At GO!RN, strong demand for the problem showed up even before operations began.',es:'En GO!RN, el interés por el problema apareció incluso antes de operar.'},
+  'Pesquisa em IA aplicada à fidelização e à indicação de clientes. Também sou representante discente do colegiado.':{en:'Researching AI applied to customer loyalty and referrals. Also serving as student representative on the program board.',es:'Investigación en IA aplicada a fidelización y recomendación de clientes. También soy representante estudiantil del colegiado.'},
+  'Estou validando no IndiqAI um módulo de pesquisa de satisfação que protege a avaliação pública do negócio.':{en:'Validating a satisfaction survey module at IndiqAI that protects businesses’ public ratings.',es:'Estoy validando en IndiqAI un módulo de encuestas de satisfacción que protege la calificación pública del negocio.'},
+  'O começo da história':{en:'The beginning of the story',es:'El comienzo de la historia'},
+  'Publicidade e Propaganda':{en:'Advertising',es:'Publicidad y Propaganda'},
+  'Aprovado na UnP e na UFRN. Cursei na UnP.':{en:'Accepted to UnP and UFRN. Studied at UnP.',es:'Aprobado en la UnP y en la UFRN. Estudié en la UnP.'},
+  'Vídeo em grandes eventos':{en:'Video at major events',es:'Video en grandes eventos'},
+  'Captação e edição, como na Arena das Dunas.':{en:'Filming and editing, including at Arena das Dunas.',es:'Grabación y edición, como en la Arena das Dunas.'},
+  'Academia da Força Aérea':{en:'Brazilian Air Force Academy',es:'Academia de la Fuerza Aérea'},
+  'Aprovado nas provas escritas do exame de 2021.':{en:'Passed the written exams in 2021.',es:'Aprobado en los exámenes escritos de 2021.'},
+  'Análise e Desenvolvimento de Sistemas':{en:'Systems Analysis & Development',es:'Análisis y Desarrollo de Sistemas'},
+  'Da estratégia para a construção.':{en:'From strategy to building software.',es:'De la estrategia a la construcción de software.'},
+  'Projetos que fundei':{en:'Projects I’ve founded',es:'Proyectos que fundé'},
+  'IndiqAI, ChatCont, Modal Chat e Descolei Achados':{en:'IndiqAI, ChatCont, Modal Chat, and Descolei Achados',es:'IndiqAI, ChatCont, Modal Chat y Descolei Achados'},
+  'De onde vêm os aprendizados.':{en:'Where the lessons come from.',es:'De dónde vienen los aprendizajes.'},
+  'Projetos que fundei e que me ensinaram o que escrevo aqui.':{en:'Projects I founded that taught me what I write about here.',es:'Proyectos que fundé y que me enseñaron lo que escribo aquí.'},
+  'Em operação':{en:'Active',es:'En operación'},
+  'Projeto anterior':{en:'Previous project',es:'Proyecto anterior'},
+  'IA no WhatsApp':{en:'AI on WhatsApp',es:'IA en WhatsApp'},
+  'Atendimento inteligente':{en:'Smart customer support',es:'Atención inteligente'},
+  'Em breve':{en:'Coming soon',es:'Próximamente'},
+  'Startup de tecnologia que ajuda negócios a fazer seus clientes voltarem mais vezes, usando cartões de fidelidade digitais, inteligência artificial, gamificação e análise de dados.':{en:'Tech startup that helps businesses bring customers back more often using digital loyalty cards, artificial intelligence, gamification, and data analytics.',es:'Startup de tecnología que ayuda a negocios a hacer que sus clientes vuelvan más veces, usando tarjetas de fidelidad digitales, inteligencia artificial, gamificación y análisis de datos.'},
+  'Módulo novo em validação: pesquisa de satisfação inteligente. Notas baixas ficam internas para a equipe agir antes de virar avaliação pública, e clientes satisfeitos são levados a avaliar o negócio no Google e ganham prêmios da loja.':{en:'New module in validation: smart satisfaction survey. Low ratings stay internal so the team can act before they become public reviews, while happy customers are invited to review the business on Google and earn store rewards.',es:'Nuevo módulo en validación: encuesta de satisfacción inteligente. Las calificaciones bajas quedan internas para que el equipo actúe antes de volverse reseñas públicas, y los clientes satisfechos son invitados a calificar el negocio en Google y ganar premios.'},
+  'Startup Nordeste (Sebrae), 2023 · Pré-lançamento no GO!RN, 2024, com centenas de cadastros.':{en:'Startup Nordeste (Sebrae), 2023 · Pre-launch at GO!RN, 2024, with hundreds of sign-ups.',es:'Startup Nordeste (Sebrae), 2023 · Prelanzamiento en GO!RN, 2024, con cientos de registros.'},
+  'Inteligência artificial para contadores, no WhatsApp, treinada com a legislação tributária e fiscal do Rio Grande do Norte.':{en:'Artificial intelligence for accountants on WhatsApp, trained on the tax and fiscal legislation of Rio Grande do Norte.',es:'Inteligencia artificial para contadores en WhatsApp, entrenada con la legislación tributaria y fiscal de Rio Grande do Norte.'},
+  'Atendente inteligente integrado ao WhatsApp. Responde clientes 24 horas por dia, entende textos, áudios e fotos e segue a identidade da empresa.':{en:'AI support agent integrated with WhatsApp. Replies to customers 24/7, understands text, audio, and photos, and follows the company’s voice.',es:'Asistente inteligente integrado con WhatsApp. Responde a clientes las 24 horas, entiende textos, audios y fotos, y sigue la identidad de la empresa.'},
+  'Outro projeto que fundei. A história dele e o que aprendi vão aparecer aqui.':{en:'Another project I founded. Its story and what I learned will appear here.',es:'Otro proyecto que fundé. Su historia y lo que aprendí aparecerán aquí.'},
+  'Página em construção.':{en:'Page under construction.',es:'Página en construcción.'},
+  'Explorar':{en:'Explore',es:'Explorar'},
+  'Lido':{en:'Read',es:'Leído'}
+};
+var HTML={
+  '<mark class="bx">Pith</mark> · a série semanal':{en:'<mark class="bx">Pith</mark> · the weekly series',es:'<mark class="bx">Pith</mark> · la serie semanal'},
+  '10x é mais fácil que <mark class="bx">2x</mark>':{en:'10x Is Easier Than <mark class="bx">2x</mark>',es:'10x es más fácil que <mark class="bx">2x</mark>'},
+  'Dois selos de <mark class="bx">graça</mark>':{en:'Two free <mark class="bx">stamps</mark>',es:'Dos sellos <mark class="bx">gratis</mark>'},
+  'Métrica é <mark class="bx">verbo</mark>':{en:'Metrics are <mark class="bx">verbs</mark>',es:'La métrica es <mark class="bx">verbo</mark>'},
+  'Meu segundo <mark class="bx">cérebro</mark>':{en:'My second <mark class="bx">brain</mark>',es:'Mi segundo <mark class="bx">cerebro</mark>'},
+  'Sou empreendedor e desenvolvedor, fundador do <b>IndiqAI</b>, startup que usa cartões de fidelidade digitais e inteligência artificial para fazer clientes voltarem e indicarem o negócio.':{en:'I’m an entrepreneur and developer, founder of <b>IndiqAI</b>, a startup using digital loyalty cards and artificial intelligence to help businesses bring customers back and generate referrals.',es:'Soy emprendedor y desarrollador, fundador de <b>IndiqAI</b>, startup que usa tarjetas de fidelidad digitales e inteligencia artificial para lograr que los clientes vuelvan y recomienden el negocio.'},
+  'Fundei o <b>IndiqAI</b>':{en:'Founded <b>IndiqAI</b>',es:'Fundé <b>IndiqAI</b>'},
+  '<b>Centenas de cadastros</b> no pré-lançamento':{en:'<b>Hundreds of sign-ups</b> at pre-launch',es:'<b>Cientos de registros</b> en el prelanzamiento'},
+  '<b>1º lugar</b> no mestrado em CTI, na UFRN':{en:'<b>1st place</b> in the M.Sc. in CTI at UFRN',es:'<b>1.er lugar</b> en la maestría en CTI, en la UFRN'},
+  '<b>Agentes de IA</b> fazendo trabalho real':{en:'<b>AI agents</b> doing real work',es:'<b>Agentes de IA</b> haciendo trabajo real'},
+  '<i>Vol. 03</i>Métrica é [[verbo]]':{en:'<i>Vol. 03</i>Metrics are verbs',es:'<i>Vol. 03</i>La métrica es verbo'},
+  '<i>Vol. 01</i>Smart [[Fit]]':{en:'<i>Vol. 01</i>Smart Fit',es:'<i>Vol. 01</i>Smart Fit'},
+  '<i>Vol. 05</i>10x é mais fácil que [[2x]]':{en:'<i>Vol. 05</i>10x Is Easier Than 2x',es:'<i>Vol. 05</i>10x es más fácil que 2x'}
+};
+var TITLES={
+  'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
+  'Volumes — Lucas Buarque':{en:'Volumes — Lucas Buarque',es:'Volúmenes — Lucas Buarque'},
+  'Livros — Lucas Buarque':{en:'Books — Lucas Buarque',es:'Libros — Lucas Buarque'},
+  'Sobre — Lucas Buarque':{en:'About — Lucas Buarque',es:'Acerca — Lucas Buarque'},
+  'Projetos — Lucas Buarque':{en:'Projects — Lucas Buarque',es:'Proyectos — Lucas Buarque'}
+};
+var ptTitle=document.title;
+var tracked=[];
+function collect(){
+  if(tracked.length)return;
+  var sel='.tab span,.hz-pill,.hz-r,.hz-p,.hz-tags span,.hz-b1,.hz-b2,.hz-st span,.ps-k,.ps-h p,.vk,.vc-t,.hk-k,.hk-h,.hk-s,.vc-f span,.vg,.vgo,.vh2,.row-more,.dtile small,.dtile b,.qchip small,.sub-in .k,.subcard h3,.subcard p,.subcard .btn-w,.sub-act small,.legal-s,.h1,.hello,.bhint,.cite-l,.bdet h2,.bdet p,.cite,.eyebrow,.hero-l,.support,.bio p,.win small,.win b,.win span,.h-sm,.tl-y,.tl h3,.tl p,.beg summary,.beg b,.beg span,.plink b,.plink span,.p-meta .tag,.p-meta .mute,.p-main p,.back-b span,.vc-st';
+  [].forEach.call(document.querySelectorAll(sel),function(el){
+    var rawH=el.innerHTML.trim(),rawT=el.textContent.trim();
+    if(HTML[rawH]){tracked.push({el:el,mode:'html',pt:el.innerHTML,en:HTML[rawH].en,es:HTML[rawH].es});return}
+    if(el.querySelector('svg')){
+      var svg=el.querySelector('svg').outerHTML;
+      if(rawT==='Ler o Vol. 05')tracked.push({el:el,mode:'html',pt:el.innerHTML,en:svg+' Read Vol. 05',es:svg+' Leer el Vol. 05'});
+      else if(rawT==='Ler agora · 29 telas')tracked.push({el:el,mode:'html',pt:el.innerHTML,en:svg+' Read now · 29 screens',es:svg+' Leer ahora · 29 pantallas'});
+      return;
+    }
+    if(TEXT[rawT]){tracked.push({el:el,mode:'text',pt:el.textContent,en:TEXT[rawT].en,es:TEXT[rawT].es});return}
+    if(el.classList.contains('vc-st')&&/^Tela \d+ de \d+$/.test(rawT)){
+      tracked.push({el:el,mode:'text',pt:rawT,en:rawT.replace(/^Tela (\d+) de (\d+)$/,'Screen $1 of $2'),es:rawT.replace(/^Tela (\d+) de (\d+)$/,'Pantalla $1 de $2')});
+    }
+  });
+}
+function apply(lang){
+  collect();
+  document.documentElement.lang=lang==='en'?'en':(lang==='es'?'es':'pt-BR');
+  document.title=lang==='pt'?ptTitle:((TITLES[ptTitle]&&TITLES[ptTitle][lang])||ptTitle);
+  tracked.forEach(function(item){
+    var val=item[lang]||item.pt;
+    if(item.mode==='html')item.el.innerHTML=val;
+    else item.el.textContent=val;
+  });
+  var box=document.getElementById('lang-toggle');
+  if(box){
+    [].forEach.call(box.querySelectorAll('button'),function(b){
+      var on=b.dataset.lang===lang;
+      b.classList.toggle('on',on);
+      b.setAttribute('aria-pressed',on?'true':'false');
+    });
+  }
+}
+var busy=false;
+function switchLang(lang){
+  if(busy)return;
+  busy=true;
+  var root=document.documentElement;
+  root.classList.remove('lang-in');
+  root.classList.add('lang-out');
+  var sh=document.createElement('div');
+  sh.className='lang-shimmer';
+  document.body.appendChild(sh);
+  setTimeout(function(){
+    apply(lang);
+    root.classList.remove('lang-out');
+    root.classList.add('lang-in');
+  },135);
+  setTimeout(function(){
+    root.classList.remove('lang-in');
+    if(sh.parentNode)sh.parentNode.removeChild(sh);
+    busy=false;
+  },420);
+}
+var bar=document.querySelector('.topline')||document.querySelector('.ah-top');
+if(bar){
+  var box=document.createElement('div');
+  box.id='lang-toggle';box.className='lang-t';box.setAttribute('role','group');box.setAttribute('aria-label','Language');
+  [['pt','Português'],['en','English'],['es','Español']].forEach(function(item){
+    var b=document.createElement('button');
+    b.type='button';b.dataset.lang=item[0];b.title=item[1];b.setAttribute('aria-label',item[1]);
+    b.innerHTML=FLAGS[item[0]];
+    box.appendChild(b);
+  });
+  var st=bar.querySelector('.pill-streak');
+  if(st)bar.insertBefore(box,st);else bar.appendChild(box);
+  var cur='en';
+  try{var saved=localStorage.getItem(K);if(saved==='pt'||saved==='en'||saved==='es')cur=saved}catch(e){}
+  box.addEventListener('click',function(e){
+    var b=e.target.closest('button[data-lang]');
+    if(!b||b.dataset.lang===cur)return;
+    cur=b.dataset.lang;
+    try{localStorage.setItem(K,cur)}catch(err){}
+    switchLang(cur);
+  });
+  apply(cur);
+}
+})();

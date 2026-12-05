@@ -1,0 +1,76 @@
+/* Pith — apresentação desktop para os casos em telas (mobile intacto) */
+.desk-nav,.desk-hint{display:none}
+
+@media (min-width:760px){
+  html,body{
+    background-color:#f3f4f7;
+    background-image:
+      linear-gradient(rgba(37,55,177,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(37,55,177,.05) 1px,transparent 1px);
+    background-size:26px 26px;
+  }
+  body{
+    align-items:center;
+    gap:24px;
+    padding:20px 24px 44px;
+  }
+  .wrap{
+    flex:none;
+    height:min(840px,calc(100dvh - 68px));
+    width:calc(min(840px,calc(100dvh - 68px)) * .5625);
+    border-radius:24px;
+    border:1px solid rgba(11,11,11,.1);
+    box-shadow:0 24px 64px rgba(2,9,58,.14),0 4px 16px rgba(0,0,0,.06);
+  }
+  .x{transition:transform .2s,background-color .2s,border-color .2s}
+  .x:hover{transform:scale(1.06);border-color:#0075de}
+
+  .desk-nav{
+    display:grid;
+    place-items:center;
+    flex:none;
+    width:48px;
+    height:48px;
+    border-radius:50%;
+    border:1px solid #dddddd;
+    background:#fff;
+    color:#0b0b0b;
+    cursor:pointer;
+    box-shadow:0 6px 20px rgba(2,9,58,.08);
+    transition:transform .2s,border-color .2s,color .2s,opacity .2s,box-shadow .2s;
+  }
+  .desk-nav:hover:not(:disabled){
+    transform:translateY(-2px);
+    border-color:#0075de;
+    color:#0075de;
+    box-shadow:0 10px 24px rgba(2,9,58,.14);
+  }
+  .desk-nav:active:not(:disabled){transform:scale(.95)}
+  .desk-nav:disabled{opacity:.3;cursor:default;box-shadow:none}
+
+  .desk-hint{
+    display:block;
+    position:fixed;
+    left:50%;
+    bottom:12px;
+    transform:translateX(-50%);
+    font-size:12px;
+    font-weight:500;
+    color:#615d59;
+    letter-spacing:-.01em;
+    pointer-events:none;
+    white-space:nowrap;
+  }
+  .desk-hint kbd{
+    display:inline-block;
+    padding:1px 6px;
+    margin:0 1px;
+    border-radius:5px;
+    border:1px solid #d5d5da;
+    background:#fff;
+    font-family:inherit;
+    font-size:11px;
+    font-weight:600;
+    color:#0b0b0b;
+  }
+}
