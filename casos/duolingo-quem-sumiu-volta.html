@@ -1,0 +1,390 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Como trazer de volta quem [[sumiu]] — Pith</title><meta name="theme-color" content="#000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0075de;--bp:#0a58c9;--bp2:#0847a3;--sky:#62aef0;--ink:#0b0b0b;--gray:#615d59;--stone:#a39e98;--line:#dddddd;--hi:#ffe14d;--serif:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,sans-serif;font-feature-settings:"lnum";color:var(--ink);display:flex;justify-content:center}
+.wrap{position:relative;height:100dvh;width:min(100vw,calc(100dvh*.5625));overflow:hidden}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x}
+.deck::-webkit-scrollbar{display:none}
+.tela{position:relative;flex:none;width:100%;height:100%;scroll-snap-align:start;overflow:hidden;padding:calc(env(safe-area-inset-top) + 58px) 24px 30px;display:flex;flex-direction:column;
+ background-color:#fff;background-image:linear-gradient(rgba(37,55,177,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(37,55,177,.07) 1px,transparent 1px);background-size:26px 26px}
+.t-grande,.t-historia,.t-prompt,.t-fim,.t-overview{background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);color:#fff}
+.hud{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none}
+.bars{display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:3px;background:rgba(0,0,0,.12);overflow:hidden}.bars u{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}.bars i.done u{width:100%}
+.hud.dk .bars i{background:rgba(255,255,255,.3)}.hud.dk .bars u{background:#fff}
+.x{pointer-events:auto;position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 22px);width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;font-size:15px;text-decoration:none}
+.hud.dk .x{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}
+/* marca-texto de palavra: caixa azul como nas referências */
+mark.bx{background:none;color:var(--blue);padding:0 .12em;border:.06em solid var(--blue);border-radius:.18em;display:inline-block;line-height:1.05;background:rgba(0,117,222,.06)}
+.t-grande mark.bx,.t-historia mark.bx,.t-fim mark.bx,.t-prompt mark.bx{color:#fff;border-color:#fff;background:rgba(255,255,255,.12)}
+.pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:9999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.av{width:44px;height:44px;border-radius:50%;flex:none}
+/* capa */
+.t-capa{padding-top:calc(env(safe-area-inset-top) + 64px)}
+.cv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;padding-right:44px}
+.cv-w{font-weight:700;letter-spacing:-.02em;font-size:15px}
+.cv-t{font-weight:800;font-size:56px;line-height:.98;letter-spacing:-.05em;margin-bottom:14px}
+.cv-sub{font-size:17px;line-height:1.4;color:var(--gray);letter-spacing:-.01em;max-width:30ch}
+.cv-media{margin:22px 0 0;flex:1;min-height:0;border-radius:16px;overflow:hidden;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.06) 0 14px 28px;border:1px solid var(--line);background:#fff}
+.cv-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.cv-media.stat{background:var(--bp);color:#fff;border:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px;gap:6px;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:26px 26px}
+.cv-media.stat small{font-size:13px;font-weight:600;opacity:.8}.cv-media.stat b{font-size:92px;line-height:.9;font-weight:800;letter-spacing:-.06em;white-space:nowrap}.cv-media.stat span{font-size:15px;opacity:.9}
+.cv-foot{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px}.cv-foot b{display:block;font-size:15px}.cv-foot small{color:var(--gray);font-size:12px}
+.cv-go{margin-left:auto;font-size:13px;font-weight:600;color:var(--blue)}
+/* tipografia */
+.run{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--stone);margin-bottom:26px;padding-right:44px}.run i{flex:1;height:1px;background:var(--line)}
+.kk{align-self:flex-start;display:inline-flex;padding:5px 12px;border-radius:9999px;background:#fff;border:1px solid var(--line);color:var(--blue);font-size:12px;font-weight:600;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.kk.y{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.tt{font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-.045em;margin-bottom:18px}.tt.sm{font-size:28px;letter-spacing:-.03em;line-height:1.12}.tt.w{color:#fff}
+.bd{flex:0 0 auto}.bd p{font-size:18px;line-height:1.5;letter-spacing:-.01em;color:#1f1f1f;margin-bottom:14px}
+.bd b{background:linear-gradient(transparent 55%,var(--hi) 55%);font-weight:600}
+.bd.w p{color:rgba(255,255,255,.9)}.t-historia .bd b{background:none;color:#fff;border-bottom:2px solid var(--hi)}
+.po{margin-top:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-weight:600;font-size:18px;line-height:1.35;letter-spacing:-.015em;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.05) 0 14px 28px}
+.po::before{content:"A lição";display:block;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.po em{font-style:normal;background:linear-gradient(transparent 55%,var(--hi) 55%)}
+.gk{margin-top:14px;font-size:14px;font-weight:600;color:var(--blue)}.gk b{display:inline-block;animation:nudge 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}.po+.gk{margin-top:12px}.bd+.gk{margin-top:auto}
+/* edição */
+.ed-band{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:500;line-height:1.4;box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:20px}
+.ed-h{font-weight:800;font-size:30px;letter-spacing:-.04em;line-height:1.05;margin-bottom:12px}.ed-h span{font-size:30px;float:none;margin:0;color:inherit}
+.ed-p p{font-size:17px;line-height:1.5;color:#1f1f1f}
+.ed-s{font-size:13px;font-weight:700;letter-spacing:.02em;margin:20px 0 8px;color:var(--blue);font-style:normal;text-align:left}.ed-s.r{text-align:left}
+.t-edicao ul{padding-left:0;list-style:none;margin:0!important}.t-edicao ul li{font-size:15px;line-height:1.4;padding:9px 12px 9px 34px;position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;color:#222}
+.t-edicao ul li::before{content:"✓";position:absolute;left:12px;color:var(--blue);font-weight:700}
+/* overview */
+.ov{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:rgba(0,0,0,.1) 0 20px 40px}
+.t-overview{justify-content:center}
+.ov-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}.ov-h b{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.ov-h svg{display:none}.ov-h::before{content:"";width:22px;height:22px;border-radius:6px;background:var(--blue)}
+.ov-r{padding:11px 16px;border-bottom:1px solid #eee;display:flex;flex-direction:column;gap:2px}.ov-r:last-child{border:0}
+.ov-r small{font-size:12px;font-weight:600;color:var(--blue)}.ov-r b{font-size:16px;font-weight:500;line-height:1.3}
+/* grande */
+.t-grande{justify-content:center}.gr{font-weight:800;font-size:60px;line-height:.98;letter-spacing:-.05em}
+.gr-x{font-size:18px;line-height:1.45;margin-top:22px;max-width:30ch;opacity:.92}.gr-s{margin-top:18px;font-size:13px;font-weight:600;color:#cfe4ff}
+.gr-av,.fm-av{position:absolute;left:24px;bottom:30px;width:64px;height:64px;border-radius:50%;border:0}
+/* duas */
+.dc{border-radius:14px;padding:16px 18px;margin-bottom:12px;border:1px solid var(--line);background:#fff;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.05) 0 14px 28px}
+.dc small{font-size:12px;font-weight:700;color:var(--gray)}.dc p{font-size:17px;line-height:1.4;margin-top:6px}
+.dc.in{background:var(--blue);border-color:var(--blue);color:#fff}.dc.in small{color:#cfe4ff}
+.dc-f{margin-top:auto;font-size:15px;line-height:1.4;color:var(--gray);font-weight:500}
+/* quiz */
+.qz{display:flex;flex-direction:column;gap:10px}
+.qz-o{text-align:left;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:500 16px Inter;color:var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:all .25s}
+.qz.done .qz-o{pointer-events:none;opacity:.45}.qz.done .qz-o[data-ok="1"]{opacity:1;background:var(--blue);color:#fff;border-color:var(--blue)}
+.qz.done .qz-o.pick[data-ok="0"]{opacity:1;border-color:#d94a3a;color:#d94a3a}
+.qz-r{margin-top:auto;font-size:16px;line-height:1.45;min-height:3em}.qz-r b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--blue);margin-bottom:4px}
+/* história */
+.t-historia .po{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}.t-historia .po::before{color:#cfe4ff}.t-historia .po em{background:none;border-bottom:2px solid var(--hi)}
+/* caderno */
+.t-caderno{justify-content:center}.cd-av{width:84px;height:84px;border-radius:50%;margin:6px 0 16px}
+.t-caderno blockquote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px;font-size:20px;line-height:1.4;letter-spacing:-.015em;font-weight:500;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.06) 0 14px 28px}
+.cd-n{margin-top:14px;font-size:13px;color:var(--gray)}
+/* lista */
+.ls{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}.ls li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.4;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ls span{flex:none;width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+/* prompt */
+.pr-s{color:rgba(255,255,255,.8);font-size:15px;margin:-8px 0 14px}
+.pr{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;font:13.5px/1.55 Inter;color:#222;background:#fff;border-radius:14px;padding:16px;touch-action:pan-y;box-shadow:rgba(0,0,0,.2) 0 14px 28px}
+.pr-b{margin-top:14px;height:52px;border:0;border-radius:10px;background:#fff;color:var(--bp);font:700 16px Inter;cursor:pointer}
+/* fim */
+.t-fim{justify-content:center}.fm{font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-.045em}
+.fm-av{left:auto;right:24px;top:calc(env(safe-area-inset-top) + 90px);bottom:auto}
+.fm-a{display:flex;gap:10px;margin-top:30px}.fm-a a{flex:1;height:50px;border-radius:10px;display:grid;place-items:center;font-weight:600;font-size:15px;text-decoration:none}
+.b1{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}.b2{background:#fff;color:var(--bp)}
+.fm-n{margin-top:18px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:14px 16px;display:flex;flex-direction:column;gap:3px}.fm-n small{font-size:12px;font-weight:600;color:#cfe4ff}.fm-n b{font-size:16px}.fm-n span{font-size:13px;opacity:.8}
+.fm-f{position:absolute;left:24px;right:24px;bottom:24px;font-size:11px;color:rgba(255,255,255,.7);line-height:1.4}
+.cd-by{display:flex;align-items:center;gap:12px;margin-top:16px}.cd-by b{display:block;font-size:15px}.cd-by small{color:var(--gray);font-size:12px}.cd-n{display:none}
+.dn .tt{font-size:30px;margin-bottom:12px}.dn .bd p{font-size:16px;line-height:1.42;margin-bottom:9px}.dn .po{padding:12px 14px;font-size:16px}.dn .kk{margin-bottom:10px}.dn .run{margin-bottom:16px}
+@media(max-height:780px){.tela{padding-top:calc(env(safe-area-inset-top) + 50px);padding-bottom:22px}.tt{font-size:31px;margin-bottom:12px}.bd p{font-size:16px;line-height:1.42;margin-bottom:9px}.po{padding:12px 14px;font-size:16px}.run{margin-bottom:16px}.cv-t{font-size:46px}.gr{font-size:48px}.fm{font-size:36px}.dc{padding:12px 14px;margin-bottom:9px}.dc p{font-size:15px}.qz-o{padding:12px 14px;font-size:15px}.ls li{font-size:15px;padding:10px}.ed-h{font-size:26px}.ed-p p{font-size:15px}.t-edicao ul li{font-size:14px;padding:7px 10px 7px 30px}.cv-media.stat b{font-size:72px}.cv-sub{font-size:15px}}
+@media(max-height:680px){.tt{font-size:26px}.bd p{font-size:14.5px;line-height:1.38;margin-bottom:7px}.po{font-size:14.5px;padding:10px 12px}.po::before{margin-bottom:3px}.gk{margin-top:8px}.cv-t{font-size:38px}.gr{font-size:38px}.fm{font-size:30px}.dc p{font-size:14px}.qz-o{padding:10px 12px;font-size:14px}.ls li{font-size:14px;padding:8px}.t-edicao ul li{font-size:13px;padding:6px 8px 6px 28px;margin-bottom:4px}.ed-p p{font-size:14px}.ed-h{font-size:22px}.ed-band{font-size:12.5px;padding:9px 11px;margin-bottom:12px}.ed-s{margin:8px 0 4px}.ed-band{margin-bottom:8px}.ed-h{margin-bottom:6px}.cd-by{margin-top:10px}.t-caderno blockquote{font-size:17px;padding:16px}.pr{font-size:12.5px}}
+/* ===== MOTION ===== */
+.js .a,.js .wd{opacity:0}
+.act .a{animation:rise .6s cubic-bezier(.2,.75,.25,1) var(--d,0s) both}
+.act .wd{animation:wd .5s cubic-bezier(.2,.75,.25,1) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wd{from{opacity:0;transform:translateY(.4em);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes mk{to{background-size:100% .5em}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0 round 7px)}}
+@keyframes dIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes dFree{to{background:var(--blue)}}
+@keyframes chIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes chOut{0%{opacity:1;max-width:200px}40%{opacity:0;max-width:200px}100%{opacity:0;max-width:0;padding-left:0;padding-right:0;border-width:0;margin-right:-6px}}
+@keyframes chKeep{to{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.06)}}
+@keyframes capIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes capOut{to{opacity:0;transform:translateY(-8px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* marca-texto que se desenha */
+.js .bd b,.js .po b,.js .gr-x b,.js .ed-p b,.js .ds b,.js .cr-q b{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 92%/0 .5em;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js .t-historia .bd b{background:none}
+.act .bd b,.act .po b,.act .gr-x b,.act .ed-p b,.act .ds b,.act .cr-q b{animation:mk .7s calc(var(--d,0s) + .6s) forwards}
+.act .t-historia .bd b{animation:none}
+.act mark.bx{animation:pop .55s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .35s) both}
+.act .wd mark.bx{animation:none}
+.js .qz-o{box-shadow:0 1px 3px rgba(0,0,0,.05)}
+/* estado final instantâneo (primeiro toque) */
+.fin .a,.fin .wd{animation:none!important;opacity:1;transform:none;filter:none}
+.fin mark.bx{animation:none!important}
+.fin .bd b,.fin .po b,.fin .gr-x b,.fin .ed-p b,.fin .ds b,.fin .cr-q b{animation:none!important;background-size:100% .5em}
+/* indicador de continuar */
+.nx{position:absolute;right:16px;bottom:5px;z-index:4;width:30px;height:22px;display:grid;place-items:center;color:var(--blue);font-size:16px;font-weight:700;opacity:0;transition:opacity .4s;pointer-events:none}
+.wrap.rdy .nx{opacity:.9;animation:nudge 1.4s infinite}
+.wrap.dk .nx{color:#fff}.wrap.last .nx,.wrap.first .nx{display:none}
+/* quiz: estado vence a animação */
+.qz.done .qz-o{opacity:.45!important}.qz.done .qz-o[data-ok="1"]{opacity:1!important}.qz.done .qz-o.pick[data-ok="0"]{opacity:1!important}
+/* grande: palavras */
+.gr .wd{display:inline-block;margin-right:.22em}
+/* NUMEROS (overview) */
+.t-numeros .kk.y{margin-bottom:16px}
+.nm-pos{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.025em;margin-bottom:20px;max-width:28ch}
+.nm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nm-c{background:#fff;color:var(--ink);border-radius:14px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:7px;box-shadow:rgba(0,0,0,.14) 0 12px 24px}
+.nm-c b{font-size:46px;line-height:.95;font-weight:800;letter-spacing:-.05em;color:var(--bp);font-variant-numeric:tabular-nums}
+.nm-c span{font-size:13px;line-height:1.3;color:var(--gray);font-weight:500}
+.nm-by{margin-top:18px;font-size:12px;font-weight:600;color:#cfe4ff;display:flex;align-items:center;gap:10px}.nm-by img{width:30px;height:30px;border-radius:50%}
+/* CARTA */
+.cd-by.top{margin:0 0 18px;padding-right:44px}.cd-by.top .av{width:38px;height:38px}
+.t-carta .tt{font-size:34px}
+.ar{list-style:none;padding:0;margin:2px 0 14px;display:flex;flex-direction:column;gap:8px}
+.ar li{font-size:16px;font-weight:600;padding-left:24px;position:relative;line-height:1.3;letter-spacing:-.01em}
+.ar li::before{content:"→";position:absolute;left:0;color:var(--blue);font-weight:700}
+.cr-q{margin-top:auto;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.025em;color:var(--ink);border-left:3px solid var(--blue);padding-left:14px}
+/* DESAFIO */
+.t-desafio{justify-content:center}
+.ds{background:#fff;border:2px solid var(--blue);border-radius:18px;padding:22px 20px;box-shadow:rgba(0,117,222,.18) 0 16px 36px;margin-bottom:16px}
+.ds small{display:block;font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
+.ds p{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.035em}
+.ds b{font-weight:800}
+/* VIZ */
+.vz{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.06) 0 14px 28px;margin-bottom:12px}
+.vz-t{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--stone);text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between}
+.vz-s{font-size:12px;line-height:1.4;color:var(--gray);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:148px;align-content:flex-start}
+.chp{font-size:12px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:9999px;background:#fff;color:#444;line-height:1;white-space:nowrap;overflow:hidden;max-width:200px}
+.js .chp{opacity:0}
+.act .chp{animation:chIn .35s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.act .chp.cx{animation:chIn .35s cubic-bezier(.2,.9,.3,1.2) var(--d) both,chOut .7s ease-in var(--o,2.9s) forwards}
+.act .chp.ck{animation:chIn .35s cubic-bezier(.2,.9,.3,1.2) var(--d) both,chKeep .5s ease var(--o,2.9s) forwards}
+.fin .chp{animation:none!important;opacity:1;transform:none}
+.fin .chp.cx{display:none}
+.fin .chp.ck{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.06)}
+.vz-cap{display:grid;margin-top:12px;min-height:22px}
+.vz-cap span{grid-area:1/1;font-size:15px;font-weight:700;letter-spacing:-.015em}
+.vz-cap .c2{color:var(--blue)}
+.js .vz-cap span{opacity:0}
+.act .vz-cap .c1{animation:capIn .4s ease .7s both,capOut .4s ease var(--o,2.7s) forwards}
+.act .vz-cap .c2{animation:capIn .5s ease var(--o2,3.6s) both}
+.fin .vz-cap .c1{animation:none!important;opacity:0}.fin .vz-cap .c2{animation:none!important;opacity:1;transform:none}
+.dias{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin:4px 0 10px}
+.dias i{aspect-ratio:1;border-radius:2px;background:#cfd8e6;display:block}
+.js .dias i{opacity:0}
+.act .dias i{animation:dIn .3s ease var(--d) both}
+.act .dias i.f{animation:dIn .3s ease var(--d) both,dFree .4s ease var(--o) forwards}
+.fin .dias i{animation:none!important;opacity:1;transform:none}.fin .dias i.f{background:var(--blue)}
+.dias-n{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;color:var(--gray)}
+.dias-n b{font-size:46px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--blue);font-variant-numeric:tabular-nums}
+.dias-l{display:flex;gap:14px;margin-top:8px;font-size:12px;font-weight:600;color:var(--gray)}.dias-l u{text-decoration:none;display:inline-flex;align-items:center;gap:6px}.dias-l u::before{content:"";width:9px;height:9px;border-radius:2px;background:#cfd8e6}.dias-l u.f::before{background:var(--blue)}
+.pc-r{margin-bottom:14px}.pc-r:last-child{margin-bottom:0}
+.pc-l{font-size:12px;font-weight:700;color:var(--gray);margin-bottom:6px}
+.bar{height:26px;border-radius:7px;background:#eef1f6;margin-bottom:5px;position:relative;overflow:hidden}
+.bar span{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:7px;background:#aab6cc;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.bar.n span{background:var(--blue)}
+.js .bar span{clip-path:inset(0 100% 0 0 round 7px)}
+.act .bar span{animation:wipe .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.fin .bar span{animation:none!important;clip-path:inset(0 0 0 0 round 7px)}
+.pc-up{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--blue)}
+.pc-up svg{width:64px;height:40px;flex:none}.pc-up path{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:110;stroke-dashoffset:110}
+.act .pc-up path{animation:draw .9s ease var(--d) forwards}.fin .pc-up path{animation:none!important;stroke-dashoffset:0}
+.vz-f{font-size:11.5px;line-height:1.4;color:var(--stone);margin-top:auto}
+/* MECANISMOS */
+.t-gatilho .tt{font-size:32px;margin-bottom:12px}
+.gts{display:flex;flex-direction:column;gap:9px}
+.gt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.gt small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.gt p{font-size:14.5px;line-height:1.4;color:#222}
+.gt.ex{background:#f2f7ff;border-color:#cfe0f7}
+.gt-src{margin-top:auto;padding-top:8px;font-size:11px;color:var(--stone);line-height:1.35}
+/* PASSOS */
+.stl{display:flex;flex-direction:column;gap:9px}
+.st{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.st>span{flex:none;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.st strong{display:block;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.st small{display:block;margin-top:3px;font-size:12.5px;color:var(--gray);line-height:1.35}.st small i{font-style:normal;font-weight:700;color:var(--blue)}
+.dica{margin-top:auto;border-radius:12px;background:rgba(255,225,77,.38);border:1px solid #e8c81f;padding:10px 12px;font-size:13.5px;line-height:1.4}.dica i{font-style:normal;font-weight:800}
+/* OUTROS MODELOS */
+.ot{display:flex;flex-direction:column;gap:8px}
+.ot-r{display:grid;grid-template-columns:92px 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;align-items:start;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ot-r strong{font-size:14px;font-weight:700;color:var(--blue);line-height:1.25}.ot-r p{font-size:14px;line-height:1.4}
+/* MAPEAR */
+.mp{display:flex;flex-direction:column;gap:8px}
+.mp-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;font:600 15px Inter;color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.mp-r em{font-style:normal;font-size:11px;font-weight:700;padding:5px 10px;border-radius:9999px;background:#eef1f6;color:var(--gray);min-width:68px;text-align:center;transition:all .2s}
+.mp-r[data-s="1"] em{background:var(--blue);color:#fff}.mp-r[data-s="2"] em{background:#e3e9f3;color:var(--bp)}.mp-r[data-s="3"] em{background:var(--hi);color:#4a3d00}
+.mp-t{margin-top:auto;font-size:14px;line-height:1.45;color:var(--gray)}.mp-t b{display:block;color:var(--ink);font-size:15px;margin-top:4px}
+/* TABELA MAPA */
+.tb{display:flex;flex-direction:column;gap:7px}
+.tb-r{display:grid;grid-template-columns:1.25fr .75fr 1.1fr;gap:6px}
+.tb-h span{font-size:11px;font-weight:700;color:var(--blue);padding:0 4px}
+.tb-c{padding:9px 9px;font-size:13px;line-height:1.3;border:1px solid var(--line);border-radius:8px;background:#fff;min-height:44px;outline:none}
+.tb-c:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,117,222,.15)}
+.tb-c:empty::before{content:attr(data-p);color:var(--stone)}
+.tb-ex .tb-c{background:#eef5ff;border-color:#cfe0f7;color:var(--bp);font-weight:600}
+.tb-tag{align-self:flex-start;font-size:11px;font-weight:700;color:var(--blue);margin:2px 4px -2px}
+/* SEMANA */
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
+.wk-d{border-radius:12px;padding:10px 0;text-align:center;border:1px solid var(--line);background:#fff;font:600 10px Inter;display:flex;flex-direction:column;gap:7px;align-items:center;cursor:pointer;color:var(--ink);transition:all .2s}
+.wk-d b{font-size:14px;font-weight:700}
+.wk-d[data-s="0"]{background:var(--hi);border-color:#e8c81f}.wk-d[data-s="1"]{background:var(--blue);border-color:var(--blue);color:#fff}.wk-d[data-s="2"]{background:#fff;border-color:var(--blue);color:var(--blue)}
+.wk-l{display:flex;flex-direction:column;gap:6px}.wk-l p{font-size:13.5px;line-height:1.35;color:#333;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}.wk-l b{color:var(--blue)}
+.wk-t{margin-top:auto;font-size:13px;font-weight:600;color:var(--gray)}
+/* COPIAR */
+.cps{display:flex;flex-direction:column;gap:9px}
+.cp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.cp>div{flex:1;min-width:0}.cp strong{display:block;font-size:13px;color:var(--blue);font-weight:700;margin-bottom:3px}
+.cp p{font-size:12.5px;line-height:1.38;color:#333;white-space:pre-line}
+.cp-b{flex:none;border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;height:32px;padding:0 12px;font:600 12px Inter;cursor:pointer}
+/* TESTE */
+.tso{display:flex;flex-direction:column;gap:9px}
+.to{text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 15px/1.3 Inter;color:var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:all .25s}
+.to.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ts-r{margin-top:auto;font-size:15px;line-height:1.45;min-height:6.5em;color:#222}.ts-r b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--blue);margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){.js .a,.js .wd,.js .chp,.js .dias i,.js .vz-cap span{opacity:1!important;animation:none!important;transform:none!important}.js .bar span{clip-path:none}.pc-up path{stroke-dashoffset:0}.chp.cx{display:none}.chp.ck{background:var(--blue);color:#fff}.vz-cap .c1{display:none}}
+@media(max-height:780px){.nm-pos{font-size:17px;margin-bottom:12px}.nm-c{padding:12px}.nm-c b{font-size:38px}.nm-c span{font-size:12px}.t-carta .tt{font-size:28px}.cr-q{font-size:16px}.ar li{font-size:14.5px}.ds p{font-size:22px}.gt{padding:9px 12px}.gt p{font-size:13.5px;line-height:1.36}.t-gatilho .tt{font-size:27px}.st{padding:9px 10px}.st strong{font-size:14px}.st small{font-size:12px}.chips{min-height:120px}.ts-r{font-size:14px}.cp p{font-size:12px}.dias-n b{font-size:38px}.pc-r{margin-bottom:10px}.bar{height:22px}.mp-r{padding:10px 12px;font-size:14px}.to{padding:12px 14px;font-size:14px}.wk-l p{font-size:12.5px;padding:7px 10px}}
+@media(max-height:680px){.nm-pos{font-size:15px;margin-bottom:8px}.nm-c b{font-size:32px}.nm-c{padding:10px;gap:4px}.nm-c span{font-size:11px}.nm-by{margin-top:10px}.t-carta .tt{font-size:24px;margin-bottom:8px}.cr-q{font-size:14.5px}.ar li{font-size:13.5px}.ar{gap:5px;margin-bottom:8px}.cd-by.top{margin-bottom:10px}.gt p{font-size:12.5px}.gt small{font-size:10px;margin-bottom:2px}.t-gatilho .tt{font-size:23px;margin-bottom:8px}.gts{gap:6px}.st small{font-size:11.5px}.st{gap:9px}.stl{gap:6px}.dica{font-size:12.5px;padding:8px 10px}.ot-r p{font-size:12.5px}.ot-r{padding:9px}.chips{min-height:100px}.chp{font-size:11px;padding:5px 8px}.vz{padding:10px}.dias-n b{font-size:30px}.dias{gap:2px}.mp-r{padding:8px 10px;font-size:13px}.mp{gap:6px}.tb-c{min-height:36px;padding:7px;font-size:12px}.wk-d{padding:8px 0}.to{font-size:13px;padding:10px 12px}.tso{gap:6px}.ts-r{min-height:5.5em;font-size:13px}.cp{padding:8px 10px}.cp p{font-size:11.5px;line-height:1.32}.ds p{font-size:19px}.ds{padding:16px}}
+
+.cu{font:inherit;color:inherit;opacity:1;display:inline}
+.cv-media.stat b .cu,.nm-c b .cu,.dias-n b .cu{font-size:inherit!important;opacity:1!important}
+.cv-go{white-space:nowrap}
+.vz-f{margin-top:10px}
+.chips{min-height:120px}
+@keyframes chKeep{to{background:var(--blue);border-color:var(--blue);color:#fff;transform:none;font-size:15px;padding:10px 16px}}
+.fin .chp.ck{background:var(--blue);border-color:var(--blue);color:#fff;transform:none;font-size:15px;padding:10px 16px}
+.t-carta .bd p{font-size:19px;line-height:1.42;margin-bottom:12px}.t-carta .ar li{font-size:17px}.t-carta .tt{font-size:38px}
+@media(max-height:780px){.t-carta .bd p{font-size:16px;margin-bottom:9px}.t-carta .ar li{font-size:14.5px}.t-carta .tt{font-size:28px}}
+@media(max-height:680px){.t-carta .bd p{font-size:14.5px;margin-bottom:7px}.t-carta .ar li{font-size:13.5px}.t-carta .tt{font-size:24px}}
+.t-desafio .dc-f{margin-top:18px}
+@media(min-height:781px){.gt{padding:14px 16px}.gt p{font-size:16px;line-height:1.42}.gts{gap:12px}.gt small{font-size:12px}.chips{min-height:160px}.bar{height:32px}.pc-r{margin-bottom:20px}.st{padding:14px}.st strong{font-size:16.5px}.st small{font-size:13.5px}.stl{gap:12px}.ot-r{padding:15px}.ot-r p{font-size:15px}.mp-r{padding:15px 16px;font-size:16.5px}.mp{gap:10px}.cp{padding:14px}.cp p{font-size:13.5px}.to{padding:17px 18px;font-size:16.5px}.tb-c{min-height:50px;font-size:14px}.wk-d{padding:14px 0}.wk-l p{font-size:14.5px;padding:11px 14px}}
+@media(max-height:680px){.t-edicao .ed-p p{font-size:13.5px;line-height:1.36}.t-edicao .ed-band{padding:7px 10px;margin-bottom:8px;font-size:12px}.t-edicao .ed-h{font-size:20px}.t-edicao ul li{padding:5px 8px 5px 26px;font-size:12.5px;margin-bottom:3px}.t-edicao .ed-s{margin:6px 0 3px;font-size:12px}}
+</style><link rel="stylesheet" href="../casos-desktop.css"><script>document.documentElement.className='js'</script></head><body>
+<div class="wrap">
+<div class="hud"><div class="bars"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div><a class="x" href="../index.html" aria-label="Fechar">✕</a></div>
+<main class="deck">
+<section class="tela t-capa" data-d="1903"><div class="cv-top a" style="--d:0.10s"><span class="pill">Vol. 06</span><span class="cv-w">Pith</span></div>
+<h1 class="cv-t a" style="--d:0.24s">Como trazer de volta quem <mark class="bx">sumiu</mark></h1>
+<p class="cv-sub a" style="--d:0.38s">O Duolingo trata o cliente que sumiu como um grupo com nome, um canal protegido e um teste em andamento. Não como uma mensagem de cobrança.</p>
+<div class="cv-media stat a" style="--d:0.92s"><small>Dias sem abrir o app até virar "ressuscitado"</small><b><span class="cu" data-from="0" data-suf="" data-to="30">30</span></b><span>a linha entre pausa e perda</span></div>
+<div class="cv-foot a" style="--d:1.06s"><img alt="" class="av" src="../img/avatar.png"/><div><b>Lucas Buarque</b><small>Duolingo · Growth model e Lenny's Newsletter</small></div><span class="cv-go">Toque →</span></div></section>
+<section class="tela t-overview t-numeros" data-d="2617"><p class="kk y a" style="--d:0.10s">Overview</p><p class="nm-pos a" style="--d:0.24s">Um app com centenas de milhões de usuários tratou o retorno como sistema, e os números mostram onde está o ganho.</p><div class="nm"><div class="nm-c a" style="--d:0.74s"><b>4,5x </b><span>usuários diários em quatro anos, segundo o ex-CPO</span></div><div class="nm-c a" style="--d:1.00s"><b><span class="cu" data-from="1" data-suf="x" data-to="5">5x</span></b><span>impacto de reter quem já usa, contra a 2ª melhor alavanca</span></div><div class="nm-c a" style="--d:1.26s"><b><span class="cu" data-from="0" data-suf="%" data-to="5">5%</span></b><span>dos usuários do dia estavam voltando após 30 dias (2017)</span></div><div class="nm-c a" style="--d:1.52s"><b><span class="cu" data-from="0" data-suf="" data-to="30">30</span></b><span>dias sem abrir o app é onde o Duolingo chama de "ressuscitado"</span></div></div><div class="nm-by a" style="--d:1.78s"><img alt="" class="av" src="../img/avatar.png"/><span>Análise de Lucas Buarque · Pith Vol. 06</span></div></section>
+<section class="tela t-carta" data-d="3437"><div class="cd-by top a" style="--d:0.10s"><img alt="" class="av" src="../img/avatar.png"/><div><b>Lucas Buarque</b><small>Carta do autor</small></div></div><h2 class="tt a" style="--d:0.24s">Quem sumiu quase nunca <mark class="bx">avisa</mark></h2><div class="bd"><p class="a" style="--d:0.52s">Ele só deixa de aparecer. E, na maioria dos negócios, ninguém percebe até o mês fechar.</p><p class="a" style="--d:0.97s"><b>Exemplo:</b> você tem 300 clientes com cartão fidelidade. Em 60 dias, 90 não voltaram. Você sabe quantos são, há quanto tempo e o que cada um comprava?</p></div><ul class="ar"><li class="a" style="--d:1.53s">Quem comprava toda semana e parou</li><li class="a" style="--d:1.79s">Quem veio uma vez e nunca voltou</li><li class="a" style="--d:2.05s">Quem some e volta sozinho, de tempos em tempos</li></ul><p class="cr-q a" style="--d:2.31s">Se eu pedisse agora a lista de quem sumiu há mais de 30 dias, você teria?</p></section>
+<section class="tela t-grande" data-d="2245"><h2 class="gr m" data-adv="0.70"><span class="wd" style="--d:0.15s">E</span><span class="wd" style="--d:0.26s">se</span><span class="wd" style="--d:0.37s">quem</span><span class="wd" style="--d:0.48s">sumiu</span><span class="wd" style="--d:0.59s"><mark class="bx">não estiver perdido</mark>?</span></h2><p class="gr-x a" style="--d:0.70s">Hoje vamos entender como o Duolingo trata o retorno de cada pessoa, e sair com uma régua de reativação pronta para testar.</p><p class="gr-s a" style="--d:1.21s">Vol. 06 · Parte 01</p></section>
+<section class="tela t-grande" data-d="2461"><h2 class="gr m" data-adv="0.92"><span class="wd" style="--d:0.15s">Voltar</span><span class="wd" style="--d:0.26s">é</span><span class="wd" style="--d:0.37s">um</span><span class="wd" style="--d:0.48s"><mark class="bx">sistema</mark>,</span><span class="wd" style="--d:0.59s">não</span><span class="wd" style="--d:0.70s">uma</span><span class="wd" style="--d:0.81s">mensagem.</span></h2><p class="gr-x a" style="--d:0.92s">O Duolingo separa as pessoas em estados, protege o canal, troca a mensagem e mede o que acontece depois.</p><p class="gr-s a" style="--d:1.40s">Jorge Mazal e a equipe do Duolingo</p></section>
+<section class="tela t-viz" data-d="4050"><div class="run"><span>PITH · VOL. 06</span><i></i><span>06/28</span></div><p class="kk a" style="--d:0.10s">Parte 01 · O sistema</p><h2 class="tt sm a" style="--d:0.24s">Cada pessoa está em um <mark class="bx">estado</mark></h2><p class="vz-s a" style="margin:-8px 0 12px;font-size:14px;color:var(--gray);--d:0.52s">O Duolingo conta há quantos dias cada usuário não aparece. A barra mostra o tempo parado.</p><div class="vz m" data-adv="0.7" data-dd="4050"><div class="pc-r"><div class="pc-l">Atual</div><div class="bar"><span style="--w:22%;--d:1.0s">até 7 dias</span></div></div><div class="pc-r"><div class="pc-l">Reativado</div><div class="bar"><span style="--w:58%;--d:1.6s">7 a 29 dias</span></div></div><div class="pc-r"><div class="pc-l">Ressuscitado</div><div class="bar n"><span style="--w:100%;--d:2.1s">30+ dias</span></div></div></div><div class="po a" style="--d:0.98s">Cada estado pede <b>uma conversa diferente</b>. Quem some há 5 dias não é quem some há 90.</div><p class="vz-f a" style="--d:1.43s">Fonte: blog do Duolingo, modelo de crescimento (2023). Larguras das barras são ilustração.</p></section>
+<section class="tela t-desafio" data-d="1507"><div class="run"><span>PITH · VOL. 06</span><i></i><span>07/28</span></div><p class="kk a" style="--d:0.10s">Parte 01 · O desafio</p><div class="ds a" style="--d:0.24s"><small>O desafio de hoje</small><p>Montar a sua <b>régua de retorno</b>: quem está em cada estado, há quantos dias, e a mensagem para cada grupo, em 20 minutos.</p></div><p class="dc-f a" style="--d:0.38s">No fim você terá três grupos, três mensagens e um primeiro teste marcado.</p></section>
+<section class="tela t-viz" data-d="3500"><div class="run"><span>PITH · VOL. 06</span><i></i><span>08/28</span></div><p class="kk a" style="--d:0.10s">Parte 02 · Dados</p><h2 class="tt sm a" style="--d:0.24s">Uma novidade trouxe mais <mark class="bx">gente de volta</mark></h2><p class="vz-s a" style="margin:-8px 0 12px;font-size:14px;color:var(--gray);--d:0.52s">Parcela dos usuários do dia que estavam voltando depois de 30 dias parados.</p><div class="vz m" data-adv="0.7" data-dd="3500"><div class="pc-r"><div class="pc-l">Dia normal</div><div class="bar"><span style="--w:62%;--d:1.0s">5% dos usuários do dia</span></div></div><div class="pc-r"><div class="pc-l">Dia do e-mail</div><div class="bar n"><span style="--w:100%;--d:1.6s">8% dos usuários do dia</span></div></div></div><div class="po a" style="--d:0.95s">O e-mail anunciava o curso de japonês. <b>O que trouxe a pessoa foi uma novidade, não uma cobrança.</b></div><p class="vz-f a" style="--d:1.40s">Fonte: blog do Duolingo, Conor Walsh (30/08/2017). Larguras das barras proporcionais a 5% e 8%.</p></section>
+<section class="tela t-texto" data-d="3061"><div class="run"><span>PITH · VOL. 06</span><i></i><span>09/28</span></div><p class="kk a" style="--d:0.10s">Parte 02 · Dados</p><h2 class="tt a" style="--d:0.24s">Quem volta é <mark class="bx">frágil</mark></h2><div class="bd"><p class="a" style="--d:0.52s">Na análise do Duolingo, quem voltava depois de 30 dias tinha cerca de 20% menos chance de continuar usando o app do que um usuário novo, aos 7 e aos 14 dias.</p><p class="a" style="--d:1.09s">Ou seja: o retorno é só a metade do trabalho. A outra metade é fazer essa pessoa ficar.</p></div><div class="po a" style="--d:1.55s">Quem volta precisa de um motivo para <b>voltar de novo</b>.</div><p class="gk a" style="--d:2.00s">Quanto vale reter, e não só atrair? <b>→</b></p></section>
+<section class="tela t-texto" data-d="3203"><div class="run"><span>PITH · VOL. 06</span><i></i><span>10/28</span></div><p class="kk a" style="--d:0.10s">Parte 02 · Dados</p><h2 class="tt a" style="--d:0.24s">Reter vale <mark class="bx">mais</mark> que atrair</h2><div class="bd"><p class="a" style="--d:0.52s">O Duolingo simulou o que acontece com os usuários diários se cada taxa melhorasse 2% por período. A retenção de quem já usa teve cerca de 5 vezes o impacto da segunda melhor alavanca.</p><p class="a" style="--d:1.14s">Ao subir essa retenção em 21% ao longo de quatro anos, a empresa reduziu em mais de 40% o abandono diário dos usuários mais fiéis.</p></div><div class="po a" style="--d:1.67s">Cuidar de quem já veio costuma render <b>mais</b> que buscar gente nova.</div><p class="gk a" style="--d:2.12s">Agora, uma curiosidade sobre como tudo começou. <b>→</b></p></section>
+<section class="tela t-texto" data-d="2982"><div class="run"><span>PITH · VOL. 06</span><i></i><span>11/28</span></div><p class="kk a" style="--d:0.10s">Curiosidade</p><h2 class="tt a" style="--d:0.24s">Primeiro eles mediram <mark class="bx">manualmente</mark></h2><div class="bd"><p class="a" style="--d:0.52s">Em 2017, a equipe do Duolingo calculou manualmente, no banco de dados, quantos usuários voltavam depois de 30 dias.</p><p class="a" style="--d:1.02s">Só depois transformou o cálculo em métrica automática no painel da empresa.</p></div><div class="po a" style="--d:1.45s">Você não precisa de ferramenta para começar. <b>Precisa de uma lista e de uma data.</b></div><p class="gk a" style="--d:1.90s">Agora o raio-x: cinco mecanismos do sistema. <b>→</b></p></section>
+<section class="tela t-gatilho" data-d="2382"><div class="run"><span>PITH · VOL. 06</span><i></i><span>12/28</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Mecanismo 01</p><h2 class="tt sm a" style="--d:0.24s">Dê nome a cada <mark class="bx">estado</mark></h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>O Duolingo trabalha com sete estados: novo, atual, reativado, ressuscitado, em risco na semana, em risco no mês e dormente. Cada um tem sua taxa de passagem para o próximo.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Segmentar antes de falar:</b> a mesma mensagem para todo mundo erra a maioria. Quem sumiu há pouco tempo pede lembrete. Quem sumiu há muito pede um motivo novo.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Loja com cartão fidelidade, exemplo: <b>ativo</b> (veio nos últimos 14 dias), <b>em risco</b> (15 a 45), <b>dormente</b> (46+). Ajuste à frequência de compra do seu negócio.</p></div></div><p class="gt-src a" style="--d:1.30s">Blog do Duolingo, modelo de crescimento (2023).</p></section>
+<section class="tela t-gatilho" data-d="2368"><div class="run"><span>PITH · VOL. 06</span><i></i><span>13/28</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Mecanismo 02</p><h2 class="tt sm a" style="--d:0.24s">Proteja o <mark class="bx">canal</mark></h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>No Duolingo, a regra foi proteger o canal de notificações. O time podia testar horário, texto e imagem, mas criar uma notificação nova exigia justificativa forte e aprovação do CEO.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Atenção é finita:</b> cada mensagem gasta um pouco da paciência do cliente. Quem pede para sair, segundo o relato, continua fora mesmo depois do teste acabar.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>No WhatsApp, no máximo 1 mensagem de retorno por cliente a cada 30 dias, e só para quem aceitou receber. Bom canal não se reconquista.</p></div></div><p class="gt-src a" style="--d:1.30s">Lenny's Newsletter, Jorge Mazal (2023).</p></section>
+<section class="tela t-gatilho" data-d="2368"><div class="run"><span>PITH · VOL. 06</span><i></i><span>14/28</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Mecanismo 03</p><h2 class="tt sm a" style="--d:0.24s">Mude a <mark class="bx">mensagem</mark></h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>O Duolingo não envia sempre o mesmo texto. Segundo o relato, o ganho veio de dezenas de testes pequenos e de um algoritmo que escolhe qual versão enviar.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Habituação:</b> o que se repete deixa de ser notado. Texto novo volta a chamar atenção e mostra o que funciona.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Três versões da mesma oferta de retorno, mandadas em rodízio para grupos parecidos. Depois de uma semana, mantenha a que mais gerou resposta.</p></div></div><p class="gt-src a" style="--d:1.30s">Lenny's Newsletter, Jorge Mazal (2023).</p></section>
+<section class="tela t-gatilho" data-d="2368"><div class="run"><span>PITH · VOL. 06</span><i></i><span>15/28</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Mecanismo 04</p><h2 class="tt sm a" style="--d:0.24s">Mostre o que ele <mark class="bx">perde</mark></h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>A primeira grande vitória com a sequência de dias foi uma notificação avisando que ela estava prestes a acabar. Com o tempo, a parcela de usuários diários com 7 dias ou mais de sequência quase triplicou, para mais da metade.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Aversão à perda:</b> o que já foi construído pesa mais que o prêmio que ainda não veio. É o mesmo efeito do Vol. 04.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Cartão com 6 de 10 selos, exemplo: “Faltam 4 selos para o seu prêmio. Seus 6 selos estão guardados.” Só vale se for a sua regra.</p></div></div><p class="gt-src a" style="--d:1.30s">Lenny's Newsletter, Jorge Mazal (2023).</p></section>
+<section class="tela t-gatilho" data-d="2380"><div class="run"><span>PITH · VOL. 06</span><i></i><span>16/28</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Mecanismo 05</p><h2 class="tt sm a" style="--d:0.24s">Saiba <mark class="bx">parar</mark></h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>O guia de tom do Duolingo traz como exemplo uma mensagem que admite que as notificações talvez não estejam funcionando e pergunta se o usuário ainda gosta da marca.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Saída honrosa:</b> insistir sem fim cansa. Uma despedida leve preserva a relação e deixa a porta aberta para o retorno.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Depois de 3 tentativas sem resposta, mande uma última mensagem simples, sem culpa, e pause o contato por 90 dias.</p></div></div><p class="gt-src a" style="--d:1.30s">design.duolingo.com, guia de escrita da marca.</p></section>
+<section class="tela t-quiz" data-d="2560"><div class="run"><span>PITH · VOL. 06</span><i></i><span>17/28</span></div><p class="kk a" style="--d:0.10s">Teste rápido</p><h2 class="tt sm a" style="--d:0.24s">A partir de quantos dias parado o Duolingo chama alguém de “ressuscitado”?</h2><div class="qz"><button class="qz-o a" data-ok="0" style="--d:0.52s">7 dias</button><button class="qz-o a" data-ok="0" style="--d:0.78s">14 dias</button><button class="qz-o a" data-ok="1" style="--d:1.04s">Mais de 30 dias</button><button class="qz-o a" data-ok="0" style="--d:1.30s">Mais de 90 dias</button></div><p class="qz-r a" data-c="Isso. Passados 30 dias, o Duolingo entende que a pessoa começa a esquecer o que aprendeu, e trata o retorno como um caso à parte." data-e="A marca é 30 dias. Entre 7 e 29 o usuário é só “reativado”, e as duas situações pedem mensagens diferentes." style="--d:1.56s"></p></section>
+<section class="tela t-outros" data-d="2422"><div class="run"><span>PITH · VOL. 06</span><i></i><span>18/28</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Outros modelos</p><h2 class="tt sm a" style="--d:0.24s">Para <mark class="bx">estudar</mark> depois</h2><div class="ot"><div class="ot-r a" style="--d:0.52s"><strong>Previsão de abandono</strong><p>Descobrir quando cada usuário costuma sumir e agir antes que isso aconteça. É uma das frentes citadas pelo Duolingo em 2017.</p></div><div class="ot-r a" style="--d:0.78s"><strong>Reentrada</strong><p>Receber quem voltou com uma experiência própria, e não como se fosse novo. Também estava no plano de 2017.</p></div><div class="ot-r a" style="--d:1.04s"><strong>Métrica própria</strong><p>Acompanhar a taxa de quem volta como número à parte, e não misturada à retenção geral.</p></div></div><p class="dc-f a" style="--d:1.30s">Cada um é um tema à parte dentro da equipe de crescimento do Duolingo.</p></section>
+<section class="tela t-texto" data-d="3354"><div class="run"><span>PITH · VOL. 06</span><i></i><span>19/28</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Limites</p><h2 class="tt a" style="--d:0.24s">O app tem <mark class="bx">hábito</mark>. A loja tem ciclo.</h2><div class="bd"><p class="a" style="--d:0.52s">O Duolingo mede dias porque o produto pede uso diário. Em loja, o cliente compra a cada 15, 30 ou 60 dias, e a sua régua precisa respeitar isso.</p><p class="a" style="--d:1.07s">A sequência de dias é parte do app. No cartão fidelidade, o equivalente são os selos acumulados, e eles só funcionam como motivo de volta se a regra permitir.</p><p class="a" style="--d:1.65s">Parte dos números vem da própria empresa, em relatos de ex-executivos. Eles mostram um caminho, não uma garantia de que vai funcionar na sua loja.</p></div><div class="po a" style="--d:2.20s">Use como método de teste, não como promessa de resultado.</div></section>
+<section class="tela t-passos" data-d="2400"><div class="run"><span>PITH · VOL. 06</span><i></i><span>20/28</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Frameworks</p><h2 class="tt sm a" style="--d:0.24s">Da lista ao <mark class="bx">grupo</mark></h2><div class="stl"><div class="st a" style="--d:0.52s"><span>1</span><div><strong>Exporte quem comprou nos últimos 120 dias</strong><small><i>Resultado:</i> uma lista com nome, última visita e quantas vezes veio</small></div></div><div class="st a" style="--d:0.78s"><span>2</span><div><strong>Calcule há quantos dias cada um não aparece</strong><small><i>Resultado:</i> uma coluna nova na mesma planilha</small></div></div><div class="st a" style="--d:1.04s"><span>3</span><div><strong>Defina seus 3 grupos: ativo, em risco e dormente</strong><small><i>Resultado:</i> cada cliente em um grupo só</small></div></div><div class="st a" style="--d:1.30s"><span>4</span><div><strong>Separe quem aceitou receber mensagens</strong><small><i>Resultado:</i> uma lista pronta para contato</small></div></div></div><div class="dica a" style="--d:1.56s"><i>Dica:</i> Use o ciclo de compra da sua loja para marcar os cortes, não os números do exemplo.</div></section>
+<section class="tela t-passos" data-d="2400"><div class="run"><span>PITH · VOL. 06</span><i></i><span>21/28</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Passo a passo</p><h2 class="tt sm a" style="--d:0.24s">Do grupo ao primeiro <mark class="bx">teste</mark></h2><div class="stl"><div class="st a" style="--d:0.52s"><span>5</span><div><strong>Escolha um grupo para começar</strong><small><i>Resultado:</i> o “em risco”, em geral o mais fácil de recuperar</small></div></div><div class="st a" style="--d:0.78s"><span>6</span><div><strong>Divida a lista ao meio, ao acaso</strong><small><i>Resultado:</i> grupo que recebe e grupo de controle, que não recebe</small></div></div><div class="st a" style="--d:1.04s"><span>7</span><div><strong>Mande a mensagem só para o primeiro grupo</strong><small><i>Resultado:</i> uma mensagem enviada, com data anotada</small></div></div><div class="st a" style="--d:1.30s"><span>8</span><div><strong>Compare em 7 dias quem voltou nos dois grupos</strong><small><i>Resultado:</i> um número de cada lado</small></div></div></div><div class="dica a" style="--d:1.56s"><i>Dica:</i> Sem grupo de controle, você não sabe se voltaram por causa da mensagem ou por conta própria.</div></section>
+<section class="tela t-mapa" data-d="3248"><div class="run"><span>PITH · VOL. 06</span><i></i><span>22/28</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Tabela para preencher</p><h2 class="tt sm a" style="--d:0.24s">Sua régua de <mark class="bx">retorno</mark></h2><div class="tb"><div class="tb-r tb-h a" style="--d:0.52s"><span>Grupo</span><span>Dias sem vir</span><span>Mensagem</span></div><span class="tb-tag a" style="--d:0.78s">Exemplo</span><div class="tb-r tb-ex a" style="--d:0.92s"><div class="tb-c">Em risco</div><div class="tb-c">15 a 45</div><div class="tb-c">Lembrete simples com os selos que ele já tem</div></div><span class="tb-tag a" style="--d:1.18s">Seu mapa</span><div class="tb-r a" style="--d:1.32s"><div class="tb-c ix" contenteditable="true" data-p="Grupo"></div><div class="tb-c ix" contenteditable="true" data-p="Dias sem vir"></div><div class="tb-c ix" contenteditable="true" data-p="Mensagem"></div></div><div class="tb-r a" style="--d:1.58s"><div class="tb-c ix" contenteditable="true" data-p="Grupo"></div><div class="tb-c ix" contenteditable="true" data-p="Dias sem vir"></div><div class="tb-c ix" contenteditable="true" data-p="Mensagem"></div></div><div class="tb-r a" style="--d:1.84s"><div class="tb-c ix" contenteditable="true" data-p="Grupo"></div><div class="tb-c ix" contenteditable="true" data-p="Dias sem vir"></div><div class="tb-c ix" contenteditable="true" data-p="Mensagem"></div></div></div><p class="dc-f a" style="--d:2.10s">Toque nas linhas em branco e escreva. Um grupo e uma mensagem já bastam para começar.</p></section>
+<section class="tela t-copiar" data-d="2000"><div class="run"><span>PITH · VOL. 06</span><i></i><span>23/28</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Para copiar hoje</p><h2 class="tt sm a" style="--d:0.24s">Três mensagens <mark class="bx">prontas</mark></h2><div class="cps"><div class="cp a" style="--d:0.52s"><div><strong>Em risco · lembrete com progresso</strong><p>Oi [nome], tudo bem? Seu cartão da [loja] está com [X] selos. Faltam [Y] para o seu prêmio. Passe por aqui quando puder.</p></div><button class="cp-b" data-t="Oi [nome], tudo bem? Seu cartão da [loja] está com [X] selos. Faltam [Y] para o seu prêmio. Passe por aqui quando puder.">Copiar</button></div><div class="cp a" style="--d:0.78s"><div><strong>Dormente · motivo novo</strong><p>Oi [nome], faz um tempo que não nos vemos. Chegou [novidade] na [loja] e lembrei de você. Se quiser conhecer, estamos esperando.</p></div><button class="cp-b" data-t="Oi [nome], faz um tempo que não nos vemos. Chegou [novidade] na [loja] e lembrei de você. Se quiser conhecer, estamos esperando.">Copiar</button></div><div class="cp a" style="--d:1.04s"><div><strong>Despedida · última mensagem</strong><p>Oi [nome], não vou mais insistir por aqui. Se um dia quiser voltar, seu cartão continua com a gente. Obrigado por ter passado.</p></div><button class="cp-b" data-t="Oi [nome], não vou mais insistir por aqui. Se um dia quiser voltar, seu cartão continua com a gente. Obrigado por ter passado.">Copiar</button></div></div></section>
+<section class="tela t-teste" data-d="2513"><div class="run"><span>PITH · VOL. 06</span><i></i><span>24/28</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Seu primeiro teste</p><h2 class="tt sm a" style="--d:0.24s">Escolha <mark class="bx">um</mark> teste</h2><p class="dc-f a" style="margin:-6px 0 12px;--d:0.52s">Um só. O resto fica para a semana que vem.</p><div class="tso"><button class="to a" data-r="Escreva 3 versões da mensagem, cada uma em 5 minutos. Mande a melhor para metade do grupo e deixe a outra metade sem receber." style="--d:0.89s">Lembrete com progresso para o grupo em risco</button><button class="to a" data-r="Escolha 1 novidade real da loja e escreva a mensagem em 2 linhas. Mande para metade da lista e compare em 7 dias." style="--d:1.15s">Novidade para o grupo dormente</button><button class="to a" data-r="Escreva 3 versões leves e mande a melhor. Anote quem responde e quem pede para sair." style="--d:1.41s">Despedida para quem não respondeu a 3 tentativas</button></div><div class="ts-r a" data-f="Anote o número de cada grupo. Sem número, o teste não conta." style="--d:1.67s">Toque numa opção para ver o próximo passo.</div></section>
+<section class="tela t-caderno" data-d="1220"><p class="kk a" style="--d:0.10s">Do meu caderno</p><blockquote class="a" style="--d:0.24s">“Esta é uma ideia que eu aprendi e vou executar, testar e medir na prática. Por enquanto ainda não tenho resultado. Quando tiver, atualizo este caso com os números reais, sejam eles bons ou não.”</blockquote><div class="cd-by a" style="--d:0.38s"><img alt="" class="av" src="../img/avatar.png"/><div><b>Lucas Buarque</b><small>CEO, IndiqAI</small></div></div></section>
+<section class="tela t-lista" data-d="2520"><p class="kk a" style="--d:0.10s">Para salvar</p><h2 class="tt a" style="--d:0.24s">O caso em 5 linhas</h2><ol class="ls"><li class="a" style="--d:0.52s"><span>1</span>Cliente sumido é um estado, não uma perda. Dê nome a cada um.</li><li class="a" style="--d:0.78s"><span>2</span>Proteja o canal: poucas mensagens, só para quem aceitou.</li><li class="a" style="--d:1.04s"><span>3</span>Mude a mensagem e use a novidade como motivo de volta.</li><li class="a" style="--d:1.30s"><span>4</span>Mostre o que a pessoa já construiu, se a regra permitir.</li><li class="a" style="--d:1.56s"><span>5</span>Sem grupo de controle, você não sabe se a mensagem funcionou.</li></ol></section>
+<section class="tela t-prompt" data-d="1871"><p class="kk y a" style="--d:0.10s">Para aplicar</p><h2 class="tt w a" style="--d:0.24s"><mark class="bx">Treino</mark> da semana</h2><p class="pr-s a" style="--d:0.52s">Cole numa IA. 15 minutos por dia, 7 dias.</p><pre class="pr a" style="--d:0.89s">Atue como meu consultor de retenção, no estilo do sistema de reativação do Duolingo. Meu negócio é: [descreva em uma frase]. Meus clientes compram em média a cada [número] dias e eu tenho [número] clientes cadastrados.
+Conduza-me por 7 dias, uma tarefa de até 15 minutos por dia:
+Dia 1: ajude-me a definir três grupos (ativo, em risco, dormente) com cortes em dias, de acordo com o meu ciclo de compra.
+Dia 2: diga que colunas preciso na minha planilha e como calcular os dias sem visita.
+Dia 3: escreva 3 versões de mensagem de lembrete para o grupo em risco, curtas e sem culpa.
+Dia 4: escreva 2 versões de mensagem com uma novidade real para o grupo dormente, que eu vou informar.
+Dia 5: monte o desenho do teste: como dividir a lista ao meio, quem recebe, quem fica de controle e quando contar.
+Dia 6: escreva uma mensagem de despedida leve para quem não responder a 3 tentativas.
+Dia 7: ajude-me a comparar os resultados dos dois grupos e dizer o que manter ou ajustar.
+Comece pelo Dia 1. Só avance quando eu disser "feito".</pre><button class="pr-b a" data-t='Atue como meu consultor de retenção, no estilo do sistema de reativação do Duolingo. Meu negócio é: [descreva em uma frase]. Meus clientes compram em média a cada [número] dias e eu tenho [número] clientes cadastrados.
+Conduza-me por 7 dias, uma tarefa de até 15 minutos por dia:
+Dia 1: ajude-me a definir três grupos (ativo, em risco, dormente) com cortes em dias, de acordo com o meu ciclo de compra.
+Dia 2: diga que colunas preciso na minha planilha e como calcular os dias sem visita.
+Dia 3: escreva 3 versões de mensagem de lembrete para o grupo em risco, curtas e sem culpa.
+Dia 4: escreva 2 versões de mensagem com uma novidade real para o grupo dormente, que eu vou informar.
+Dia 5: monte o desenho do teste: como dividir a lista ao meio, quem recebe, quem fica de controle e quando contar.
+Dia 6: escreva uma mensagem de despedida leve para quem não responder a 3 tentativas.
+Dia 7: ajude-me a comparar os resultados dos dois grupos e dizer o que manter ou ajustar.
+Comece pelo Dia 1. Só avance quando eu disser "feito".' style="--d:1.03s">Copiar prompt</button></section>
+<section class="tela t-fim" data-d="1869"><h2 class="fm a" style="--d:0.10s">Quem sumiu não está perdido. Está esperando um motivo.</h2><div class="fm-a a" style="--d:0.24s"><a class="b1" data-go="0" href="#">Ler de novo</a><a class="b2" href="../index.html">Mais casos</a></div><div class="fm-n a" style="--d:0.38s"><small>Você terminou o Vol. 06</small><b>Próximo: Netflix: a cultura que virou manual</b><span>Chega no domingo</span></div><p class="fm-f a" style="--d:0.52s">Fontes: Blog do Duolingo, Conor Walsh, "Back from the brink: what Duolingo learned about its resurrected users" (30/08/2017); blog do Duolingo, Erin Gustafson, "Growth model" (17/02/2023); Lenny's Newsletter, Jorge Mazal, "How Duolingo reignited user growth" (2023); design.duolingo.com, guia de escrita; Nunes e Drèze, Journal of Consumer Research (2006), no Vol. 04.</p></section>
+</main><i class="nx">→</i></div>
+<script>
+(function(){
+var W=document.querySelector('.wrap'),d=document.querySelector('.deck'),H=document.querySelector('.hud'),T=[].slice.call(d.children),B=[].slice.call(document.querySelectorAll('.bars i')),cur=-1,done=false,tm=0,tok=0,DK='.t-grande,.t-historia,.t-prompt,.t-fim,.t-overview',FN=location.pathname.split('/').pop();
+function counters(t,run){
+ var my=++tok;
+ [].forEach.call(t.querySelectorAll('.cu'),function(e){
+  var f=+e.dataset.from,to=+e.dataset.to,s=e.dataset.suf||'';
+  if(!run){e.textContent=to+s;return}
+  var a=e.closest('.a'),dl=((a?parseFloat(a.style.getPropertyValue('--d')):0)||0)*1000+250,t0=performance.now();
+  e.textContent=f+s;
+  (function step(ts){var p=Math.min(1,Math.max(0,(ts-t0-dl)/1300));p=1-Math.pow(1-p,3);if(my!==tok)return;if(my!==tok)return;e.textContent=Math.round(f+(to-f)*p)+s;if(p<1&&my===tok)requestAnimationFrame(step)})(t0);
+ });
+}
+function fin(natural){
+ var t=T[cur];if(!t)return;clearTimeout(tm);
+ if(!natural){t.classList.add('fin');counters(t,false)}
+ done=true;W.classList.add('rdy');
+}
+function act(i){
+ var t=T[i],p=T[cur>=0?cur:0];
+ T.forEach(function(x,j){if(Math.abs(j-i)>1&&x.classList.contains('act')){x.classList.remove('act','fin');counters(x,false)}});
+ W.classList.remove('rdy');clearTimeout(tm);
+ if(t.classList.contains('act')){done=true;W.classList.add('rdy');return}
+ void t.offsetWidth;t.classList.add('act');counters(t,true);
+ done=false;tm=setTimeout(function(){fin(true)},(+t.dataset.d||900));
+}
+function go(i){i=Math.max(0,Math.min(T.length-1,i));d.scrollTo({left:i*d.clientWidth,behavior:'smooth'})}
+function adv(){if(!done){fin(false);return}go(cur+1)}
+function mark(){
+ var n=Math.max(0,Math.min(T.length-1,Math.round(d.scrollLeft/d.clientWidth)));
+ if(n===cur)return;
+ var old=T[cur];cur=n;
+ if(old){counters(old,false)}
+ act(n);
+ var dk=!!T[cur].matches(DK);H.classList.toggle('dk',dk);W.classList.toggle('dk',dk);W.classList.toggle('last',cur===T.length-1);W.classList.toggle('first',cur===0);
+ B.forEach(function(b,j){b.classList.toggle('done',j<=cur)});
+ try{localStorage.setItem('pith-t-'+FN,cur);localStorage.setItem('pith-n-'+FN,T.length)}catch(e){}
+}
+d.addEventListener('scroll',mark,{passive:true});
+d.addEventListener('click',function(e){if(e.target.closest('a,button,pre,.qz,.ix'))return;var r=d.getBoundingClientRect();if(e.clientX-r.left<r.width*.3)go(cur-1);else adv()});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')adv();if(e.key==='ArrowLeft')go(cur-1)});
+[].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.go)})});
+[].forEach.call(document.querySelectorAll('.pr-b,.cp-b'),function(b){var l=b.textContent;b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.t);b.textContent='Copiado ✓';setTimeout(function(){b.textContent=l},1800)})});
+[].forEach.call(document.querySelectorAll('.qz'),function(q){q.addEventListener('click',function(e){var o=e.target.closest('.qz-o');if(!o||q.classList.contains('done'))return;o.classList.add('pick');q.classList.add('done');var r=q.parentNode.querySelector('.qz-r'),ok=o.dataset.ok==='1';r.innerHTML='<b>'+(ok?'Acertou.':'Quase.')+'</b>'+(ok?r.dataset.c:r.dataset.e)})});
+/* mapear: energia / neutro / peso */
+var MP=['Toque','Energia','Neutro','Peso'];
+[].forEach.call(document.querySelectorAll('.mp-r'),function(b){b.addEventListener('click',function(){
+ var s=(+b.dataset.s+1)%4;b.dataset.s=s;b.querySelector('em').textContent=MP[s];
+ var sc=b.closest('.tela'),c=[0,0,0,0];[].forEach.call(sc.querySelectorAll('.mp-r'),function(x){c[+x.dataset.s]++});
+ sc.querySelector('.mp-t').innerHTML='Energia: '+c[1]+' · Neutro: '+c[2]+' · Peso: '+c[3]+(c[3]?'<b>As de Peso são as primeiras candidatas a passar adiante.</b>':'');
+})});
+/* semana-modelo */
+var WK=['Free','Focus','Buffer'];
+function wkTally(sc){var c=[0,0,0];[].forEach.call(sc.querySelectorAll('.wk-d'),function(x){c[+x.dataset.s]++});sc.querySelector('.wk-t').textContent='Free: '+c[0]+' · Focus: '+c[1]+' · Buffer: '+c[2]}
+[].forEach.call(document.querySelectorAll('.wk-d'),function(b){b.addEventListener('click',function(){var s=(+b.dataset.s+1)%3;b.dataset.s=s;b.querySelector('i').textContent=WK[s];wkTally(b.closest('.tela'))})});
+[].forEach.call(document.querySelectorAll('.wk'),function(w){wkTally(w.closest('.tela'))});
+/* primeiro teste */
+[].forEach.call(document.querySelectorAll('.to'),function(b){b.addEventListener('click',function(){
+ var sc=b.closest('.tela');[].forEach.call(sc.querySelectorAll('.to'),function(x){x.classList.remove('on')});b.classList.add('on');
+ var r=sc.querySelector('.ts-r');r.innerHTML='<b>Seu próximo passo</b>'+b.dataset.r+' '+r.dataset.f;
+})});
+mark();
+})();
+</script>
+<script src="../casos-desktop.js" defer></script>
+</body></html>
