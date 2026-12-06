@@ -1,0 +1,396 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>O e-mail que abriu a porta da [[OpenAI]] — Pith</title><meta name="theme-color" content="#000">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#0075de;--bp:#0a58c9;--bp2:#0847a3;--sky:#62aef0;--ink:#0b0b0b;--gray:#615d59;--stone:#a39e98;--line:#dddddd;--hi:#ffe14d;--serif:'Source Serif 4',Georgia,serif}
+*{box-sizing:border-box;margin:0}html,body{height:100%;background:#fff;overflow:hidden;-webkit-tap-highlight-color:transparent}
+body{font-family:Inter,sans-serif;font-feature-settings:"lnum";color:var(--ink);display:flex;justify-content:center}
+.wrap{position:relative;height:100dvh;width:min(100vw,calc(100dvh*.5625));overflow:hidden}
+.deck{display:flex;height:100%;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain;touch-action:pan-x}
+.deck::-webkit-scrollbar{display:none}
+.tela{position:relative;flex:none;width:100%;height:100%;scroll-snap-align:start;overflow:hidden;padding:calc(env(safe-area-inset-top) + 58px) 24px 30px;display:flex;flex-direction:column;
+ background-color:#fff;background-image:linear-gradient(rgba(37,55,177,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(37,55,177,.07) 1px,transparent 1px);background-size:26px 26px}
+.t-grande,.t-historia,.t-prompt,.t-fim,.t-overview{background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);color:#fff}
+.hud{position:absolute;top:0;left:0;right:0;z-index:5;padding:calc(env(safe-area-inset-top) + 10px) 12px 0;pointer-events:none}
+.bars{display:flex;gap:4px}.bars i{flex:1;height:3px;border-radius:3px;background:rgba(0,0,0,.12);overflow:hidden}.bars u{display:block;height:100%;width:0;background:var(--ink);transition:width .3s}.bars i.done u{width:100%}
+.hud.dk .bars i{background:rgba(255,255,255,.3)}.hud.dk .bars u{background:#fff}
+.x{pointer-events:auto;position:absolute;right:12px;top:calc(env(safe-area-inset-top) + 22px);width:32px;height:32px;border-radius:50%;background:#fff;border:1px solid var(--line);color:var(--ink);display:grid;place-items:center;font-size:15px;text-decoration:none}
+.hud.dk .x{background:rgba(255,255,255,.18);border-color:transparent;color:#fff}
+/* marca-texto de palavra: caixa azul como nas referências */
+mark.bx{background:none;color:var(--blue);padding:0 .12em;border:.06em solid var(--blue);border-radius:.18em;display:inline-block;line-height:1.05;background:rgba(0,117,222,.06)}
+.t-grande mark.bx,.t-historia mark.bx,.t-fim mark.bx,.t-prompt mark.bx{color:#fff;border-color:#fff;background:rgba(255,255,255,.12)}
+.pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:9999px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:600;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.av{width:44px;height:44px;border-radius:50%;flex:none}
+/* capa */
+.t-capa{padding-top:calc(env(safe-area-inset-top) + 64px)}
+.cv-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px;padding-right:44px}
+.cv-w{font-weight:700;letter-spacing:-.02em;font-size:15px}
+.cv-t{font-weight:800;font-size:56px;line-height:.98;letter-spacing:-.05em;margin-bottom:14px}
+.cv-sub{font-size:17px;line-height:1.4;color:var(--gray);letter-spacing:-.01em;max-width:30ch}
+.cv-media{margin:22px 0 0;flex:1;min-height:0;border-radius:16px;overflow:hidden;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.06) 0 14px 28px;border:1px solid var(--line);background:#fff}
+.cv-media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+.cv-media.stat{background:var(--bp);color:#fff;border:0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:26px;gap:6px;background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:26px 26px}
+.cv-media.stat small{font-size:13px;font-weight:600;opacity:.8}.cv-media.stat b{font-size:92px;line-height:.9;font-weight:800;letter-spacing:-.06em;white-space:nowrap}.cv-media.stat span{font-size:15px;opacity:.9}
+.cv-foot{display:flex;align-items:center;gap:12px;margin-top:16px;font-size:14px}.cv-foot b{display:block;font-size:15px}.cv-foot small{color:var(--gray);font-size:12px}
+.cv-go{margin-left:auto;font-size:13px;font-weight:600;color:var(--blue)}
+/* tipografia */
+.run{display:flex;align-items:center;gap:10px;font-size:10px;font-weight:600;letter-spacing:.12em;color:var(--stone);margin-bottom:26px;padding-right:44px}.run i{flex:1;height:1px;background:var(--line)}
+.kk{align-self:flex-start;display:inline-flex;padding:5px 12px;border-radius:9999px;background:#fff;border:1px solid var(--line);color:var(--blue);font-size:12px;font-weight:600;margin-bottom:14px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.kk.y{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.3);color:#fff}
+.tt{font-weight:800;font-size:38px;line-height:1.05;letter-spacing:-.045em;margin-bottom:18px}.tt.sm{font-size:28px;letter-spacing:-.03em;line-height:1.12}.tt.w{color:#fff}
+.bd{flex:0 0 auto}.bd p{font-size:18px;line-height:1.5;letter-spacing:-.01em;color:#1f1f1f;margin-bottom:14px}
+.bd b{background:linear-gradient(transparent 55%,var(--hi) 55%);font-weight:600}
+.bd.w p{color:rgba(255,255,255,.9)}.t-historia .bd b{background:none;color:#fff;border-bottom:2px solid var(--hi)}
+.po{margin-top:auto;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-weight:600;font-size:18px;line-height:1.35;letter-spacing:-.015em;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.05) 0 14px 28px}
+.po::before{content:"A lição";display:block;font-size:12px;font-weight:600;color:var(--blue);margin-bottom:6px}
+.po em{font-style:normal;background:linear-gradient(transparent 55%,var(--hi) 55%)}
+.gk{margin-top:14px;font-size:14px;font-weight:600;color:var(--blue)}.gk b{display:inline-block;animation:nudge 1.4s infinite}
+@keyframes nudge{50%{transform:translateX(5px)}}.po+.gk{margin-top:12px}.bd+.gk{margin-top:auto}
+/* edição */
+.ed-band{align-self:flex-start;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:14px;font-weight:500;line-height:1.4;box-shadow:0 1px 3px rgba(0,0,0,.05);margin-bottom:20px}
+.ed-h{font-weight:800;font-size:30px;letter-spacing:-.04em;line-height:1.05;margin-bottom:12px}.ed-h span{font-size:30px;float:none;margin:0;color:inherit}
+.ed-p p{font-size:17px;line-height:1.5;color:#1f1f1f}
+.ed-s{font-size:13px;font-weight:700;letter-spacing:.02em;margin:20px 0 8px;color:var(--blue);font-style:normal;text-align:left}.ed-s.r{text-align:left}
+.t-edicao ul{padding-left:0;list-style:none;margin:0!important}.t-edicao ul li{font-size:15px;line-height:1.4;padding:9px 12px 9px 34px;position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;color:#222}
+.t-edicao ul li::before{content:"✓";position:absolute;left:12px;color:var(--blue);font-weight:700}
+/* overview */
+.ov{background:#fff;color:var(--ink);border-radius:16px;overflow:hidden;box-shadow:rgba(0,0,0,.1) 0 20px 40px}
+.t-overview{justify-content:center}
+.ov-h{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line)}.ov-h b{font-size:20px;font-weight:800;letter-spacing:-.03em}
+.ov-h svg{display:none}.ov-h::before{content:"";width:22px;height:22px;border-radius:6px;background:var(--blue)}
+.ov-r{padding:11px 16px;border-bottom:1px solid #eee;display:flex;flex-direction:column;gap:2px}.ov-r:last-child{border:0}
+.ov-r small{font-size:12px;font-weight:600;color:var(--blue)}.ov-r b{font-size:16px;font-weight:500;line-height:1.3}
+/* grande */
+.t-grande{justify-content:center}.gr{font-weight:800;font-size:60px;line-height:.98;letter-spacing:-.05em}
+.gr-x{font-size:18px;line-height:1.45;margin-top:22px;max-width:30ch;opacity:.92}.gr-s{margin-top:18px;font-size:13px;font-weight:600;color:#cfe4ff}
+.gr-av,.fm-av{position:absolute;left:24px;bottom:30px;width:64px;height:64px;border-radius:50%;border:0}
+/* duas */
+.dc{border-radius:14px;padding:16px 18px;margin-bottom:12px;border:1px solid var(--line);background:#fff;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.05) 0 14px 28px}
+.dc small{font-size:12px;font-weight:700;color:var(--gray)}.dc p{font-size:17px;line-height:1.4;margin-top:6px}
+.dc.in{background:var(--blue);border-color:var(--blue);color:#fff}.dc.in small{color:#cfe4ff}
+.dc-f{margin-top:auto;font-size:15px;line-height:1.4;color:var(--gray);font-weight:500}
+/* quiz */
+.qz{display:flex;flex-direction:column;gap:10px}
+.qz-o{text-align:left;padding:15px 18px;border-radius:12px;border:1px solid var(--line);background:#fff;font:500 16px Inter;color:var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:all .25s}
+.qz.done .qz-o{pointer-events:none;opacity:.45}.qz.done .qz-o[data-ok="1"]{opacity:1;background:var(--blue);color:#fff;border-color:var(--blue)}
+.qz.done .qz-o.pick[data-ok="0"]{opacity:1;border-color:#d94a3a;color:#d94a3a}
+.qz-r{margin-top:auto;font-size:16px;line-height:1.45;min-height:3em}.qz-r b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--blue);margin-bottom:4px}
+/* história */
+.t-historia .po{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.35);box-shadow:none}.t-historia .po::before{color:#cfe4ff}.t-historia .po em{background:none;border-bottom:2px solid var(--hi)}
+/* caderno */
+.t-caderno{justify-content:center}.cd-av{width:84px;height:84px;border-radius:50%;margin:6px 0 16px}
+.t-caderno blockquote{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 20px;font-size:20px;line-height:1.4;letter-spacing:-.015em;font-weight:500;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.06) 0 14px 28px}
+.cd-n{margin-top:14px;font-size:13px;color:var(--gray)}
+/* lista */
+.ls{list-style:none;padding:0;display:flex;flex-direction:column;gap:10px}.ls li{display:flex;gap:14px;align-items:flex-start;font-size:17px;line-height:1.4;padding:14px;background:#fff;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ls span{flex:none;width:28px;height:28px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+/* prompt */
+.pr-s{color:rgba(255,255,255,.8);font-size:15px;margin:-8px 0 14px}
+.pr{flex:1;min-height:0;overflow:auto;white-space:pre-wrap;font:13.5px/1.55 Inter;color:#222;background:#fff;border-radius:14px;padding:16px;touch-action:pan-y;box-shadow:rgba(0,0,0,.2) 0 14px 28px}
+.pr-b{margin-top:14px;height:52px;border:0;border-radius:10px;background:#fff;color:var(--bp);font:700 16px Inter;cursor:pointer}
+/* fim */
+.t-fim{justify-content:center}.fm{font-weight:800;font-size:44px;line-height:1.02;letter-spacing:-.045em}
+.fm-av{left:auto;right:24px;top:calc(env(safe-area-inset-top) + 90px);bottom:auto}
+.fm-a{display:flex;gap:10px;margin-top:30px}.fm-a a{flex:1;height:50px;border-radius:10px;display:grid;place-items:center;font-weight:600;font-size:15px;text-decoration:none}
+.b1{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}.b2{background:#fff;color:var(--bp)}
+.fm-n{margin-top:18px;border-radius:14px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);padding:14px 16px;display:flex;flex-direction:column;gap:3px}.fm-n small{font-size:12px;font-weight:600;color:#cfe4ff}.fm-n b{font-size:16px}.fm-n span{font-size:13px;opacity:.8}
+.fm-f{position:absolute;left:24px;right:24px;bottom:24px;font-size:11px;color:rgba(255,255,255,.7);line-height:1.4}
+.cd-by{display:flex;align-items:center;gap:12px;margin-top:16px}.cd-by b{display:block;font-size:15px}.cd-by small{color:var(--gray);font-size:12px}.cd-n{display:none}
+.dn .tt{font-size:30px;margin-bottom:12px}.dn .bd p{font-size:16px;line-height:1.42;margin-bottom:9px}.dn .po{padding:12px 14px;font-size:16px}.dn .kk{margin-bottom:10px}.dn .run{margin-bottom:16px}
+@media(max-height:780px){.tela{padding-top:calc(env(safe-area-inset-top) + 50px);padding-bottom:22px}.tt{font-size:31px;margin-bottom:12px}.bd p{font-size:16px;line-height:1.42;margin-bottom:9px}.po{padding:12px 14px;font-size:16px}.run{margin-bottom:16px}.cv-t{font-size:46px}.gr{font-size:48px}.fm{font-size:36px}.dc{padding:12px 14px;margin-bottom:9px}.dc p{font-size:15px}.qz-o{padding:12px 14px;font-size:15px}.ls li{font-size:15px;padding:10px}.ed-h{font-size:26px}.ed-p p{font-size:15px}.t-edicao ul li{font-size:14px;padding:7px 10px 7px 30px}.cv-media.stat b{font-size:72px}.cv-sub{font-size:15px}}
+@media(max-height:680px){.tt{font-size:26px}.bd p{font-size:14.5px;line-height:1.38;margin-bottom:7px}.po{font-size:14.5px;padding:10px 12px}.po::before{margin-bottom:3px}.gk{margin-top:8px}.cv-t{font-size:38px}.gr{font-size:38px}.fm{font-size:30px}.dc p{font-size:14px}.qz-o{padding:10px 12px;font-size:14px}.ls li{font-size:14px;padding:8px}.t-edicao ul li{font-size:13px;padding:6px 8px 6px 28px;margin-bottom:4px}.ed-p p{font-size:14px}.ed-h{font-size:22px}.ed-band{font-size:12.5px;padding:9px 11px;margin-bottom:12px}.ed-s{margin:8px 0 4px}.ed-band{margin-bottom:8px}.ed-h{margin-bottom:6px}.cd-by{margin-top:10px}.t-caderno blockquote{font-size:17px;padding:16px}.pr{font-size:12.5px}}
+/* ===== MOTION ===== */
+.js .a,.js .wd{opacity:0}
+.act .a{animation:rise .6s cubic-bezier(.2,.75,.25,1) var(--d,0s) both}
+.act .wd{animation:wd .5s cubic-bezier(.2,.75,.25,1) var(--d,0s) both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wd{from{opacity:0;transform:translateY(.4em);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes mk{to{background-size:100% .5em}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}70%{opacity:1;transform:scale(1.08)}100%{opacity:1;transform:none}}
+@keyframes wipe{to{clip-path:inset(0 0 0 0 round 7px)}}
+@keyframes dIn{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes dFree{to{background:var(--blue)}}
+@keyframes chIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes chOut{0%{opacity:1;max-width:200px}40%{opacity:0;max-width:200px}100%{opacity:0;max-width:0;padding-left:0;padding-right:0;border-width:0;margin-right:-6px}}
+@keyframes chKeep{to{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.06)}}
+@keyframes capIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes capOut{to{opacity:0;transform:translateY(-8px)}}
+@keyframes draw{to{stroke-dashoffset:0}}
+/* marca-texto que se desenha */
+.js .bd b,.js .po b,.js .gr-x b,.js .ed-p b,.js .ds b,.js .cr-q b{background:linear-gradient(var(--hi),var(--hi)) no-repeat 0 92%/0 .5em;font-weight:600;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.js .t-historia .bd b{background:none}
+.act .bd b,.act .po b,.act .gr-x b,.act .ed-p b,.act .ds b,.act .cr-q b{animation:mk .7s calc(var(--d,0s) + .6s) forwards}
+.act .t-historia .bd b{animation:none}
+.act mark.bx{animation:pop .55s cubic-bezier(.3,1.4,.5,1) calc(var(--d,0s) + .35s) both}
+.act .wd mark.bx{animation:none}
+.js .qz-o{box-shadow:0 1px 3px rgba(0,0,0,.05)}
+/* estado final instantâneo (primeiro toque) */
+.fin .a,.fin .wd{animation:none!important;opacity:1;transform:none;filter:none}
+.fin mark.bx{animation:none!important}
+.fin .bd b,.fin .po b,.fin .gr-x b,.fin .ed-p b,.fin .ds b,.fin .cr-q b{animation:none!important;background-size:100% .5em}
+/* indicador de continuar */
+.nx{position:absolute;right:16px;bottom:5px;z-index:4;width:30px;height:22px;display:grid;place-items:center;color:var(--blue);font-size:16px;font-weight:700;opacity:0;transition:opacity .4s;pointer-events:none}
+.wrap.rdy .nx{opacity:.9;animation:nudge 1.4s infinite}
+.wrap.dk .nx{color:#fff}.wrap.last .nx,.wrap.first .nx{display:none}
+/* quiz: estado vence a animação */
+.qz.done .qz-o{opacity:.45!important}.qz.done .qz-o[data-ok="1"]{opacity:1!important}.qz.done .qz-o.pick[data-ok="0"]{opacity:1!important}
+/* grande: palavras */
+.gr .wd{display:inline-block;margin-right:.22em}
+/* NUMEROS (overview) */
+.t-numeros .kk.y{margin-bottom:16px}
+.nm-pos{font-size:20px;line-height:1.3;font-weight:700;letter-spacing:-.025em;margin-bottom:20px;max-width:28ch}
+.nm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nm-c{background:#fff;color:var(--ink);border-radius:14px;padding:16px 14px 14px;display:flex;flex-direction:column;gap:7px;box-shadow:rgba(0,0,0,.14) 0 12px 24px}
+.nm-c b{font-size:46px;line-height:.95;font-weight:800;letter-spacing:-.05em;color:var(--bp);font-variant-numeric:tabular-nums}
+.nm-c span{font-size:13px;line-height:1.3;color:var(--gray);font-weight:500}
+.nm-by{margin-top:18px;font-size:12px;font-weight:600;color:#cfe4ff;display:flex;align-items:center;gap:10px}.nm-by img{width:30px;height:30px;border-radius:50%}
+/* CARTA */
+.cd-by.top{margin:0 0 18px;padding-right:44px}.cd-by.top .av{width:38px;height:38px}
+.t-carta .tt{font-size:34px}
+.ar{list-style:none;padding:0;margin:2px 0 14px;display:flex;flex-direction:column;gap:8px}
+.ar li{font-size:16px;font-weight:600;padding-left:24px;position:relative;line-height:1.3;letter-spacing:-.01em}
+.ar li::before{content:"→";position:absolute;left:0;color:var(--blue);font-weight:700}
+.cr-q{margin-top:auto;font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.025em;color:var(--ink);border-left:3px solid var(--blue);padding-left:14px}
+/* DESAFIO */
+.t-desafio{justify-content:center}
+.ds{background:#fff;border:2px solid var(--blue);border-radius:18px;padding:22px 20px;box-shadow:rgba(0,117,222,.18) 0 16px 36px;margin-bottom:16px}
+.ds small{display:block;font-size:12px;font-weight:700;color:var(--blue);letter-spacing:.05em;text-transform:uppercase;margin-bottom:10px}
+.ds p{font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.035em}
+.ds b{font-weight:800}
+/* VIZ */
+.vz{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:rgba(0,0,0,.02) 0 3px 7px,rgba(0,0,0,.06) 0 14px 28px;margin-bottom:12px}
+.vz-t{font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--stone);text-transform:uppercase;margin-bottom:10px;display:flex;justify-content:space-between}
+.vz-s{font-size:12px;line-height:1.4;color:var(--gray);margin-top:2px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;min-height:148px;align-content:flex-start}
+.chp{font-size:12px;font-weight:600;padding:6px 10px;border:1px solid var(--line);border-radius:9999px;background:#fff;color:#444;line-height:1;white-space:nowrap;overflow:hidden;max-width:200px}
+.js .chp{opacity:0}
+.act .chp{animation:chIn .35s cubic-bezier(.2,.9,.3,1.2) var(--d) both}
+.act .chp.cx{animation:chIn .35s cubic-bezier(.2,.9,.3,1.2) var(--d) both,chOut .7s ease-in var(--o,2.9s) forwards}
+.act .chp.ck{animation:chIn .35s cubic-bezier(.2,.9,.3,1.2) var(--d) both,chKeep .5s ease var(--o,2.9s) forwards}
+.fin .chp{animation:none!important;opacity:1;transform:none}
+.fin .chp.cx{display:none}
+.fin .chp.ck{background:var(--blue);border-color:var(--blue);color:#fff;transform:scale(1.06)}
+.vz-cap{display:grid;margin-top:12px;min-height:22px}
+.vz-cap span{grid-area:1/1;font-size:15px;font-weight:700;letter-spacing:-.015em}
+.vz-cap .c2{color:var(--blue)}
+.js .vz-cap span{opacity:0}
+.act .vz-cap .c1{animation:capIn .4s ease .7s both,capOut .4s ease var(--o,2.7s) forwards}
+.act .vz-cap .c2{animation:capIn .5s ease var(--o2,3.6s) both}
+.fin .vz-cap .c1{animation:none!important;opacity:0}.fin .vz-cap .c2{animation:none!important;opacity:1;transform:none}
+.dias{display:grid;grid-template-columns:repeat(28,1fr);gap:3px;margin:4px 0 10px}
+.dias i{aspect-ratio:1;border-radius:2px;background:#cfd8e6;display:block}
+.js .dias i{opacity:0}
+.act .dias i{animation:dIn .3s ease var(--d) both}
+.act .dias i.f{animation:dIn .3s ease var(--d) both,dFree .4s ease var(--o) forwards}
+.fin .dias i{animation:none!important;opacity:1;transform:none}.fin .dias i.f{background:var(--blue)}
+.dias-n{display:flex;align-items:baseline;gap:8px;font-size:15px;font-weight:600;color:var(--gray)}
+.dias-n b{font-size:46px;line-height:1;font-weight:800;letter-spacing:-.05em;color:var(--blue);font-variant-numeric:tabular-nums}
+.dias-l{display:flex;gap:14px;margin-top:8px;font-size:12px;font-weight:600;color:var(--gray)}.dias-l u{text-decoration:none;display:inline-flex;align-items:center;gap:6px}.dias-l u::before{content:"";width:9px;height:9px;border-radius:2px;background:#cfd8e6}.dias-l u.f::before{background:var(--blue)}
+.pc-r{margin-bottom:14px}.pc-r:last-child{margin-bottom:0}
+.pc-l{font-size:12px;font-weight:700;color:var(--gray);margin-bottom:6px}
+.bar{height:26px;border-radius:7px;background:#eef1f6;margin-bottom:5px;position:relative;overflow:hidden}
+.bar span{position:absolute;left:0;top:0;bottom:0;width:var(--w);border-radius:7px;background:#aab6cc;display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap}
+.bar.n span{background:var(--blue)}
+.js .bar span{clip-path:inset(0 100% 0 0 round 7px)}
+.act .bar span{animation:wipe .9s cubic-bezier(.2,.8,.2,1) var(--d) both}
+.fin .bar span{animation:none!important;clip-path:inset(0 0 0 0 round 7px)}
+.pc-up{display:flex;align-items:center;gap:12px;font-size:20px;font-weight:800;letter-spacing:-.03em;color:var(--blue)}
+.pc-up svg{width:64px;height:40px;flex:none}.pc-up path{fill:none;stroke:var(--blue);stroke-width:5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:110;stroke-dashoffset:110}
+.act .pc-up path{animation:draw .9s ease var(--d) forwards}.fin .pc-up path{animation:none!important;stroke-dashoffset:0}
+.vz-f{font-size:11.5px;line-height:1.4;color:var(--stone);margin-top:auto}
+/* MECANISMOS */
+.t-gatilho .tt{font-size:32px;margin-bottom:12px}
+.gts{display:flex;flex-direction:column;gap:9px}
+.gt{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 14px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.gt small{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin-bottom:4px}
+.gt p{font-size:14.5px;line-height:1.4;color:#222}
+.gt.ex{background:#f2f7ff;border-color:#cfe0f7}
+.gt-src{margin-top:auto;padding-top:8px;font-size:11px;color:var(--stone);line-height:1.35}
+/* PASSOS */
+.stl{display:flex;flex-direction:column;gap:9px}
+.st{display:flex;gap:12px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.st>span{flex:none;width:26px;height:26px;border-radius:8px;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px}
+.st strong{display:block;font-size:15px;font-weight:700;line-height:1.3;letter-spacing:-.01em}
+.st small{display:block;margin-top:3px;font-size:12.5px;color:var(--gray);line-height:1.35}.st small i{font-style:normal;font-weight:700;color:var(--blue)}
+.dica{margin-top:auto;border-radius:12px;background:rgba(255,225,77,.38);border:1px solid #e8c81f;padding:10px 12px;font-size:13.5px;line-height:1.4}.dica i{font-style:normal;font-weight:800}
+/* OUTROS MODELOS */
+.ot{display:flex;flex-direction:column;gap:8px}
+.ot-r{display:grid;grid-template-columns:92px 1fr;gap:10px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;align-items:start;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.ot-r strong{font-size:14px;font-weight:700;color:var(--blue);line-height:1.25}.ot-r p{font-size:14px;line-height:1.4}
+/* MAPEAR */
+.mp{display:flex;flex-direction:column;gap:8px}
+.mp-r{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;font:600 15px Inter;color:var(--ink);cursor:pointer;text-align:left;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.mp-r em{font-style:normal;font-size:11px;font-weight:700;padding:5px 10px;border-radius:9999px;background:#eef1f6;color:var(--gray);min-width:68px;text-align:center;transition:all .2s}
+.mp-r[data-s="1"] em{background:var(--blue);color:#fff}.mp-r[data-s="2"] em{background:#e3e9f3;color:var(--bp)}.mp-r[data-s="3"] em{background:var(--hi);color:#4a3d00}
+.mp-t{margin-top:auto;font-size:14px;line-height:1.45;color:var(--gray)}.mp-t b{display:block;color:var(--ink);font-size:15px;margin-top:4px}
+/* TABELA MAPA */
+.tb{display:flex;flex-direction:column;gap:7px}
+.tb-r{display:grid;grid-template-columns:1.25fr .75fr 1.1fr;gap:6px}
+.tb-h span{font-size:11px;font-weight:700;color:var(--blue);padding:0 4px}
+.tb-c{padding:9px 9px;font-size:13px;line-height:1.3;border:1px solid var(--line);border-radius:8px;background:#fff;min-height:44px;outline:none}
+.tb-c:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(0,117,222,.15)}
+.tb-c:empty::before{content:attr(data-p);color:var(--stone)}
+.tb-ex .tb-c{background:#eef5ff;border-color:#cfe0f7;color:var(--bp);font-weight:600}
+.tb-tag{align-self:flex-start;font-size:11px;font-weight:700;color:var(--blue);margin:2px 4px -2px}
+/* SEMANA */
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:12px}
+.wk-d{border-radius:12px;padding:10px 0;text-align:center;border:1px solid var(--line);background:#fff;font:600 10px Inter;display:flex;flex-direction:column;gap:7px;align-items:center;cursor:pointer;color:var(--ink);transition:all .2s}
+.wk-d b{font-size:14px;font-weight:700}
+.wk-d[data-s="0"]{background:var(--hi);border-color:#e8c81f}.wk-d[data-s="1"]{background:var(--blue);border-color:var(--blue);color:#fff}.wk-d[data-s="2"]{background:#fff;border-color:var(--blue);color:var(--blue)}
+.wk-l{display:flex;flex-direction:column;gap:6px}.wk-l p{font-size:13.5px;line-height:1.35;color:#333;background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 12px}.wk-l b{color:var(--blue)}
+.wk-t{margin-top:auto;font-size:13px;font-weight:600;color:var(--gray)}
+/* COPIAR */
+.cps{display:flex;flex-direction:column;gap:9px}
+.cp{background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;gap:10px;align-items:flex-start;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.cp>div{flex:1;min-width:0}.cp strong{display:block;font-size:13px;color:var(--blue);font-weight:700;margin-bottom:3px}
+.cp p{font-size:12.5px;line-height:1.38;color:#333;white-space:pre-line}
+.cp-b{flex:none;border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:8px;height:32px;padding:0 12px;font:600 12px Inter;cursor:pointer}
+/* TESTE */
+.tso{display:flex;flex-direction:column;gap:9px}
+.to{text-align:left;padding:14px 16px;border-radius:12px;border:1px solid var(--line);background:#fff;font:600 15px/1.3 Inter;color:var(--ink);cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.05);transition:all .25s}
+.to.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.ts-r{margin-top:auto;font-size:15px;line-height:1.45;min-height:6.5em;color:#222}.ts-r b{display:block;font-size:22px;font-weight:800;letter-spacing:-.03em;color:var(--blue);margin-bottom:4px}
+@media(prefers-reduced-motion:reduce){.js .a,.js .wd,.js .chp,.js .dias i,.js .vz-cap span{opacity:1!important;animation:none!important;transform:none!important}.js .bar span{clip-path:none}.pc-up path{stroke-dashoffset:0}.chp.cx{display:none}.chp.ck{background:var(--blue);color:#fff}.vz-cap .c1{display:none}}
+@media(max-height:780px){.nm-pos{font-size:17px;margin-bottom:12px}.nm-c{padding:12px}.nm-c b{font-size:38px}.nm-c span{font-size:12px}.t-carta .tt{font-size:28px}.cr-q{font-size:16px}.ar li{font-size:14.5px}.ds p{font-size:22px}.gt{padding:9px 12px}.gt p{font-size:13.5px;line-height:1.36}.t-gatilho .tt{font-size:27px}.st{padding:9px 10px}.st strong{font-size:14px}.st small{font-size:12px}.chips{min-height:120px}.ts-r{font-size:14px}.cp p{font-size:12px}.dias-n b{font-size:38px}.pc-r{margin-bottom:10px}.bar{height:22px}.mp-r{padding:10px 12px;font-size:14px}.to{padding:12px 14px;font-size:14px}.wk-l p{font-size:12.5px;padding:7px 10px}}
+@media(max-height:680px){.nm-pos{font-size:15px;margin-bottom:8px}.nm-c b{font-size:32px}.nm-c{padding:10px;gap:4px}.nm-c span{font-size:11px}.nm-by{margin-top:10px}.t-carta .tt{font-size:24px;margin-bottom:8px}.cr-q{font-size:14.5px}.ar li{font-size:13.5px}.ar{gap:5px;margin-bottom:8px}.cd-by.top{margin-bottom:10px}.gt p{font-size:12.5px}.gt small{font-size:10px;margin-bottom:2px}.t-gatilho .tt{font-size:23px;margin-bottom:8px}.gts{gap:6px}.st small{font-size:11.5px}.st{gap:9px}.stl{gap:6px}.dica{font-size:12.5px;padding:8px 10px}.ot-r p{font-size:12.5px}.ot-r{padding:9px}.chips{min-height:100px}.chp{font-size:11px;padding:5px 8px}.vz{padding:10px}.dias-n b{font-size:30px}.dias{gap:2px}.mp-r{padding:8px 10px;font-size:13px}.mp{gap:6px}.tb-c{min-height:36px;padding:7px;font-size:12px}.wk-d{padding:8px 0}.to{font-size:13px;padding:10px 12px}.tso{gap:6px}.ts-r{min-height:5.5em;font-size:13px}.cp{padding:8px 10px}.cp p{font-size:11.5px;line-height:1.32}.ds p{font-size:19px}.ds{padding:16px}}
+
+.cu{font:inherit;color:inherit;opacity:1;display:inline}
+.cv-media.stat b .cu,.nm-c b .cu,.dias-n b .cu{font-size:inherit!important;opacity:1!important}
+.cv-go{white-space:nowrap}
+.vz-f{margin-top:10px}
+.chips{min-height:120px}
+@keyframes chKeep{to{background:var(--blue);border-color:var(--blue);color:#fff;transform:none;font-size:15px;padding:10px 16px}}
+.fin .chp.ck{background:var(--blue);border-color:var(--blue);color:#fff;transform:none;font-size:15px;padding:10px 16px}
+.t-carta .bd p{font-size:19px;line-height:1.42;margin-bottom:12px}.t-carta .ar li{font-size:17px}.t-carta .tt{font-size:38px}
+@media(max-height:780px){.t-carta .bd p{font-size:16px;margin-bottom:9px}.t-carta .ar li{font-size:14.5px}.t-carta .tt{font-size:28px}}
+@media(max-height:680px){.t-carta .bd p{font-size:14.5px;margin-bottom:7px}.t-carta .ar li{font-size:13.5px}.t-carta .tt{font-size:24px}}
+.t-desafio .dc-f{margin-top:18px}
+@media(min-height:781px){.gt{padding:14px 16px}.gt p{font-size:16px;line-height:1.42}.gts{gap:12px}.gt small{font-size:12px}.chips{min-height:160px}.bar{height:32px}.pc-r{margin-bottom:20px}.st{padding:14px}.st strong{font-size:16.5px}.st small{font-size:13.5px}.stl{gap:12px}.ot-r{padding:15px}.ot-r p{font-size:15px}.mp-r{padding:15px 16px;font-size:16.5px}.mp{gap:10px}.cp{padding:14px}.cp p{font-size:13.5px}.to{padding:17px 18px;font-size:16.5px}.tb-c{min-height:50px;font-size:14px}.wk-d{padding:14px 0}.wk-l p{font-size:14.5px;padding:11px 14px}}
+@media(max-height:680px){.t-edicao .ed-p p{font-size:13.5px;line-height:1.36}.t-edicao .ed-band{padding:7px 10px;margin-bottom:8px;font-size:12px}.t-edicao .ed-h{font-size:20px}.t-edicao ul li{padding:5px 8px 5px 26px;font-size:12.5px;margin-bottom:3px}.t-edicao .ed-s{margin:6px 0 3px;font-size:12px}}
+
+.vz.cmp .pc-r{display:flex;align-items:center;gap:10px;margin-bottom:9px}.vz.cmp .pc-l{width:112px;flex:none;margin:0;font-size:11.5px;white-space:nowrap}.vz.cmp .bar{flex:1;height:22px;margin:0}
+</style><link rel="stylesheet" href="../casos-desktop.css"><script>document.documentElement.className='js'</script></head><body>
+<div class="wrap">
+<div class="hud"><div class="bars"><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i><i><u></u></i></div><a class="x" href="../index.html" aria-label="Fechar">✕</a></div>
+<main class="deck">
+<section class="tela t-capa" data-d="1943"><div class="cv-top a" style="--d:0.10s"><span class="pill">Vol. 07</span><span class="cv-w">Pith</span></div>
+<h1 class="cv-t a" style="--d:0.24s">O e-mail que abriu a porta da <mark class="bx">OpenAI</mark></h1>
+<p class="cv-sub a" style="--d:0.38s">Antes de ter empresa, Winston Weinberg tinha um dado. Foi ele que levou um advogado júnior a uma chamada com a OpenAI, e depois a uma empresa de US$ 15,5 bilhões.</p>
+<div class="cv-media stat a" style="--d:0.96s"><small>US$, valuation da Harvey em set/2026</small><b>15,5 bi</b><span>começou com um teste, não com um deck</span></div>
+<div class="cv-foot a" style="--d:1.10s"><img alt="" class="av" src="../img/avatar.png"/><div><b>Lucas Buarque</b><small>Harvey · TechCrunch, Fortune e comunicados</small></div><span class="cv-go">Toque →</span></div></section>
+<section class="tela t-overview t-numeros" data-d="2635"><p class="kk y a" style="--d:0.10s">Overview</p><p class="nm-pos a" style="--d:0.24s">Em pouco mais de quatro anos, uma startup jurídica foi de um teste caseiro a uma das empresas de IA mais valiosas do mundo.</p><div class="nm"><div class="nm-c a" style="--d:0.76s"><b><span class="cu" data-from="0" data-suf="" data-to="86">86</span></b><span>de 100 respostas aprovadas por advogados, sem edição</span></div><div class="nm-c a" style="--d:1.02s"><b>15,5 bi </b><span>dólares de valuation, em setembro de 2026</span></div><div class="nm-c a" style="--d:1.28s"><b><span class="cu" data-from="0" data-suf=" mi" data-to="400">400 mi</span></b><span>dólares de receita anual recorrente (ARR), em setembro de 2026</span></div><div class="nm-c a" style="--d:1.54s"><b>3.000+ </b><span>clientes, incluindo 80% dos 100 maiores escritórios dos EUA</span></div></div><div class="nm-by a" style="--d:1.80s"><img alt="" class="av" src="../img/avatar.png"/><span>Análise de Lucas Buarque · Pith Vol. 07</span></div></section>
+<section class="tela t-carta" data-d="3572"><div class="cd-by top a" style="--d:0.10s"><img alt="" class="av" src="../img/avatar.png"/><div><b>Lucas Buarque</b><small>Carta do autor</small></div></div><h2 class="tt a" style="--d:0.24s">Quem pede <mark class="bx">atenção</mark> precisa de uma prova</h2><div class="bd"><p class="a" style="--d:0.52s">Todo dono de negócio já quis falar com alguém grande. Quase ninguém leva, junto com o pedido, uma razão para ser levado a sério.</p><p class="a" style="--d:1.04s"><b>Exemplo:</b> você quer vender para uma rede de 30 lojas. Escrever "temos uma solução incrível" não abre porta. Mostrar o resultado de 5 testes feitos com o material da própria rede abre.</p></div><ul class="ar"><li class="a" style="--d:1.66s">Quem decide lê dez mensagens iguais por dia</li><li class="a" style="--d:1.92s">Quem avalia só responde ao que consegue conferir</li><li class="a" style="--d:2.18s">Uma prova curta vale mais que um pitch longo</li></ul><p class="cr-q a" style="--d:2.44s">Qual prova você poderia mandar amanhã, sem esperar o produto ficar pronto?</p></section>
+<section class="tela t-grande" data-d="2823"><h2 class="gr m" data-adv="1.25"><span class="wd" style="--d:0.15s">O</span><span class="wd" style="--d:0.26s">que</span><span class="wd" style="--d:0.37s">faz</span><span class="wd" style="--d:0.48s">um</span><span class="wd" style="--d:0.59s">advogado</span><span class="wd" style="--d:0.70s">júnior</span><span class="wd" style="--d:0.81s"><mark class="bx">conseguir uma chamada</mark></span><span class="wd" style="--d:0.92s">com</span><span class="wd" style="--d:1.03s">a</span><span class="wd" style="--d:1.14s">OpenAI?</span></h2><p class="gr-x a" style="--d:1.25s">Hoje vamos entender a sequência que levou Winston Weinberg da primeira ideia à Harvey, e sair com um roteiro para a sua própria abordagem.</p><p class="gr-s a" style="--d:1.79s">Vol. 07 · Parte 01</p></section>
+<section class="tela t-grande" data-d="2369"><h2 class="gr m" data-adv="0.81"><span class="wd" style="--d:0.15s">Primeiro</span><span class="wd" style="--d:0.26s">a</span><span class="wd" style="--d:0.37s"><mark class="bx">prova</mark>.</span><span class="wd" style="--d:0.48s">Depois</span><span class="wd" style="--d:0.59s">a</span><span class="wd" style="--d:0.70s">porta.</span></h2><p class="gr-x a" style="--d:0.81s">Os fundadores testaram a ideia com quem pagaria por ela, e só então escreveram para quem podia abrir caminho.</p><p class="gr-s a" style="--d:1.30s">Winston Weinberg e Gabe Pereyra, Harvey</p></section>
+<section class="tela t-desafio" data-d="1533"><div class="run"><span>PITH · VOL. 07</span><i></i><span>06/30</span></div><p class="kk a" style="--d:0.10s">Parte 01 · O desafio</p><div class="ds a" style="--d:0.24s"><small>O desafio de hoje</small><p>Montar o seu <b>roteiro de abordagem direta</b>: uma prova pequena, as pessoas certas e um e-mail curto, em 20 minutos.</p></div><p class="dc-f a" style="--d:0.38s">No fim você terá uma prova para fazer, duas pessoas para escrever e uma mensagem pronta.</p></section>
+<section class="tela t-texto" data-d="3189"><div class="run"><span>PITH · VOL. 07</span><i></i><span>07/30</span></div><p class="kk a" style="--d:0.10s">Parte 01 · O caso</p><h2 class="tt a" style="--d:0.24s">Um advogado com menos de um <mark class="bx">ano</mark> de estrada</h2><div class="bd"><p class="a" style="--d:0.52s">Winston Weinberg estudou no Kenyon College e na USC Gould School of Law. Trabalhou como associado de litígio no escritório O'Melveny &amp; Myers e, segundo ele mesmo, advogou por menos de um ano.</p><p class="a" style="--d:1.15s">O cofundador, Gabe Pereyra, vinha da pesquisa de IA no Google Brain, na DeepMind e na Meta. Eram melhores amigos e dividiam apartamento.</p></div><div class="po a" style="--d:1.69s">Um conhecia o problema por dentro. O outro conhecia a tecnologia por dentro. <b>Juntos, tinham uma ideia testável.</b></div><p class="gk a" style="--d:2.14s">A ideia veio de um teste. <b>→</b></p></section>
+<section class="tela t-texto" data-d="3234"><div class="run"><span>PITH · VOL. 07</span><i></i><span>08/30</span></div><p class="kk a" style="--d:0.10s">Parte 01 · O caso</p><h2 class="tt a" style="--d:0.24s">O teste que valeu mais que um <mark class="bx">deck</mark></h2><div class="bd"><p class="a" style="--d:0.52s">Em 2022, Pereyra mostrou o GPT-3 a Weinberg. Depois de usar o modelo num caso de direito do inquilinato, os dois montaram um prompt longo sobre a lei da Califórnia.</p><p class="a" style="--d:1.11s">Rodaram o prompt em 100 perguntas reais do fórum r/legaladvice e mostraram as respostas a três advogados, sem dizer que eram de IA. A pergunta era simples: você mandaria isso a um cliente do jeito que está?</p></div><div class="po a" style="--d:1.76s">A prova tinha o formato da decisão de compra: <b>eu enviaria isso ao meu cliente?</b></div><p class="gk a" style="--d:2.21s">E o resultado? <b>→</b></p></section>
+<section class="tela t-viz" data-d="3500"><div class="run"><span>PITH · VOL. 07</span><i></i><span>09/30</span></div><p class="kk a" style="--d:0.10s">Parte 01 · O teste</p><h2 class="tt sm a" style="--d:0.24s">Em 86 de 100, os advogados <mark class="bx">aprovaram</mark></h2><p class="vz-s a" style="margin:-8px 0 12px;font-size:14px;color:var(--gray);--d:0.52s">Pelo menos 2 dos 3 advogados enviariam a resposta sem editar nada.</p><div class="vz m" data-adv="0.7" data-dd="3500"><div class="pc-r"><div class="pc-l">Aprovadas sem edição</div><div class="bar n"><span style="--w:86%;--d:1.0s">86 de 100</span></div></div><div class="pc-r"><div class="pc-l">Demais respostas</div><div class="bar"><span style="--w:14%;--d:1.6s"></span></div></div></div><div class="po a" style="--d:0.94s">Não era um estudo científico. Era <b>uma prova feita com a pessoa que pagaria</b>.</div><p class="vz-f a" style="--d:1.39s">Fonte: TechCrunch, entrevista com Winston Weinberg (14/11/2025).</p></section>
+<section class="tela t-texto" data-d="3177"><div class="run"><span>PITH · VOL. 07</span><i></i><span>10/30</span></div><p class="kk a" style="--d:0.10s">Parte 01 · O e-mail</p><h2 class="tt a" style="--d:0.24s">Para o CEO e para quem sabia <mark class="bx">julgar</mark></h2><div class="bd"><p class="a" style="--d:0.52s">Weinberg e Pereyra escreveram, sem apresentação, para Sam Altman e para Jason Kwon, então advogado-geral da OpenAI. Só um advogado conseguiria dizer se as respostas estavam certas.</p><p class="a" style="--d:1.14s">Em 4 de julho de 2022, às 10h, fizeram a chamada com os dois e com a liderança da OpenAI. O texto do e-mail nunca veio a público.</p></div><div class="po a" style="--d:1.66s">Eles não mandaram a prova só para quem decide. Mandaram <b>também para quem consegue avaliar</b>.</div><p class="gk a" style="--d:2.11s">E o que aconteceu depois da chamada? <b>→</b></p></section>
+<section class="tela t-outros" data-d="2694"><div class="run"><span>PITH · VOL. 07</span><i></i><span>11/30</span></div><p class="kk a" style="--d:0.10s">Parte 01 · Linha do tempo</p><h2 class="tt sm a" style="--d:0.24s">Oito meses, quatro <mark class="bx">marcos</mark></h2><div class="ot"><div class="ot-r a" style="--d:0.52s"><strong>4 jul 2022</strong><p>Chamada com a liderança da OpenAI, depois do e-mail frio.</p></div><div class="ot-r a" style="--d:0.78s"><strong>Nov 2022</strong><p>Semente de US$ 5 mi, liderada pelo OpenAI Startup Fund.</p></div><div class="ot-r a" style="--d:1.04s"><strong>Fev 2023</strong><p>Allen &amp; Overy anuncia a Harvey para 3.500 advogados, em 43 escritórios.</p></div><div class="ot-r a" style="--d:1.30s"><strong>Mar 2023</strong><p>PwC fecha aliança, com exclusividade entre as Big Four.</p></div></div><p class="dc-f a" style="--d:1.56s">Fontes: TechCrunch (23/11/2022), A&amp;O Shearman (15/02/2023), PwC (15/03/2023).</p></section>
+<section class="tela t-viz" data-d="6250"><div class="run"><span>PITH · VOL. 07</span><i></i><span>12/30</span></div><p class="kk a" style="--d:0.10s">Parte 02 · Dados</p><h2 class="tt sm a" style="--d:0.24s">Sete rodadas, e o valuation só <mark class="bx">subiu</mark></h2><p class="vz-s a" style="margin:-8px 0 12px;font-size:14px;color:var(--gray);--d:0.52s">Valuation em cada rodada, em dólares.</p><div class="vz m cmp" data-adv="0.7" data-dd="6250"><div class="pc-r"><div class="pc-l">dez/23 · 715 mi</div><div class="bar"><span style="--w:5%;--d:1.0s"></span></div></div><div class="pc-r"><div class="pc-l">jul/24 · 1,5 bi</div><div class="bar"><span style="--w:10%;--d:1.6s"></span></div></div><div class="pc-r"><div class="pc-l">fev/25 · 3 bi</div><div class="bar"><span style="--w:19%;--d:2.1s"></span></div></div><div class="pc-r"><div class="pc-l">jun/25 · 5 bi</div><div class="bar"><span style="--w:32%;--d:2.7s"></span></div></div><div class="pc-r"><div class="pc-l">dez/25 · 8 bi</div><div class="bar"><span style="--w:52%;--d:3.2s"></span></div></div><div class="pc-r"><div class="pc-l">mar/26 · 11 bi</div><div class="bar"><span style="--w:71%;--d:3.8s"></span></div></div><div class="pc-r"><div class="pc-l">set/26 · 15,5 bi</div><div class="bar n"><span style="--w:100%;--d:4.3s"></span></div></div></div><div class="po a" style="--d:0.88s">Em menos de três anos, o valor foi de US$ 715 mi a US$ 15,5 bi, <b>mais de 20 vezes</b>.</div><p class="vz-f a" style="--d:1.33s">Fontes: comunicados da Harvey, Fortune, TechCrunch e CNBC (2023 a 2026). Larguras proporcionais ao valor.</p></section>
+<section class="tela t-viz" data-d="4050"><div class="run"><span>PITH · VOL. 07</span><i></i><span>13/30</span></div><p class="kk a" style="--d:0.10s">Parte 02 · Dados</p><h2 class="tt sm a" style="--d:0.24s">A receita acompanhou o <mark class="bx">valuation</mark></h2><p class="vz-s a" style="margin:-8px 0 12px;font-size:14px;color:var(--gray);--d:0.52s">Receita anual recorrente (ARR), em milhões de dólares.</p><div class="vz m" data-adv="0.7" data-dd="4050"><div class="pc-r"><div class="pc-l">Fev/2025</div><div class="bar"><span style="--w:12%;--d:1.0s">50+</span></div></div><div class="pc-r"><div class="pc-l">Ago/2025</div><div class="bar"><span style="--w:25%;--d:1.6s">100+</span></div></div><div class="pc-r"><div class="pc-l">Set/2026</div><div class="bar n"><span style="--w:100%;--d:2.1s">400+</span></div></div></div><div class="po a" style="--d:0.91s">A cobrança é, na maior parte, <b>por usuário</b>. A empresa diz que vai migrar aos poucos para preço por resultado.</div><p class="vz-f a" style="--d:1.36s">Fontes: Fortune (12/02/2025), TechCrunch (14/11/2025), LawSites e Point Blank (09/09/2026), com base em post do CEO.</p></section>
+<section class="tela t-texto" data-d="3088"><div class="run"><span>PITH · VOL. 07</span><i></i><span>14/30</span></div><p class="kk a" style="--d:0.10s">Curiosidade</p><h2 class="tt a" style="--d:0.24s">Ele não conhecia os <mark class="bx">investidores</mark></h2><div class="bd"><p class="a" style="--d:0.52s">Weinberg conta que não tinha amigos em tecnologia e que não sabia quem eram os melhores fundos de capital de risco.</p><p class="a" style="--d:1.02s">Depois da chamada, a OpenAI os apresentou aos primeiros anjos, Sarah Guo e Elad Gil. Dali em diante, eles tocaram o resto sozinhos.</p></div><div class="po a" style="--d:1.55s">Quem entrou primeiro foi a <b>prova</b>. A rede veio como consequência.</div><p class="gk a" style="--d:2.00s">Agora o raio-x: cinco movimentos que se repetem. <b>→</b></p></section>
+<section class="tela t-gatilho" data-d="2385"><div class="run"><span>PITH · VOL. 07</span><i></i><span>15/30</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Movimento 01</p><h2 class="tt sm a" style="--d:0.24s">Mande a prova para quem sabe <mark class="bx">julgá-la</mark></h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>O e-mail foi para o CEO e para o advogado-geral da OpenAI, a pessoa que conseguia dizer se as respostas jurídicas estavam certas.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Credibilidade técnica:</b> uma prova só convence quem entende do assunto. Quem decide delega a avaliação a quem sabe.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Ao abordar uma rede de farmácias, escreva para o dono <b>e</b> para o farmacêutico responsável, com um exemplo concreto do resultado.</p></div></div><p class="gt-src a" style="--d:1.30s">TechCrunch, entrevista com Weinberg (14/11/2025).</p></section>
+<section class="tela t-gatilho" data-d="2385"><div class="run"><span>PITH · VOL. 07</span><i></i><span>16/30</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Movimento 02</p><h2 class="tt sm a" style="--d:0.24s">Mostre com o trabalho do <mark class="bx">cliente</mark></h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>No começo, a Harvey pegava petições públicas, via o sócio que as escreveu e mostrava como argumentaria contra ela. Segundo Weinberg, isso chamava atenção porque falava de algo que o sócio tinha acabado de fazer.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Relevância pessoal:</b> uma demonstração genérica é ignorada. A que usa o trabalho da própria pessoa é lida até o fim.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Agência: refaça o anúncio que o cliente publicou na semana passada. Consultoria de RH: reescreva a vaga que a empresa abriu.</p></div></div><p class="gt-src a" style="--d:1.30s">TechCrunch, entrevista com Weinberg (14/11/2025).</p></section>
+<section class="tela t-gatilho" data-d="2378"><div class="run"><span>PITH · VOL. 07</span><i></i><span>17/30</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Movimento 03</p><h2 class="tt sm a" style="--d:0.24s">Conquiste o nome de <mark class="bx">prestígio</mark> primeiro</h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>A Allen &amp; Overy, uma das maiores bancas do mundo, foi anunciada como parceira exclusiva de lançamento. A PwC teve exclusividade entre as Big Four.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Prova social:</b> em mercado conservador, a pergunta do comprador é "quem já usa?". Um nome de peso responde por dez clientes pequenos.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Ofereça condição especial ou exclusividade regional ao nome mais respeitado do seu nicho, em troca do direito de contar o caso.</p></div></div><p class="gt-src a" style="--d:1.30s">A&amp;O Shearman (15/02/2023) e PwC (15/03/2023).</p></section>
+<section class="tela t-gatilho" data-d="2380"><div class="run"><span>PITH · VOL. 07</span><i></i><span>18/30</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Movimento 04</p><h2 class="tt sm a" style="--d:0.24s">Venda com gente do mundo do <mark class="bx">cliente</mark></h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>A Harvey tem advogados de grandes escritórios e de departamentos jurídicos na equipe, desenhando o produto e conversando com o cliente.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Confiança por semelhança:</b> quem fala a língua do comprador explica menos e convence mais.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Para vender a clínicas, quem abre a conversa é uma ex-gerente de clínica, não um vendedor genérico.</p></div></div><p class="gt-src a" style="--d:1.30s">Fortune, entrevista com Weinberg (12/02/2025).</p></section>
+<section class="tela t-gatilho" data-d="2385"><div class="run"><span>PITH · VOL. 07</span><i></i><span>19/30</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Movimento 05</p><h2 class="tt sm a" style="--d:0.24s">Deixe o cliente <mark class="bx">levar você</mark> adiante</h2><div class="gts"><div class="gt a" style="--d:0.52s"><small>Exemplo real</small><p>Depois que os escritórios adotaram a Harvey, eles passaram a apresentá-la às empresas que atendem. A receita vinda de empresas saltou de 4% para 33% ao longo de 2025.</p></div><div class="gt a" style="--d:0.78s"><small>O princípio</small><p><b>Indicação:</b> quem já confia leva a solução à própria rede, e a confiança vem junto.</p></div><div class="gt ex a" style="--d:1.04s"><small>No seu dia · exemplo</small><p>Crie um motivo para o seu cliente envolver o cliente dele, como um relatório compartilhado ou um painel em comum.</p></div></div><p class="gt-src a" style="--d:1.30s">TechCrunch, entrevista com Weinberg (14/11/2025).</p></section>
+<section class="tela t-quiz" data-d="2560"><div class="run"><span>PITH · VOL. 07</span><i></i><span>20/30</span></div><p class="kk a" style="--d:0.10s">Teste rápido</p><h2 class="tt sm a" style="--d:0.24s">Além de Sam Altman, para quem os fundadores escreveram o e-mail?</h2><div class="qz"><button class="qz-o a" data-ok="0" style="--d:0.52s">O diretor financeiro da OpenAI</button><button class="qz-o a" data-ok="1" style="--d:0.78s">O advogado-geral, Jason Kwon</button><button class="qz-o a" data-ok="0" style="--d:1.04s">O chefe de marketing</button><button class="qz-o a" data-ok="0" style="--d:1.30s">O cientista-chefe</button></div><p class="qz-r a" data-c="Isso. Só um advogado conseguiria julgar se as respostas jurídicas estavam certas, e o teste precisava ser avaliado por quem entendia." data-e="Foi o advogado-geral, Jason Kwon. A prova era jurídica, e só quem entendia do assunto podia avaliá-la." style="--d:1.56s"></p></section>
+<section class="tela t-texto" data-d="3396"><div class="run"><span>PITH · VOL. 07</span><i></i><span>21/30</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Riscos</p><h2 class="tt a" style="--d:0.24s">O que pode dar <mark class="bx">errado</mark></h2><div class="bd"><p class="a" style="--d:0.52s">O valuation de US$ 15,5 bi equivale a cerca de 39 vezes o ARR de US$ 400 mi (conta nossa). Para sustentar isso, o ritmo de 2026 precisa continuar.</p><p class="a" style="--d:1.08s">A crítica mais comum é que a Harvey seria só uma camada sobre modelos de terceiros. O próprio Weinberg admite que, nos primeiros anos, boa parte do valor vinha do modelo. A resposta foi investir em dados de fluxo de trabalho e, em 2026, lançar um modelo próprio.</p><p class="a" style="--d:1.73s">A concorrência cresce: a Legora, da Suécia, foi avaliada em US$ 5,55 bi em março de 2026, e a Thomson Reuters tem o CoCounsel.</p></div><div class="po a" style="--d:2.25s">Uma empresa que nasce de uma prova precisa <b>renovar a prova</b> a cada fase.</div></section>
+<section class="tela t-texto" data-d="2847"><div class="run"><span>PITH · VOL. 07</span><i></i><span>22/30</span></div><p class="kk a" style="--d:0.10s">Parte 03 · Limites</p><h2 class="tt a" style="--d:0.24s">O que <mark class="bx">não copiar</mark></h2><div class="bd"><p class="a" style="--d:0.52s">A velocidade de captação não se repete: foram sete rodadas, com valuation crescente, em menos de quatro anos, num momento raro da IA.</p><p class="a" style="--d:1.05s">O contexto também é outro. A Harvey ganhou um investidor de peso logo no início, por causa de uma chamada. No Brasil, o caminho mais realista é transformar a prova em cliente-âncora, não em rodada.</p></div><div class="po a" style="--d:1.70s">A lição é de <b>ordem</b>: prova, pessoa certa, nome de prestígio, indicação. Não é de tamanho.</div></section>
+<section class="tela t-passos" data-d="2400"><div class="run"><span>PITH · VOL. 07</span><i></i><span>23/30</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Frameworks</p><h2 class="tt sm a" style="--d:0.24s">Do teste cego à <mark class="bx">prova</mark></h2><div class="stl"><div class="st a" style="--d:0.52s"><span>1</span><div><strong>Escolha a pergunta do comprador</strong><small><i>Resultado:</i> por exemplo: "eu pagaria por isso?" ou "eu enviaria isso ao meu cliente?"</small></div></div><div class="st a" style="--d:0.78s"><span>2</span><div><strong>Prepare de 5 a 10 amostras reais do seu serviço</strong><small><i>Resultado:</i> resultados feitos com material de verdade</small></div></div><div class="st a" style="--d:1.04s"><span>3</span><div><strong>Peça a 3 pessoas que entendem para avaliar</strong><small><i>Resultado:</i> sem dizer qual é o seu método</small></div></div><div class="st a" style="--d:1.30s"><span>4</span><div><strong>Anote quantas aprovaram sem mudar nada</strong><small><i>Resultado:</i> um número, como 4 de 5</small></div></div></div><div class="dica a" style="--d:1.56s"><i>Dica:</i> Quanto mais parecida com a decisão de compra, mais forte é a prova.</div></section>
+<section class="tela t-passos" data-d="2400"><div class="run"><span>PITH · VOL. 07</span><i></i><span>24/30</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Passo a passo</p><h2 class="tt sm a" style="--d:0.24s">Da prova à <mark class="bx">porta</mark></h2><div class="stl"><div class="st a" style="--d:0.52s"><span>5</span><div><strong>Liste quem decide e quem avalia na empresa-alvo</strong><small><i>Resultado:</i> duas pessoas, com nome e cargo</small></div></div><div class="st a" style="--d:0.78s"><span>6</span><div><strong>Refaça um trabalho público deles</strong><small><i>Resultado:</i> um exemplo concreto do resultado</small></div></div><div class="st a" style="--d:1.04s"><span>7</span><div><strong>Escreva o e-mail em 5 linhas</strong><small><i>Resultado:</i> resultado primeiro, pedido de 15 minutos no fim</small></div></div><div class="st a" style="--d:1.30s"><span>8</span><div><strong>Envie e marque o acompanhamento em 7 dias</strong><small><i>Resultado:</i> uma data na agenda</small></div></div></div><div class="dica a" style="--d:1.56s"><i>Dica:</i> Sem um exemplo concreto, o e-mail vira mais um pitch.</div></section>
+<section class="tela t-mapa" data-d="3234"><div class="run"><span>PITH · VOL. 07</span><i></i><span>25/30</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Tabela para preencher</p><h2 class="tt sm a" style="--d:0.24s">Seu mapa de <mark class="bx">abordagem</mark></h2><div class="tb"><div class="tb-r tb-h a" style="--d:0.52s"><span>Quem decide</span><span>Quem avalia</span><span>Prova que vou mandar</span></div><span class="tb-tag a" style="--d:0.78s">Exemplo</span><div class="tb-r tb-ex a" style="--d:0.92s"><div class="tb-c">Dono da rede</div><div class="tb-c">Farmacêutico responsável</div><div class="tb-c">5 análises refeitas do site deles</div></div><span class="tb-tag a" style="--d:1.18s">Seu mapa</span><div class="tb-r a" style="--d:1.32s"><div class="tb-c ix" contenteditable="true" data-p="Quem decide"></div><div class="tb-c ix" contenteditable="true" data-p="Quem avalia"></div><div class="tb-c ix" contenteditable="true" data-p="Prova que vou mandar"></div></div><div class="tb-r a" style="--d:1.58s"><div class="tb-c ix" contenteditable="true" data-p="Quem decide"></div><div class="tb-c ix" contenteditable="true" data-p="Quem avalia"></div><div class="tb-c ix" contenteditable="true" data-p="Prova que vou mandar"></div></div><div class="tb-r a" style="--d:1.84s"><div class="tb-c ix" contenteditable="true" data-p="Quem decide"></div><div class="tb-c ix" contenteditable="true" data-p="Quem avalia"></div><div class="tb-c ix" contenteditable="true" data-p="Prova que vou mandar"></div></div></div><p class="dc-f a" style="--d:2.10s">Toque nas linhas em branco e escreva. Uma empresa-alvo já basta para começar.</p></section>
+<section class="tela t-copiar" data-d="2000"><div class="run"><span>PITH · VOL. 07</span><i></i><span>26/30</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Para copiar hoje</p><h2 class="tt sm a" style="--d:0.24s">Três mensagens <mark class="bx">prontas</mark></h2><div class="cps"><div class="cp a" style="--d:0.52s"><div><strong>E-mail curto</strong><p>Assunto: [resultado em uma frase] para a [empresa]
+Oi [nome], refiz [trabalho público deles] e [resultado em número]. Em 15 minutos eu mostro como foi. Pode ser [dia]?</p></div><button class="cp-b" data-t="Assunto: [resultado em uma frase] para a [empresa]
+Oi [nome], refiz [trabalho público deles] e [resultado em número]. Em 15 minutos eu mostro como foi. Pode ser [dia]?">Copiar</button></div><div class="cp a" style="--d:0.78s"><div><strong>Acompanhamento em 7 dias</strong><p>Oi [nome], voltando ao e-mail da semana passada. Segue o resultado em uma linha: [resultado]. Faz sentido conversarmos?</p></div><button class="cp-b" data-t="Oi [nome], voltando ao e-mail da semana passada. Segue o resultado em uma linha: [resultado]. Faz sentido conversarmos?">Copiar</button></div><div class="cp a" style="--d:1.04s"><div><strong>Para quem avalia</strong><p>Oi [nome], você é quem melhor consegue julgar isso. Preparei [amostra] e gostaria da sua opinião honesta, em 10 minutos.</p></div><button class="cp-b" data-t="Oi [nome], você é quem melhor consegue julgar isso. Preparei [amostra] e gostaria da sua opinião honesta, em 10 minutos.">Copiar</button></div></div></section>
+<section class="tela t-teste" data-d="2513"><div class="run"><span>PITH · VOL. 07</span><i></i><span>27/30</span></div><p class="kk a" style="--d:0.10s">Parte 04 · Seu primeiro teste</p><h2 class="tt sm a" style="--d:0.24s">Escolha <mark class="bx">um</mark> teste</h2><p class="dc-f a" style="margin:-6px 0 12px;--d:0.52s">Um só. O resto fica para a semana que vem.</p><div class="tso"><button class="to a" data-r="Faça 5 amostras reais do seu serviço e mostre a 3 pessoas que entendem, sem dizer o método. Anote quantas aprovaram." style="--d:0.89s">Teste cego com 5 amostras</button><button class="to a" data-r="Escolha uma empresa-alvo, ache quem avalia o assunto e escreva o e-mail em 5 linhas. Envie hoje." style="--d:1.15s">E-mail para quem avalia</button><button class="to a" data-r="Refaça um material público de uma empresa-alvo e envie como exemplo." style="--d:1.41s">Demonstração com o trabalho do cliente</button></div><div class="ts-r a" data-f="Anote o resultado em número. Sem número, o teste não conta." style="--d:1.67s">Toque numa opção para ver o próximo passo.</div></section>
+<section class="tela t-lista" data-d="2520"><p class="kk a" style="--d:0.10s">Para salvar</p><h2 class="tt a" style="--d:0.24s">O caso em 5 linhas</h2><ol class="ls"><li class="a" style="--d:0.52s"><span>1</span>Antes da empresa, havia uma prova feita com quem pagaria.</li><li class="a" style="--d:0.78s"><span>2</span>Mande a prova para quem decide e para quem sabe julgar.</li><li class="a" style="--d:1.04s"><span>3</span>Demonstre com o trabalho do próprio cliente.</li><li class="a" style="--d:1.30s"><span>4</span>Conquiste o nome de prestígio e deixe-o contar o caso.</li><li class="a" style="--d:1.56s"><span>5</span>Prova, pessoa certa, prestígio, indicação: a ordem importa mais que o tamanho.</li></ol></section>
+<section class="tela t-prompt" data-d="1871"><p class="kk y a" style="--d:0.10s">Para aplicar</p><h2 class="tt w a" style="--d:0.24s"><mark class="bx">Treino</mark> da semana</h2><p class="pr-s a" style="--d:0.52s">Cole numa IA. 15 minutos por dia, 7 dias.</p><pre class="pr a" style="--d:0.89s">Atue como meu consultor de vendas, no estilo da abordagem da Harvey: primeiro a prova, depois a porta. Meu negócio é: [descreva em uma frase]. Meu cliente ideal é: [descreva]. Minha empresa-alvo é: [nome].
+Conduza-me por 7 dias, uma tarefa de até 15 minutos por dia:
+Dia 1: ajude-me a definir a pergunta do comprador e o formato de uma prova pequena.
+Dia 2: monte 5 amostras reais do meu serviço, usando material público da empresa-alvo.
+Dia 3: escreva o roteiro para 3 pessoas avaliarem as amostras sem saber o método.
+Dia 4: ajude-me a achar quem decide e quem avalia na empresa-alvo.
+Dia 5: escreva o e-mail em 5 linhas, com resultado primeiro e pedido de 15 minutos.
+Dia 6: escreva o acompanhamento para 7 dias depois, curto e sem pressão.
+Dia 7: ajude-me a analisar as respostas e dizer o que manter ou ajustar.
+Comece pelo Dia 1. Só avance quando eu disser "feito".</pre><button class="pr-b a" data-t='Atue como meu consultor de vendas, no estilo da abordagem da Harvey: primeiro a prova, depois a porta. Meu negócio é: [descreva em uma frase]. Meu cliente ideal é: [descreva]. Minha empresa-alvo é: [nome].
+Conduza-me por 7 dias, uma tarefa de até 15 minutos por dia:
+Dia 1: ajude-me a definir a pergunta do comprador e o formato de uma prova pequena.
+Dia 2: monte 5 amostras reais do meu serviço, usando material público da empresa-alvo.
+Dia 3: escreva o roteiro para 3 pessoas avaliarem as amostras sem saber o método.
+Dia 4: ajude-me a achar quem decide e quem avalia na empresa-alvo.
+Dia 5: escreva o e-mail em 5 linhas, com resultado primeiro e pedido de 15 minutos.
+Dia 6: escreva o acompanhamento para 7 dias depois, curto e sem pressão.
+Dia 7: ajude-me a analisar as respostas e dizer o que manter ou ajustar.
+Comece pelo Dia 1. Só avance quando eu disser "feito".' style="--d:1.03s">Copiar prompt</button></section>
+<section class="tela t-fim" data-d="1869"><h2 class="fm a" style="--d:0.10s">Antes do e-mail, existia uma prova.</h2><div class="fm-a a" style="--d:0.24s"><a class="b1" data-go="0" href="#">Ler de novo</a><a class="b2" href="../index.html">Mais casos</a></div><div class="fm-n a" style="--d:0.38s"><small>Você terminou o Vol. 07</small><b>Próximo: Netflix: a cultura que virou manual</b><span>Chega no domingo</span></div><p class="fm-f a" style="--d:0.52s">Fontes: TechCrunch, Connie Loizos, entrevista com Winston Weinberg (14/11/2025); TechCrunch, Kyle Wiggers (23/11/2022); A&amp;O Shearman, comunicado (15/02/2023); PwC UK, comunicado (15/03/2023); Fortune (12/02/2025 e 23/06/2025); Harvey, blog (19/12/2023, 04/12/2025, 25/03/2026 e 09/09/2026); CNBC (25/03/2026); LawSites e Point Blank (09/09/2026).</p></section>
+</main><i class="nx">→</i></div>
+<script>
+(function(){
+var W=document.querySelector('.wrap'),d=document.querySelector('.deck'),H=document.querySelector('.hud'),T=[].slice.call(d.children),B=[].slice.call(document.querySelectorAll('.bars i')),cur=-1,done=false,tm=0,tok=0,DK='.t-grande,.t-historia,.t-prompt,.t-fim,.t-overview',FN=location.pathname.split('/').pop();
+function counters(t,run){
+ var my=++tok;
+ [].forEach.call(t.querySelectorAll('.cu'),function(e){
+  var f=+e.dataset.from,to=+e.dataset.to,s=e.dataset.suf||'';
+  if(!run){e.textContent=to+s;return}
+  var a=e.closest('.a'),dl=((a?parseFloat(a.style.getPropertyValue('--d')):0)||0)*1000+250,t0=performance.now();
+  e.textContent=f+s;
+  (function step(ts){var p=Math.min(1,Math.max(0,(ts-t0-dl)/1300));p=1-Math.pow(1-p,3);if(my!==tok)return;if(my!==tok)return;e.textContent=Math.round(f+(to-f)*p)+s;if(p<1&&my===tok)requestAnimationFrame(step)})(t0);
+ });
+}
+function fin(natural){
+ var t=T[cur];if(!t)return;clearTimeout(tm);
+ if(!natural){t.classList.add('fin');counters(t,false)}
+ done=true;W.classList.add('rdy');
+}
+function act(i){
+ var t=T[i],p=T[cur>=0?cur:0];
+ T.forEach(function(x,j){if(Math.abs(j-i)>1&&x.classList.contains('act')){x.classList.remove('act','fin');counters(x,false)}});
+ W.classList.remove('rdy');clearTimeout(tm);
+ if(t.classList.contains('act')){done=true;W.classList.add('rdy');return}
+ void t.offsetWidth;t.classList.add('act');counters(t,true);
+ done=false;tm=setTimeout(function(){fin(true)},(+t.dataset.d||900));
+}
+function go(i){i=Math.max(0,Math.min(T.length-1,i));d.scrollTo({left:i*d.clientWidth,behavior:'smooth'})}
+function adv(){if(!done){fin(false);return}go(cur+1)}
+function mark(){
+ var n=Math.max(0,Math.min(T.length-1,Math.round(d.scrollLeft/d.clientWidth)));
+ if(n===cur)return;
+ var old=T[cur];cur=n;
+ if(old){counters(old,false)}
+ act(n);
+ var dk=!!T[cur].matches(DK);H.classList.toggle('dk',dk);W.classList.toggle('dk',dk);W.classList.toggle('last',cur===T.length-1);W.classList.toggle('first',cur===0);
+ B.forEach(function(b,j){b.classList.toggle('done',j<=cur)});
+ try{localStorage.setItem('pith-t-'+FN,cur);localStorage.setItem('pith-n-'+FN,T.length)}catch(e){}
+}
+d.addEventListener('scroll',mark,{passive:true});
+d.addEventListener('click',function(e){if(e.target.closest('a,button,pre,.qz,.ix'))return;var r=d.getBoundingClientRect();if(e.clientX-r.left<r.width*.3)go(cur-1);else adv()});
+document.addEventListener('keydown',function(e){if(e.key==='ArrowRight')adv();if(e.key==='ArrowLeft')go(cur-1)});
+[].forEach.call(document.querySelectorAll('[data-go]'),function(a){a.addEventListener('click',function(e){e.preventDefault();go(+a.dataset.go)})});
+[].forEach.call(document.querySelectorAll('.pr-b,.cp-b'),function(b){var l=b.textContent;b.addEventListener('click',function(){navigator.clipboard&&navigator.clipboard.writeText(b.dataset.t);b.textContent='Copiado ✓';setTimeout(function(){b.textContent=l},1800)})});
+[].forEach.call(document.querySelectorAll('.qz'),function(q){q.addEventListener('click',function(e){var o=e.target.closest('.qz-o');if(!o||q.classList.contains('done'))return;o.classList.add('pick');q.classList.add('done');var r=q.parentNode.querySelector('.qz-r'),ok=o.dataset.ok==='1';r.innerHTML='<b>'+(ok?'Acertou.':'Quase.')+'</b>'+(ok?r.dataset.c:r.dataset.e)})});
+/* mapear: energia / neutro / peso */
+var MP=['Toque','Energia','Neutro','Peso'];
+[].forEach.call(document.querySelectorAll('.mp-r'),function(b){b.addEventListener('click',function(){
+ var s=(+b.dataset.s+1)%4;b.dataset.s=s;b.querySelector('em').textContent=MP[s];
+ var sc=b.closest('.tela'),c=[0,0,0,0];[].forEach.call(sc.querySelectorAll('.mp-r'),function(x){c[+x.dataset.s]++});
+ sc.querySelector('.mp-t').innerHTML='Energia: '+c[1]+' · Neutro: '+c[2]+' · Peso: '+c[3]+(c[3]?'<b>As de Peso são as primeiras candidatas a passar adiante.</b>':'');
+})});
+/* semana-modelo */
+var WK=['Free','Focus','Buffer'];
+function wkTally(sc){var c=[0,0,0];[].forEach.call(sc.querySelectorAll('.wk-d'),function(x){c[+x.dataset.s]++});sc.querySelector('.wk-t').textContent='Free: '+c[0]+' · Focus: '+c[1]+' · Buffer: '+c[2]}
+[].forEach.call(document.querySelectorAll('.wk-d'),function(b){b.addEventListener('click',function(){var s=(+b.dataset.s+1)%3;b.dataset.s=s;b.querySelector('i').textContent=WK[s];wkTally(b.closest('.tela'))})});
+[].forEach.call(document.querySelectorAll('.wk'),function(w){wkTally(w.closest('.tela'))});
+/* primeiro teste */
+[].forEach.call(document.querySelectorAll('.to'),function(b){b.addEventListener('click',function(){
+ var sc=b.closest('.tela');[].forEach.call(sc.querySelectorAll('.to'),function(x){x.classList.remove('on')});b.classList.add('on');
+ var r=sc.querySelector('.ts-r');r.innerHTML='<b>Seu próximo passo</b>'+b.dataset.r+' '+r.dataset.f;
+})});
+mark();
+})();
+</script>
+<script src="../casos-desktop.js" defer></script>
+</body></html>

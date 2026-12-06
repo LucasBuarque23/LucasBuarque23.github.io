@@ -22,7 +22,9 @@ if(cont){var box=cont.querySelector('.hscroll'),seen={};
   if(box.children.length)cont.hidden=false}
 
 // sequência (contador de lidos)
-var st=d.getElementById('st-n');if(st)st.textContent=read.length;
+var st=d.getElementById('st-n');
+function lidos(){var c=read.length;try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&k.indexOf('pith-t-')===0){var f=k.slice(7),t=+localStorage.getItem(k),n=+localStorage.getItem('pith-n-'+f);if(n&&t>=n-1&&read.indexOf(f.replace(/\.html$/,''))<0)c++}}}catch(e){}return c}
+if(st)st.textContent=lidos();
 
 // filtro por tema (Explorar)
 var chips=d.querySelectorAll('.chips .chip'),list=d.getElementById('list');
@@ -58,7 +60,7 @@ if(art&&bar){var slug=art.dataset.slug,done=read.indexOf(slug)>-1,un=d.getElemen
     toc.forEach(function(a){var t=d.getElementById(a.dataset.c);if(t&&t.getBoundingClientRect().top<innerHeight*.6)a.classList.add('seen')});
     if(p>=.95&&!done){done=true;if(read.indexOf(slug)<0){read.push(slug);set(R,read)}delete prog[slug];set(P,prog);
       var n=d.getElementById('done-n');if(n)n.textContent=read.length+(read.length>1?' casos lidos. Bora para o próximo.':' caso lido. Bora para o próximo.');
-      if(st)st.textContent=read.length;var dn=d.getElementById('done');if(dn)dn.classList.add('in')}
+      if(st)st.textContent=lidos();var dn=d.getElementById('done');if(dn)dn.classList.add('in')}
     if(un&&!closed){var show=p>=.8;if(show){un.hidden=false;requestAnimationFrame(function(){un.classList.add('show')})}else{un.classList.remove('show')}}}
   addEventListener('scroll',upd,{passive:true});upd()}
 })();
