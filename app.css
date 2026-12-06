@@ -828,3 +828,8 @@ html.lang-in main{animation:langIn .32s cubic-bezier(.2,.8,.2,1) both}
   html.lang-in main{animation:none}
   .lang-shimmer{display:none}
 }
+
+/* pílula de conhecimento (estante) */
+.bdet .kp-box{margin:14px 0 6px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#eaf3fc,#dcebfb)}
+.bdet .kp-box .kp-l{display:inline-block;margin:0 0 10px!important;padding:5px 10px;border-radius:9999px;background:var(--blue);color:#fff!important;font-size:11px!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.bdet .kp-box p.kp{margin:0;font-size:15.5px;line-height:1.55;color:#17324f}
