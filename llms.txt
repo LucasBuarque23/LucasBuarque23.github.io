@@ -1,0 +1,22 @@
+# Lucas Buarque
+
+> Lucas Buarque é empreendedor e desenvolvedor, fundador e CEO da IndiqAI (cartão fidelidade digital com inteligência artificial) e mestrando em Ciência, Tecnologia e Inovação na UFRN. Neste site escreve o Pith: o miolo dos negócios, um caso por vez, em telas.
+
+## Sobre
+- [Sobre Lucas Buarque](https://lucasbuarque23.github.io/sobre.html): trajetória, IndiqAI e pesquisa na UFRN
+- [Projetos](https://lucasbuarque23.github.io/projetos.html): projetos que fundou
+- [IndiqAI](https://indiqai.com): cartão fidelidade digital na Apple Wallet e no Google Wallet
+
+## Pith (casos de negócios e IA)
+- [Vol. 01: Smart Fit](https://lucasbuarque23.github.io/casos/smart-fit.html): Mensalidade baixa, receita bilionária. O segredo não é o preço. Caso do Pith, por Lucas Buarque.
+- [Vol. 02: Meu segundo cérebro](https://lucasbuarque23.github.io/casos/segundo-cerebro.html): Ele ouve meu dia, descarta o ruído e me entrega a lista de amanhã antes de eu acordar. Caso do Pith, por Lucas Buarque.
+- [Vol. 03: Métrica é verbo](https://lucasbuarque23.github.io/casos/metrica-e-verbo.html): Um ex-executivo da Amazon escolheu duas ideias que resumem a empresa. Uma cabe numa planilha. Caso do Pith, por Lucas Buarque.
+- [Vol. 04: Dois selos de graça](https://lucasbuarque23.github.io/casos/dois-selos-de-graca.html): Dois cartões iguais, a mesma meta, o mesmo prêmio. Um deles foi terminado por quase o dobro de gente. Caso do Pith, por Lucas Buarque.
+- [Vol. 05: 10x é mais fácil que 2x](https://lucasbuarque23.github.io/casos/10x-e-mais-facil-que-2x.html): Dobrar o negócio parece mais realista do que multiplicar por dez. O livro defende exatamente o contrário. Caso do Pith, por Lucas Buarque.
+- [Vol. 06: Como trazer de volta quem sumiu](https://lucasbuarque23.github.io/casos/duolingo-quem-sumiu-volta.html): O Duolingo trata o cliente que sumiu como um grupo com nome, um canal protegido e um teste em andamento. Não como uma mensagem de cobrança.
+- [Vol. 07: O e-mail que abriu a porta da OpenAI](https://lucasbuarque23.github.io/casos/harvey-prova-antes-da-porta.html): Antes de ter empresa, Winston Weinberg tinha um dado. Foi ele que levou um advogado júnior a uma chamada com a OpenAI, e depois a uma empresa de US$ 15,5…
+
+## Mais
+- [Todos os volumes](https://lucasbuarque23.github.io/escritos.html)
+- [Estante de livros](https://lucasbuarque23.github.io/livros.html)
+- [RSS](https://lucasbuarque23.github.io/feed.xml)
