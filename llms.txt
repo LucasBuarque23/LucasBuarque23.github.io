@@ -15,6 +15,11 @@
 - [Vol. 05: 10x é mais fácil que 2x](https://lucasbuarque23.github.io/casos/10x-e-mais-facil-que-2x.html): Dobrar o negócio parece mais realista do que multiplicar por dez. O livro defende exatamente o contrário. Caso do Pith, por Lucas Buarque.
 - [Vol. 06: Como trazer de volta quem sumiu](https://lucasbuarque23.github.io/casos/duolingo-quem-sumiu-volta.html): O Duolingo trata o cliente que sumiu como um grupo com nome, um canal protegido e um teste em andamento. Não como uma mensagem de cobrança.
 - [Vol. 07: O e-mail que abriu a porta da OpenAI](https://lucasbuarque23.github.io/casos/harvey-prova-antes-da-porta.html): Antes de ter empresa, Winston Weinberg tinha um dado. Foi ele que levou um advogado júnior a uma chamada com a OpenAI, e depois a uma empresa de US$ 15,5…
+- [Vol. 09: Faça o que não escala](https://lucasbuarque23.github.io/casos/faca-o-que-nao-escala.html): Antes de ter sistema, as empresas que deram certo tiveram alguém fazendo à mão o que nenhuma empresa grande faria. O ensaio explica por quê.
+- [Vol. 10: A conta de 5% por semana](https://lucasbuarque23.github.io/casos/conta-de-5-por-cento-por-semana.html): Um guia curto de startup guarda uma conta no meio: melhorar 5% por semana. O que ela exige é menos do que parece, e mais do que a maioria faz.
+- [Vol. 11: Valor criado, valor guardado](https://lucasbuarque23.github.io/casos/valor-criado-valor-guardado.html): Em 2012, as aéreas americanas lucraram US$ 0,37 por passageiro. O Google ficou com 21% do que faturou. O livro explica de onde vem a diferença.
+- [Vol. 12: Escreva o anúncio antes de construir](https://lucasbuarque23.github.io/casos/escreva-o-anuncio-antes-de-construir.html): Na Amazon, antes de escrever uma linha de código, alguém escreve o comunicado de imprensa do dia do lançamento. Caso do Pith, por Lucas Buarque.
+- [Vol. 13: Um milagre por empresa](https://lucasbuarque23.github.io/casos/um-milagre-por-empresa.html): Dois parceiros do Y Combinator gravaram episódios curtos sobre as decisões que mais atrapalham quem começa. Quatro deles viram regras que cabem na parede.
 
 ## Mais
 - [Todos os volumes](https://lucasbuarque23.github.io/escritos.html)
