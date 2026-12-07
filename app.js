@@ -239,7 +239,30 @@ var TEXT={
   "Y Combinator · podcast":{en:"Y Combinator · podcast",es:"Y Combinator · pódcast"},
   "Quatro decisões do fundador, ditas por dois sócios da Y Combinator.":{en:"Four founder decisions, from two Y Combinator partners.",es:"Cuatro decisiones del fundador, dichas por dos socios de Y Combinator."},
   "Dalton Caldwell e Michael Seibel, sócios da Y Combinator, gravam episódios curtos com conselhos diretos a fundadores. Quatro deles viram regras. Primeiro, a maioria dos negócios não é para capital de risco, que busca apostas de retorno enorme, e isso não é fracasso. Segundo, startups têm pouca energia para inovar: gaste em uma coisa só e copie o resto. Terceiro, só mude de rumo depois de um ciclo completo de teste, não depois de 25 e-mails sem resposta. Quarto, confie no instinto conforme a experiência real que você tem no problema. São opiniões de investidores, não leis.":{en:"Dalton Caldwell and Michael Seibel, partners at Y Combinator, record short episodes with direct advice for founders. Four of them become rules. First, most businesses aren’t for venture capital, which looks for bets with enormous returns, and that isn’t failure. Second, startups have little energy to innovate: spend it on one thing and copy the rest. Third, only change course after a full test cycle, not after 25 unanswered emails. Fourth, trust your gut according to the real experience you have in the problem. They are investors’ opinions, not laws.",es:"Dalton Caldwell y Michael Seibel, socios de Y Combinator, graban episodios cortos con consejos directos a fundadores. Cuatro de ellos se vuelven reglas. Primero, la mayoría de los negocios no es para capital de riesgo, que busca apuestas de retorno enorme, y eso no es fracaso. Segundo, las startups tienen poca energía para innovar: gástala en una sola cosa y copia el resto. Tercero, solo cambia de rumbo después de un ciclo completo de prueba, no después de 25 correos sin respuesta. Cuarto, confía en el instinto según la experiencia real que tienes en el problema. Son opiniones de inversores, no leyes."},
-  "Pílula de conhecimento":{en:"Knowledge pill",es:"Píldora de conocimiento"}
+  "Pílula de conhecimento":{en:"Knowledge pill",es:"Píldora de conocimiento"},
+  "Artigo · vídeo curto":{en:"Article · short video",es:"Artículo · video corto"},
+  "Mesma comida, outra história: 1,8 mi":{en:"Same food, another story: 1.8M",es:"Misma comida, otra historia: 1,8 M"},
+  "Os 5 passos de Tuan Le para um vídeo que prende.":{en:"Tuan Le's 5 steps to a video that hooks.",es:"Los 5 pasos de Tuan Le para un video que engancha."},
+  "Um restaurante japonês fez vídeos lindos e teve cerca de 300 views. Mudou só a história e o primeiro vídeo chegou a 1,8 milhão. O autor explica o que acontece na cabeça de quem assiste.":{en:"A Japanese restaurant made beautiful videos and got about 300 views. Only the story changed, and the first video reached 1.8 million. The author explains what happens in the viewer's head.",es:"Un restaurante japonés hizo videos hermosos y tuvo unas 300 vistas. Cambió solo la historia y el primer video llegó a 1,8 millones. El autor explica qué pasa en la cabeza de quien mira."},
+  "Conteúdo":{en:"Content",es:"Contenido"},
+  "Artigo · atenção":{en:"Article · attention",es:"Artículo · atención"},
+  "A atenção é a nova alavanca":{en:"Attention is the new leverage",es:"La atención es la nueva palanca"},
+  "Cinco gatilhos e seis jeitos de ganhar o primeiro momento.":{en:"Five triggers and six ways to win the first moment.",es:"Cinco gatillos y seis formas de ganar el primer momento."},
+  "A maioria gasta 95% do tempo no conteúdo e 5% na embalagem. O autor propõe quase o inverso. A tese: conteúdo mediano virou invisível.":{en:"Most people spend 95% of their time on the content and 5% on the packaging. The author proposes almost the opposite. The thesis: average content became invisible.",es:"La mayoría gasta el 95% del tiempo en el contenido y el 5% en el empaque. El autor propone casi lo contrario. La tesis: el contenido mediocre se volvió invisible."},
+  "Artigo · IA e conteúdo":{en:"Article · AI and content",es:"Artículo · IA y contenido"},
+  "Antes de pedir o post, monte o contexto":{en:"Before asking for the post, build the context",es:"Antes de pedir el post, arma el contexto"},
+  "12 prompts que viram um sistema de conteúdo.":{en:"12 prompts that become a content system.",es:"12 prompts que se vuelven un sistema de contenido."},
+  "Pedir a uma IA “escreva um post sobre X” pula o trabalho que faz o post valer a pena: entender o comprador, achar o ângulo, juntar prova. O artigo transforma esse trabalho em 12 passos.":{en:"Asking an AI to “write a post about X” skips the work that makes the post worth it: understanding the buyer, finding the angle, gathering proof. The article turns that work into 12 steps.",es:"Pedirle a una IA “escribe un post sobre X” se salta el trabajo que hace que el post valga la pena: entender al comprador, hallar el ángulo, reunir pruebas. El artículo convierte ese trabajo en 12 pasos."},
+  "IA e conteúdo":{en:"AI and content",es:"IA y contenido"},
+  "Artigo · marketing":{en:"Article · marketing",es:"Artículo · marketing"},
+  "Demanda de hoje e demanda de amanhã":{en:"Today's demand and tomorrow's demand",es:"Demanda de hoy y demanda de mañana"},
+  "O sistema de Jay Yang: marca, conteúdo, texto e anúncio.":{en:"Jay Yang's system: brand, content, copy and ads.",es:"El sistema de Jay Yang: marca, contenido, texto y anuncio."},
+  "Se seus leads triplicassem amanhã, o que quebraria? A pergunta separa quem precisa de um produto melhor de quem precisa de mais clientes. O artigo mostra como gerar demanda hoje e amanhã.":{en:"If your leads tripled tomorrow, what would break? The question separates those who need a better product from those who need more customers. The article shows how to generate demand today and tomorrow.",es:"Si tus leads se triplicaran mañana, ¿qué se rompería? La pregunta separa a quien necesita un mejor producto de quien necesita más clientes. El artículo muestra cómo generar demanda hoy y mañana."},
+  "Marketing":{en:"Marketing",es:"Marketing"},
+  "Ensaio · estratégia":{en:"Essay · strategy",es:"Ensayo · estrategia"},
+  "Tática é o prêmio, posição é o trabalho":{en:"Tactics are the prize, position is the work",es:"La táctica es el premio, la posición es el trabajo"},
+  "Sete princípios de estratégia para a vida e o negócio.":{en:"Seven strategy principles for life and business.",es:"Siete principios de estrategia para la vida y el negocio."},
+  "Todo mundo coleciona tática. O autor diz que o que falta é posição. Um lance de xadrez só funciona por causa de dezenas de lances “chatos” antes dele.":{en:"Everyone collects tactics. The author says what is missing is position. A chess move only works because of dozens of “boring” moves before it.",es:"Todos coleccionan tácticas. El autor dice que lo que falta es posición. Una jugada de ajedrez solo funciona por decenas de jugadas “aburridas” antes de ella."}
 };
 var HTML={
   "O e-mail que abriu a porta da <mark class=\"bx\">OpenAI</mark>":{en:"The email that opened the door to <mark class=\"bx\">OpenAI</mark>",es:"El correo que abrió la puerta de <mark class=\"bx\">OpenAI</mark>"},
@@ -266,7 +289,12 @@ var HTML={
   "<i>Vol. 10</i>A conta de [[5%]] por semana":{en:"<i>Vol. 10</i>The math of 5% a week",es:"<i>Vol. 10</i>La cuenta del 5% por semana"},
   "<i>Vol. 11</i>Valor criado, valor [[guardado]]":{en:"<i>Vol. 11</i>Value created, value kept",es:"<i>Vol. 11</i>Valor creado, valor guardado"},
   "<i>Vol. 12</i>Escreva o [[anúncio]] antes de construir":{en:"<i>Vol. 12</i>Announce first, build later",es:"<i>Vol. 12</i>Escribe el anuncio antes de construir"},
-  "<i>Vol. 13</i>Um [[milagre]] por empresa":{en:"<i>Vol. 13</i>One miracle per company",es:"<i>Vol. 13</i>Un milagro por empresa"}
+  "<i>Vol. 13</i>Um [[milagre]] por empresa":{en:"<i>Vol. 13</i>One miracle per company",es:"<i>Vol. 13</i>Un milagro por empresa"},
+  "O vídeo que ninguém <mark class=\"bx\">larga</mark>":{en:"The video nobody <mark class=\"bx\">drops</mark>",es:"El video que nadie <mark class=\"bx\">suelta</mark>"},
+  "Atenção é <mark class=\"bx\">alavanca</mark>":{en:"Attention is <mark class=\"bx\">leverage</mark>",es:"La atención es <mark class=\"bx\">palanca</mark>"},
+  "Antes do post, o <mark class=\"bx\">contexto</mark>":{en:"Before the post, the <mark class=\"bx\">context</mark>",es:"Antes del post, el <mark class=\"bx\">contexto</mark>"},
+  "Crie a demanda de <mark class=\"bx\">amanhã</mark>":{en:"Create tomorrow&#x27;s <mark class=\"bx\">demand</mark>",es:"Crea la <mark class=\"bx\">demanda</mark> de mañana"},
+  "Estratégia vem antes da <mark class=\"bx\">tática</mark>":{en:"Strategy comes before <mark class=\"bx\">tactics</mark>",es:"La estrategia va antes que la <mark class=\"bx\">táctica</mark>"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},

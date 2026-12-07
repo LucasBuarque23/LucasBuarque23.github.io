@@ -20,6 +20,11 @@
 - [Vol. 11: Valor criado, valor guardado](https://lucasbuarque23.github.io/casos/valor-criado-valor-guardado.html): Em 2012, as aéreas americanas lucraram US$ 0,37 por passageiro. O Google ficou com 21% do que faturou. O livro explica de onde vem a diferença.
 - [Vol. 12: Escreva o anúncio antes de construir](https://lucasbuarque23.github.io/casos/escreva-o-anuncio-antes-de-construir.html): Na Amazon, antes de escrever uma linha de código, alguém escreve o comunicado de imprensa do dia do lançamento. Caso do Pith, por Lucas Buarque.
 - [Vol. 13: Um milagre por empresa](https://lucasbuarque23.github.io/casos/um-milagre-por-empresa.html): Dois parceiros do Y Combinator gravaram episódios curtos sobre as decisões que mais atrapalham quem começa. Quatro deles viram regras que cabem na parede.
+- [Vol. 14: O vídeo que ninguém larga](https://lucasbuarque23.github.io/casos/o-video-que-ninguem-larga.html): Um restaurante japonês fez vídeos lindos e teve cerca de 300 views. Mudou só a história e o primeiro vídeo chegou a 1,8 milhão.
+- [Vol. 15: Atenção é alavanca](https://lucasbuarque23.github.io/casos/atencao-e-alavanca.html): A maioria gasta 95% do tempo no conteúdo e 5% na embalagem. O autor propõe quase o inverso. A tese: conteúdo mediano virou invisível.
+- [Vol. 16: Antes do post, o contexto](https://lucasbuarque23.github.io/casos/antes-do-post-o-contexto.html): Pedir a uma IA “escreva um post sobre X” pula o trabalho que faz o post valer a pena: entender o comprador, achar o ângulo, juntar prova.
+- [Vol. 17: Crie a demanda de amanhã](https://lucasbuarque23.github.io/casos/crie-a-demanda-de-amanha.html): Se seus leads triplicassem amanhã, o que quebraria? A pergunta separa quem precisa de um produto melhor de quem precisa de mais clientes.
+- [Vol. 18: Estratégia vem antes da tática](https://lucasbuarque23.github.io/casos/estrategia-vem-antes-da-tatica.html): Todo mundo coleciona tática. O autor diz que o que falta é posição. Um lance de xadrez só funciona por causa de dezenas de lances “chatos” antes dele.
 
 ## Mais
 - [Todos os volumes](https://lucasbuarque23.github.io/escritos.html)
