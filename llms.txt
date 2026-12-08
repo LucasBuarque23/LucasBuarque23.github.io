@@ -27,6 +27,7 @@
 - [Vol. 18: Estratégia vem antes da tática](https://lucasbuarque23.github.io/casos/estrategia-vem-antes-da-tatica.html): Todo mundo coleciona tática. O autor diz que o que falta é posição. Um lance de xadrez só funciona por causa de dezenas de lances “chatos” antes dele.
 - [Vol. 19: Upsell é vantagem visível](https://lucasbuarque23.github.io/casos/upsell-vantagem-visivel.html): Um reel de dois minutos diz que upsell não é o próximo degrau. É o garantidor do resultado, com uma vantagem que os outros veem.
 - [Vol. 20: LinkedIn de founder em 5 passos](https://lucasbuarque23.github.io/casos/linkedin-founder-5-passos.html): Um reel de um minuto e meio resume uma estratégia de LinkedIn para founders em cinco passos. Conferi os números por trás e montei a versão para usar hoje.
+- [Vol. 21: Seu próximo cliente não é humano](https://lucasbuarque23.github.io/casos/ai-predictions-2027.html): Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço no AI Predictions 2027 — com a minha leitura prática.
 
 ## Mais
 - [Todos os volumes](https://lucasbuarque23.github.io/escritos.html)

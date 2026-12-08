@@ -247,6 +247,10 @@ var TEXT={
   "Antes do post, defina quem lê":{en:"Before the post, define who reads",es:"Antes del post, define quién lee"},
   "Cinco passos do reel de Christian Di Bratto, com dados.":{en:"Five steps from Christian Di Bratto's reel, with data.",es:"Cinco pasos del reel de Christian Di Bratto, con datos."},
   "Um reel de um minuto e meio resume uma estratégia de LinkedIn para founders em cinco passos. Conferi os números por trás e montei a versão para usar hoje.":{en:"A minute-and-a-half reel sums up a LinkedIn strategy for founders in five steps. I checked the numbers behind it and built the version to use today.",es:"Un reel de minuto y medio resume una estrategia de LinkedIn para founders en cinco pasos. Revisé los números detrás y armé la versión para usar hoy."},
+  "Análise · AI Predictions 2027":{en:"Analysis · AI Predictions 2027",es:"Análisis · AI Predictions 2027"},
+  "Gasto de agentes cresceu 80x em 11 semanas":{en:"Agent spend grew 80x in 11 weeks",es:"El gasto de agentes creció 80x en 11 semanas"},
+  "35 slides + debate · Bernardo Precht e Felipe Lourenço":{en:"35 slides + debate · Bernardo Precht & Felipe Lourenço",es:"35 slides + debate · Bernardo Precht y Felipe Lourenço"},
+  "Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço — com a minha leitura prática sobre agentes, SaaS, distribuição e Brasil.":{en:"Brand weighs less than 1% for an agent. The 35 slides and debate by Bernardo Precht and Felipe Lourenço — with my practical take on agents, SaaS, distribution and Brazil.",es:"La marca pesa menos del 1% para un agente. Los 35 slides y el debate de Bernardo Precht y Felipe Lourenço — con mi lectura práctica sobre agentes, SaaS, distribución y Brasil."},
   "Pílula de conhecimento":{en:"Knowledge pill",es:"Píldora de conocimiento"},
   "Artigo · vídeo curto":{en:"Article · short video",es:"Artículo · video corto"},
   "Mesma comida, outra história: 1,8 mi":{en:"Same food, another story: 1.8M",es:"Misma comida, otra historia: 1,8 M"},
@@ -304,7 +308,8 @@ var HTML={
   "Crie a demanda de <mark class=\"bx\">amanhã</mark>":{en:"Create tomorrow&#x27;s <mark class=\"bx\">demand</mark>",es:"Crea la <mark class=\"bx\">demanda</mark> de mañana"},
   "Estratégia vem antes da <mark class=\"bx\">tática</mark>":{en:"Strategy comes before <mark class=\"bx\">tactics</mark>",es:"La estrategia va antes que la <mark class=\"bx\">táctica</mark>"},
   "Upsell é vantagem <mark class=\"bx\">visível</mark>":{en:"Upsell is a <mark class=\"bx\">visible</mark> edge",es:"El upsell es una ventaja <mark class=\"bx\">visible</mark>"},
-  "LinkedIn de founder em <mark class=\"bx\">5</mark> passos":{en:"Founder LinkedIn in <mark class=\"bx\">5</mark> steps",es:"LinkedIn de founder en <mark class=\"bx\">5</mark> pasos"}
+  "LinkedIn de founder em <mark class=\"bx\">5</mark> passos":{en:"Founder LinkedIn in <mark class=\"bx\">5</mark> steps",es:"LinkedIn de founder en <mark class=\"bx\">5</mark> pasos"},
+  "Seu próximo cliente não é <mark class=\"bx\">humano</mark>":{en:"Your next customer is not <mark class=\"bx\">human</mark>",es:"Tu próximo cliente no es <mark class=\"bx\">humano</mark>"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
