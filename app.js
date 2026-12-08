@@ -243,6 +243,10 @@ var TEXT={
   "O upsell garante o resultado e mostra a vantagem":{en:"The upsell guarantees the result and shows the edge",es:"El upsell garantiza el resultado y muestra la ventaja"},
   "Do reel de João Vítor Tafuri, com dados e um plano.":{en:"From João Vítor Tafuri's reel, with data and a plan.",es:"Del reel de João Vítor Tafuri, con datos y un plan."},
   "Um reel de dois minutos diz que upsell não é o próximo degrau. É o garantidor do resultado, com uma vantagem que os outros veem. Conferi os dados por trás da ideia.":{en:"A two-minute reel says an upsell is not the next step up. It is the guarantee of the result, with an edge others can see. I checked the data behind the idea.",es:"Un reel de dos minutos dice que el upsell no es el próximo escalón. Es el garante del resultado, con una ventaja que los demás ven. Revisé los datos detrás de la idea."},
+  "Reel · LinkedIn":{en:"Reel · LinkedIn",es:"Reel · LinkedIn"},
+  "Antes do post, defina quem lê":{en:"Before the post, define who reads",es:"Antes del post, define quién lee"},
+  "Cinco passos do reel de Christian Di Bratto, com dados.":{en:"Five steps from Christian Di Bratto's reel, with data.",es:"Cinco pasos del reel de Christian Di Bratto, con datos."},
+  "Um reel de um minuto e meio resume uma estratégia de LinkedIn para founders em cinco passos. Conferi os números por trás e montei a versão para usar hoje.":{en:"A minute-and-a-half reel sums up a LinkedIn strategy for founders in five steps. I checked the numbers behind it and built the version to use today.",es:"Un reel de minuto y medio resume una estrategia de LinkedIn para founders en cinco pasos. Revisé los números detrás y armé la versión para usar hoy."},
   "Pílula de conhecimento":{en:"Knowledge pill",es:"Píldora de conocimiento"},
   "Artigo · vídeo curto":{en:"Article · short video",es:"Artículo · video corto"},
   "Mesma comida, outra história: 1,8 mi":{en:"Same food, another story: 1.8M",es:"Misma comida, otra historia: 1,8 M"},
@@ -299,7 +303,8 @@ var HTML={
   "Antes do post, o <mark class=\"bx\">contexto</mark>":{en:"Before the post, the <mark class=\"bx\">context</mark>",es:"Antes del post, el <mark class=\"bx\">contexto</mark>"},
   "Crie a demanda de <mark class=\"bx\">amanhã</mark>":{en:"Create tomorrow&#x27;s <mark class=\"bx\">demand</mark>",es:"Crea la <mark class=\"bx\">demanda</mark> de mañana"},
   "Estratégia vem antes da <mark class=\"bx\">tática</mark>":{en:"Strategy comes before <mark class=\"bx\">tactics</mark>",es:"La estrategia va antes que la <mark class=\"bx\">táctica</mark>"},
-  "Upsell é vantagem <mark class=\"bx\">visível</mark>":{en:"Upsell is a <mark class=\"bx\">visible</mark> edge",es:"El upsell es una ventaja <mark class=\"bx\">visible</mark>"}
+  "Upsell é vantagem <mark class=\"bx\">visível</mark>":{en:"Upsell is a <mark class=\"bx\">visible</mark> edge",es:"El upsell es una ventaja <mark class=\"bx\">visible</mark>"},
+  "LinkedIn de founder em <mark class=\"bx\">5</mark> passos":{en:"Founder LinkedIn in <mark class=\"bx\">5</mark> steps",es:"LinkedIn de founder en <mark class=\"bx\">5</mark> pasos"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
