@@ -251,6 +251,11 @@ var TEXT={
   "Gasto de agentes cresceu 80x em 11 semanas":{en:"Agent spend grew 80x in 11 weeks",es:"El gasto de agentes creció 80x en 11 semanas"},
   "35 slides + debate · Bernardo Precht e Felipe Lourenço":{en:"35 slides + debate · Bernardo Precht & Felipe Lourenço",es:"35 slides + debate · Bernardo Precht y Felipe Lourenço"},
   "Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço — com a minha leitura prática sobre agentes, SaaS, distribuição e Brasil.":{en:"Brand weighs less than 1% for an agent. The 35 slides and debate by Bernardo Precht and Felipe Lourenço — with my practical take on agents, SaaS, distribution and Brazil.",es:"La marca pesa menos del 1% para un agente. Los 35 slides y el debate de Bernardo Precht y Felipe Lourenço — con mi lectura práctica sobre agentes, SaaS, distribución y Brasil."},
+  "Decisão":{en:"Decision",es:"Decisión"},
+  "Ensaios · Substack":{en:"Essays · Substack",es:"Ensayos · Substack"},
+  "Atenção, hábito e decisão":{en:"Attention, habit and decision",es:"Atención, hábito y decisión"},
+  "Os melhores achados de três ensaios, com dados conferidos.":{en:"The best findings from three essays, with checked data.",es:"Los mejores hallazgos de tres ensayos, con datos revisados."},
+  "Três ensaios do Substack, um fio só: onde vai sua atenção, o que o hábito decide por você e quanto custa hesitar. Li os três e conferi os números.":{en:"Three Substack essays, one thread: where your attention goes, what habit decides for you and what hesitating costs. I read all three and checked the numbers.",es:"Tres ensayos de Substack, un solo hilo: adónde va tu atención, qué decide el hábito por ti y cuánto cuesta dudar. Leí los tres y revisé los números."},
   "Pílula de conhecimento":{en:"Knowledge pill",es:"Píldora de conocimiento"},
   "Artigo · vídeo curto":{en:"Article · short video",es:"Artículo · video corto"},
   "Mesma comida, outra história: 1,8 mi":{en:"Same food, another story: 1.8M",es:"Misma comida, otra historia: 1,8 M"},
@@ -309,7 +314,8 @@ var HTML={
   "Estratégia vem antes da <mark class=\"bx\">tática</mark>":{en:"Strategy comes before <mark class=\"bx\">tactics</mark>",es:"La estrategia va antes que la <mark class=\"bx\">táctica</mark>"},
   "Upsell é vantagem <mark class=\"bx\">visível</mark>":{en:"Upsell is a <mark class=\"bx\">visible</mark> edge",es:"El upsell es una ventaja <mark class=\"bx\">visible</mark>"},
   "LinkedIn de founder em <mark class=\"bx\">5</mark> passos":{en:"Founder LinkedIn in <mark class=\"bx\">5</mark> steps",es:"LinkedIn de founder en <mark class=\"bx\">5</mark> pasos"},
-  "Seu próximo cliente não é <mark class=\"bx\">humano</mark>":{en:"Your next customer is not <mark class=\"bx\">human</mark>",es:"Tu próximo cliente no es <mark class=\"bx\">humano</mark>"}
+  "Seu próximo cliente não é <mark class=\"bx\">humano</mark>":{en:"Your next customer is not <mark class=\"bx\">human</mark>",es:"Tu próximo cliente no es <mark class=\"bx\">humano</mark>"},
+  "219 mil <mark class=\"bx\">jogos</mark> por vida":{en:"219,000 <mark class=\"bx\">games</mark> a life",es:"219 mil <mark class=\"bx\">juegos</mark> por vida"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
