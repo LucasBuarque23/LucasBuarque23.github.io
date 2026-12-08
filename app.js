@@ -315,7 +315,7 @@ var HTML={
   "Upsell é vantagem <mark class=\"bx\">visível</mark>":{en:"Upsell is a <mark class=\"bx\">visible</mark> edge",es:"El upsell es una ventaja <mark class=\"bx\">visible</mark>"},
   "LinkedIn de founder em <mark class=\"bx\">5</mark> passos":{en:"Founder LinkedIn in <mark class=\"bx\">5</mark> steps",es:"LinkedIn de founder en <mark class=\"bx\">5</mark> pasos"},
   "Seu próximo cliente não é <mark class=\"bx\">humano</mark>":{en:"Your next customer is not <mark class=\"bx\">human</mark>",es:"Tu próximo cliente no es <mark class=\"bx\">humano</mark>"},
-  "219 mil <mark class=\"bx\">jogos</mark> por vida":{en:"219,000 <mark class=\"bx\">games</mark> a life",es:"219 mil <mark class=\"bx\">juegos</mark> por vida"}
+  "Quanto custa um <mark class=\"bx\">não</mark>?":{en:"What does a <mark class=\"bx\">no</mark> cost?",es:"¿Cuánto cuesta un <mark class=\"bx\">no</mark>?"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
