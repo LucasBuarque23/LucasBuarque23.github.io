@@ -74,3 +74,48 @@
     color:#0b0b0b;
   }
 }
+
+/* ===== escala responsiva comum aos decks ===== */
+.wrap,.deck,.tela{min-width:0;min-height:0}
+.deck{touch-action:pan-x pan-y}
+.tela{
+  overflow-x:hidden;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  scrollbar-width:none;
+  touch-action:pan-x pan-y;
+  padding:calc(env(safe-area-inset-top) + 54px) clamp(18px,6vw,28px) max(24px,env(safe-area-inset-bottom));
+}
+.tela::-webkit-scrollbar{display:none}
+.tt,.t-carta .tt,.dn .tt{
+  font-size:clamp(1.75rem,6.3vw,2.375rem)!important;
+  line-height:1.08!important;
+  margin-bottom:clamp(12px,3vw,18px)!important;
+  overflow-wrap:anywhere;
+}
+.bd p,.ed-p p,.dc p,.ls li,.qz-o,.t-caderno blockquote,.po,.gr-x{
+  font-size:clamp(1rem,.55vw + .88rem,1.125rem)!important;
+  line-height:1.5!important;
+}
+.bd p{margin-bottom:clamp(10px,2.8vw,15px)!important}
+.po,.cr-q{font-size:clamp(1.0625rem,.7vw + .92rem,1.2rem)!important;line-height:1.4!important}
+.ar li{font-size:clamp(.9375rem,.45vw + .84rem,1.0625rem)!important;line-height:1.4!important}
+.cv-t,.gr,.fm,.ds p,.ed-h{
+  font-size:clamp(2rem,9vw,3.5rem)!important;
+  line-height:1.05!important;
+  overflow-wrap:anywhere;
+}
+.cv-media.stat b{font-size:clamp(3.5rem,15vw,5.75rem)!important}
+.nm-pos{font-size:clamp(1.0625rem,.9vw + .88rem,1.25rem)!important}
+.nm-c b{font-size:clamp(2rem,10vw,2.875rem)!important}
+.ed-band,.t-edicao ul li,.ov-r b,.dc-f,.qz-r{font-size:clamp(.9375rem,.4vw + .85rem,1.0625rem)!important;line-height:1.45}
+.tela>*{max-width:100%;min-width:0}
+.tela p,.tela li,.tela b,.tela span{overflow-wrap:anywhere}
+.nx{bottom:max(8px,env(safe-area-inset-bottom))}
+@media(max-width:360px){
+  .tela{padding-inline:16px}
+  .tt,.t-carta .tt,.dn .tt{font-size:1.75rem!important}
+  .nm{gap:8px}
+  .nm-c{padding:12px 10px}
+}
+

@@ -833,3 +833,43 @@ html.lang-in main{animation:langIn .32s cubic-bezier(.2,.8,.2,1) both}
 .bdet .kp-box{margin:14px 0 6px;padding:16px;border-radius:18px;background:linear-gradient(160deg,#eaf3fc,#dcebfb)}
 .bdet .kp-box .kp-l{display:inline-block;margin:0 0 10px!important;padding:5px 10px;border-radius:9999px;background:var(--blue);color:#fff!important;font-size:11px!important;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
 .bdet .kp-box p.kp{margin:0;font-size:15.5px;line-height:1.55;color:#17324f}
+
+/* ===== responsividade e escala tipográfica compartilhada ===== */
+:root{
+  --type-body:clamp(1rem, .35vw + .94rem, 1.125rem);
+  --type-small:clamp(.8125rem, .2vw + .78rem, .875rem);
+  --type-h2:clamp(1.5rem, 1.2vw + 1.2rem, 1.875rem);
+  --type-h1:clamp(2.25rem, 4.6vw, 3.625rem);
+}
+html{min-width:320px;overflow-x:hidden}
+body{min-width:320px;overflow-x:hidden}
+img,video,canvas,iframe,svg{max-width:100%}
+.shell{width:min(100%,720px);padding-inline:clamp(16px,5vw,24px)}
+.shell .content{min-width:0}
+.h1,.billboard h1,.ahero h1{font-size:var(--type-h1)}
+.sec,.row-h h2{font-size:var(--type-h2)}
+.hello,.tagline,.prose p{font-size:var(--type-body)}
+article.art{width:100%;max-width:66ch;margin-inline:auto;font-size:var(--type-body);line-height:1.68;overflow-wrap:anywhere}
+article.art p{margin-bottom:1.15em}
+.chap{scroll-margin-top:1rem}
+.chap h2{font-size:var(--type-h2);line-height:1.12}
+.art .bul li{font-size:var(--type-body);line-height:1.55}
+.ahero{min-height:clamp(360px,68svh,640px)}
+.ah-in{padding-inline:clamp(16px,5vw,28px)}
+.ahero h1{line-height:1.04;overflow-wrap:anywhere}
+.ahero p{font-size:var(--type-body);line-height:1.5;max-width:58ch}
+.pic img{height:auto;max-height:75svh}
+pre,code{max-width:100%;overflow-wrap:anywhere}
+table{display:block;max-width:100%;overflow-x:auto}
+@media(min-width:760px){
+  .shell{width:min(100%,760px)}
+  article.art{max-width:68ch}
+}
+@media(max-width:380px){
+  .shell{padding-inline:16px}
+  .grid{gap:8px}
+  .ahero{min-height:350px}
+  .ah-in{padding-inline:16px}
+  .toc{padding:16px}
+}
+
