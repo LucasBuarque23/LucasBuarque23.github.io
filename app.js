@@ -253,6 +253,9 @@ var TEXT={
   "Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço — com a minha leitura prática sobre agentes, SaaS, distribuição e Brasil.":{en:"Brand weighs less than 1% for an agent. The 35 slides and debate by Bernardo Precht and Felipe Lourenço — with my practical take on agents, SaaS, distribution and Brazil.",es:"La marca pesa menos del 1% para un agente. Los 35 slides y el debate de Bernardo Precht y Felipe Lourenço — con mi lectura práctica sobre agentes, SaaS, distribución y Brasil."},
   "Decisão":{en:"Decision",es:"Decisión"},
   "Ensaios · Substack":{en:"Essays · Substack",es:"Ensayos · Substack"},
+  "Reel · IA e carreira":{en:"Reel · AI and career",es:"Reel · IA y carrera"},
+  "O que sobra para você?":{en:"What is left for you?",es:"¿Qué te queda a ti?"},
+  "Falar e escrever ficaram baratos. A aula de Winston, do MIT, e a ordem que pode inverter.":{en:"Speaking and writing got cheap. Winston's MIT lecture, and the order that may flip.",es:"Hablar y escribir se volvieron baratos. La clase de Winston, del MIT, y el orden que puede invertirse."},
   "Para dar certo em 2027":{en:"To make 2027 work",es:"Para acertar en 2027"},
   "Três ensaios para 2027, com os números conferidos.":{en:"Three essays for 2027, with checked numbers.",es:"Tres ensayos para 2027, con los números revisados."},
   "Um reel listou três ensaios do Substack para dar certo em 2027. Li os três na íntegra e conferi os números: onde vai sua atenção, o que o hábito decide e quanto custa hesitar.":{en:"A reel listed three Substack essays to get 2027 right. I read all three in full and checked the numbers: where your attention goes, what habit decides and what hesitating costs.",es:"Un reel listó tres ensayos de Substack para acertar en 2027. Leí los tres completos y revisé los números: adónde va tu atención, qué decide el hábito y cuánto cuesta dudar."},
@@ -315,7 +318,8 @@ var HTML={
   "Upsell é vantagem <mark class=\"bx\">visível</mark>":{en:"Upsell is a <mark class=\"bx\">visible</mark> edge",es:"El upsell es una ventaja <mark class=\"bx\">visible</mark>"},
   "LinkedIn de founder em <mark class=\"bx\">5</mark> passos":{en:"Founder LinkedIn in <mark class=\"bx\">5</mark> steps",es:"LinkedIn de founder en <mark class=\"bx\">5</mark> pasos"},
   "Seu próximo cliente não é <mark class=\"bx\">humano</mark>":{en:"Your next customer is not <mark class=\"bx\">human</mark>",es:"Tu próximo cliente no es <mark class=\"bx\">humano</mark>"},
-  "Quanto custa um <mark class=\"bx\">não</mark>?":{en:"What does a <mark class=\"bx\">no</mark> cost?",es:"¿Cuánto cuesta un <mark class=\"bx\">no</mark>?"}
+  "Quanto custa um <mark class=\"bx\">não</mark>?":{en:"What does a <mark class=\"bx\">no</mark> cost?",es:"¿Cuánto cuesta un <mark class=\"bx\">no</mark>?"},
+  "Quando a inteligência fica <mark class=\"bx\">barata</mark>":{en:"When intelligence gets <mark class=\"bx\">cheap</mark>",es:"Cuando la inteligencia se vuelve <mark class=\"bx\">barata</mark>"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
