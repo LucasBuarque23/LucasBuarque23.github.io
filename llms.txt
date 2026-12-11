@@ -29,6 +29,7 @@
 - [Vol. 20: LinkedIn de founder em 5 passos](https://lucasbuarque23.github.io/casos/linkedin-founder-5-passos.html): Um reel de um minuto e meio resume uma estratégia de LinkedIn para founders em cinco passos. Conferi os números por trás e montei a versão para usar hoje.
 - [Vol. 21: Seu próximo cliente não é humano](https://lucasbuarque23.github.io/casos/ai-predictions-2027.html): Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço no AI Predictions 2027 — com a minha leitura prática.
 - [Vol. 22: Quanto custa um não?](https://lucasbuarque23.github.io/casos/jogos-da-sua-vida.html): Uma cena no café e três ensaios sobre atenção, hábito e o custo de ouvir não.
+- [Vol. 24: Como o Tony Stark pensa](https://lucasbuarque23.github.io/casos/como-o-tony-stark-pensa.html): Um estudo de como o Tony Stark resolve problemas nos filmes: o método, o erro da Ultron e uma regra para decidir sozinho ou com o time.
 - [Vol. 23: Quando a inteligência fica barata](https://lucasbuarque23.github.io/casos/inteligencia-barata.html): Falar e escrever ficaram baratos. A aula de Winston, do MIT, e a ordem que pode inverter, a partir de um reel de Luiza Moraes Gonzalez.
 
 ## Mais
