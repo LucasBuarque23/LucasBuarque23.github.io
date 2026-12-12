@@ -253,6 +253,9 @@ var TEXT={
   "Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço — com a minha leitura prática sobre agentes, SaaS, distribuição e Brasil.":{en:"Brand weighs less than 1% for an agent. The 35 slides and debate by Bernardo Precht and Felipe Lourenço — with my practical take on agents, SaaS, distribution and Brazil.",es:"La marca pesa menos del 1% para un agente. Los 35 slides y el debate de Bernardo Precht y Felipe Lourenço — con mi lectura práctica sobre agentes, SaaS, distribución y Brasil."},
   "Decisão":{en:"Decision",es:"Decisión"},
   "Ensaios · Substack":{en:"Essays · Substack",es:"Ensayos · Substack"},
+  "Reel · Storytelling":{en:"Reel · Storytelling",es:"Reel · Storytelling"},
+  "Sim, eu também":{en:"Yes, me too",es:"Sí, yo también"},
+  "Seis regras de storytelling atribuídas à Pixar, na leitura de Will Perez: do esforço ao porquê.":{en:"Six storytelling rules attributed to Pixar, as read by Will Perez: from effort to the why.",es:"Seis reglas de storytelling atribuidas a Pixar, en la lectura de Will Perez: del esfuerzo al porqué."},
   "Texto · IA e ambição":{en:"Text · AI and ambition",es:"Texto · IA y ambición"},
   "Qual é o seu próximo pedido?":{en:"What is your next request?",es:"¿Cuál es tu próximo pedido?"},
   "Quatro jeitos de pedir mais ao mesmo modelo: altitude, profundidade e amplitude, segundo Felix Rieseberg.":{en:"Four ways to ask more of the same model: altitude, depth and range, according to Felix Rieseberg.",es:"Cuatro formas de pedirle más al mismo modelo: altura, profundidad y amplitud, según Felix Rieseberg."},
@@ -323,7 +326,8 @@ var HTML={
   "Seu próximo cliente não é <mark class=\"bx\">humano</mark>":{en:"Your next customer is not <mark class=\"bx\">human</mark>",es:"Tu próximo cliente no es <mark class=\"bx\">humano</mark>"},
   "Quanto custa um <mark class=\"bx\">não</mark>?":{en:"What does a <mark class=\"bx\">no</mark> cost?",es:"¿Cuánto cuesta un <mark class=\"bx\">no</mark>?"},
   "Quando a inteligência fica <mark class=\"bx\">barata</mark>":{en:"When intelligence gets <mark class=\"bx\">cheap</mark>",es:"Cuando la inteligencia se vuelve <mark class=\"bx\">barata</mark>"},
-  "Como ser mais <mark class=\"bx\">ambicioso</mark> com a IA":{en:"How to be more <mark class=\"bx\">ambitious</mark> with AI",es:"Cómo ser más <mark class=\"bx\">ambicioso</mark> con la IA"}
+  "Como ser mais <mark class=\"bx\">ambicioso</mark> com a IA":{en:"How to be more <mark class=\"bx\">ambitious</mark> with AI",es:"Cómo ser más <mark class=\"bx\">ambicioso</mark> con la IA"},
+  "Seis regras da Pixar para contar uma <mark class=\"bx\">história</mark>":{en:"Six Pixar rules for telling a <mark class=\"bx\">story</mark>",es:"Seis reglas de Pixar para contar una <mark class=\"bx\">historia</mark>"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
