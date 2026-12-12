@@ -253,6 +253,9 @@ var TEXT={
   "Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço — com a minha leitura prática sobre agentes, SaaS, distribuição e Brasil.":{en:"Brand weighs less than 1% for an agent. The 35 slides and debate by Bernardo Precht and Felipe Lourenço — with my practical take on agents, SaaS, distribution and Brazil.",es:"La marca pesa menos del 1% para un agente. Los 35 slides y el debate de Bernardo Precht y Felipe Lourenço — con mi lectura práctica sobre agentes, SaaS, distribución y Brasil."},
   "Decisão":{en:"Decision",es:"Decisión"},
   "Ensaios · Substack":{en:"Essays · Substack",es:"Ensayos · Substack"},
+  "Texto · IA e ambição":{en:"Text · AI and ambition",es:"Texto · IA y ambición"},
+  "Qual é o seu próximo pedido?":{en:"What is your next request?",es:"¿Cuál es tu próximo pedido?"},
+  "Quatro jeitos de pedir mais ao mesmo modelo: altitude, profundidade e amplitude, segundo Felix Rieseberg.":{en:"Four ways to ask more of the same model: altitude, depth and range, according to Felix Rieseberg.",es:"Cuatro formas de pedirle más al mismo modelo: altura, profundidad y amplitud, según Felix Rieseberg."},
   "Reel · IA e carreira":{en:"Reel · AI and career",es:"Reel · IA y carrera"},
   "O que sobra para você?":{en:"What is left for you?",es:"¿Qué te queda a ti?"},
   "Falar e escrever ficaram baratos. A aula de Winston, do MIT, e a ordem que pode inverter.":{en:"Speaking and writing got cheap. Winston's MIT lecture, and the order that may flip.",es:"Hablar y escribir se volvieron baratos. La clase de Winston, del MIT, y el orden que puede invertirse."},
@@ -319,7 +322,8 @@ var HTML={
   "LinkedIn de founder em <mark class=\"bx\">5</mark> passos":{en:"Founder LinkedIn in <mark class=\"bx\">5</mark> steps",es:"LinkedIn de founder en <mark class=\"bx\">5</mark> pasos"},
   "Seu próximo cliente não é <mark class=\"bx\">humano</mark>":{en:"Your next customer is not <mark class=\"bx\">human</mark>",es:"Tu próximo cliente no es <mark class=\"bx\">humano</mark>"},
   "Quanto custa um <mark class=\"bx\">não</mark>?":{en:"What does a <mark class=\"bx\">no</mark> cost?",es:"¿Cuánto cuesta un <mark class=\"bx\">no</mark>?"},
-  "Quando a inteligência fica <mark class=\"bx\">barata</mark>":{en:"When intelligence gets <mark class=\"bx\">cheap</mark>",es:"Cuando la inteligencia se vuelve <mark class=\"bx\">barata</mark>"}
+  "Quando a inteligência fica <mark class=\"bx\">barata</mark>":{en:"When intelligence gets <mark class=\"bx\">cheap</mark>",es:"Cuando la inteligencia se vuelve <mark class=\"bx\">barata</mark>"},
+  "Como ser mais <mark class=\"bx\">ambicioso</mark> com a IA":{en:"How to be more <mark class=\"bx\">ambitious</mark> with AI",es:"Cómo ser más <mark class=\"bx\">ambicioso</mark> con la IA"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
