@@ -253,6 +253,9 @@ var TEXT={
   "Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço — com a minha leitura prática sobre agentes, SaaS, distribuição e Brasil.":{en:"Brand weighs less than 1% for an agent. The 35 slides and debate by Bernardo Precht and Felipe Lourenço — with my practical take on agents, SaaS, distribution and Brazil.",es:"La marca pesa menos del 1% para un agente. Los 35 slides y el debate de Bernardo Precht y Felipe Lourenço — con mi lectura práctica sobre agentes, SaaS, distribución y Brasil."},
   "Decisão":{en:"Decision",es:"Decisión"},
   "Ensaios · Substack":{en:"Essays · Substack",es:"Ensayos · Substack"},
+  "Reel · Marketing orgânico":{en:"Reel · Organic marketing",es:"Reel · Marketing orgánico"},
+  "O seu valor cabe em 15 segundos?":{en:"Does your value fit in 15 seconds?",es:"¿Tu valor cabe en 15 segundos?"},
+  "Reação com demo, parede de texto, cabeça falante e formato livre, na leitura de Oluwatobi Ogunleye.":{en:"Reaction with demo, wall of text, talking head and free format, as read by Oluwatobi Ogunleye.",es:"Reacción con demo, muro de texto, cabeza hablante y formato libre, en la lectura de Oluwatobi Ogunleye."},
   "Reel · Storytelling":{en:"Reel · Storytelling",es:"Reel · Storytelling"},
   "Sim, eu também":{en:"Yes, me too",es:"Sí, yo también"},
   "Seis regras de storytelling atribuídas à Pixar, na leitura de Will Perez: do esforço ao porquê.":{en:"Six storytelling rules attributed to Pixar, as read by Will Perez: from effort to the why.",es:"Seis reglas de storytelling atribuidas a Pixar, en la lectura de Will Perez: del esfuerzo al porqué."},
@@ -327,7 +330,8 @@ var HTML={
   "Quanto custa um <mark class=\"bx\">não</mark>?":{en:"What does a <mark class=\"bx\">no</mark> cost?",es:"¿Cuánto cuesta un <mark class=\"bx\">no</mark>?"},
   "Quando a inteligência fica <mark class=\"bx\">barata</mark>":{en:"When intelligence gets <mark class=\"bx\">cheap</mark>",es:"Cuando la inteligencia se vuelve <mark class=\"bx\">barata</mark>"},
   "Como ser mais <mark class=\"bx\">ambicioso</mark> com a IA":{en:"How to be more <mark class=\"bx\">ambitious</mark> with AI",es:"Cómo ser más <mark class=\"bx\">ambicioso</mark> con la IA"},
-  "Seis regras da Pixar para contar uma <mark class=\"bx\">história</mark>":{en:"Six Pixar rules for telling a <mark class=\"bx\">story</mark>",es:"Seis reglas de Pixar para contar una <mark class=\"bx\">historia</mark>"}
+  "Seis regras da Pixar para contar uma <mark class=\"bx\">história</mark>":{en:"Six Pixar rules for telling a <mark class=\"bx\">story</mark>",es:"Seis reglas de Pixar para contar una <mark class=\"bx\">historia</mark>"},
+  "Marketing orgânico em quatro <mark class=\"bx\">formatos</mark>":{en:"Organic marketing in four <mark class=\"bx\">formats</mark>",es:"Marketing orgánico en cuatro <mark class=\"bx\">formatos</mark>"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
