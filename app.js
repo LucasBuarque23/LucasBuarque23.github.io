@@ -253,6 +253,9 @@ var TEXT={
   "Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço — com a minha leitura prática sobre agentes, SaaS, distribuição e Brasil.":{en:"Brand weighs less than 1% for an agent. The 35 slides and debate by Bernardo Precht and Felipe Lourenço — with my practical take on agents, SaaS, distribution and Brazil.",es:"La marca pesa menos del 1% para un agente. Los 35 slides y el debate de Bernardo Precht y Felipe Lourenço — con mi lectura práctica sobre agentes, SaaS, distribución y Brasil."},
   "Decisão":{en:"Decision",es:"Decisión"},
   "Ensaios · Substack":{en:"Essays · Substack",es:"Ensayos · Substack"},
+  "Estudo · Atendimento":{en:"Study · Service",es:"Estudio · Atención al cliente"},
+  "Quem percebe antes, cuida melhor":{en:"Whoever notices first, cares better",es:"Quien percibe antes, cuida mejor"},
+  "O que kikubari quer dizer, o caso do ryokan Kagaya e o que a pesquisa mostra sobre antecipar, em uma dedicatória a Célia e Rubens Buarque.":{en:"What kikubari means, the Kagaya ryokan case and what research shows about anticipating, in a dedication to Célia and Rubens Buarque.",es:"Qué significa kikubari, el caso del ryokan Kagaya y lo que muestra la investigación sobre anticipar, en una dedicatoria a Célia y Rubens Buarque."},
   "Reel · Marketing orgânico":{en:"Reel · Organic marketing",es:"Reel · Marketing orgánico"},
   "O seu valor cabe em 15 segundos?":{en:"Does your value fit in 15 seconds?",es:"¿Tu valor cabe en 15 segundos?"},
   "Reação com demo, parede de texto, cabeça falante e formato livre, na leitura de Oluwatobi Ogunleye.":{en:"Reaction with demo, wall of text, talking head and free format, as read by Oluwatobi Ogunleye.",es:"Reacción con demo, muro de texto, cabeza hablante y formato libre, en la lectura de Oluwatobi Ogunleye."},
@@ -288,6 +291,7 @@ var TEXT={
   "O sistema de Jay Yang: marca, conteúdo, texto e anúncio.":{en:"Jay Yang's system: brand, content, copy and ads.",es:"El sistema de Jay Yang: marca, contenido, texto y anuncio."},
   "Se seus leads triplicassem amanhã, o que quebraria? A pergunta separa quem precisa de um produto melhor de quem precisa de mais clientes. O artigo mostra como gerar demanda hoje e amanhã.":{en:"If your leads tripled tomorrow, what would break? The question separates those who need a better product from those who need more customers. The article shows how to generate demand today and tomorrow.",es:"Si tus leads se triplicaran mañana, ¿qué se rompería? La pregunta separa a quien necesita un mejor producto de quien necesita más clientes. El artículo muestra cómo generar demanda hoy y mañana."},
   "Marketing":{en:"Marketing",es:"Marketing"},
+  "Atendimento":{en:"Service",es:"Atención al cliente"},
   "Ensaio · estratégia":{en:"Essay · strategy",es:"Ensayo · estrategia"},
   "Tática é o prêmio, posição é o trabalho":{en:"Tactics are the prize, position is the work",es:"La táctica es el premio, la posición es el trabajo"},
   "Sete princípios de estratégia para a vida e o negócio.":{en:"Seven strategy principles for life and business.",es:"Siete principios de estrategia para la vida y el negocio."},
@@ -331,7 +335,8 @@ var HTML={
   "Quando a inteligência fica <mark class=\"bx\">barata</mark>":{en:"When intelligence gets <mark class=\"bx\">cheap</mark>",es:"Cuando la inteligencia se vuelve <mark class=\"bx\">barata</mark>"},
   "Como ser mais <mark class=\"bx\">ambicioso</mark> com a IA":{en:"How to be more <mark class=\"bx\">ambitious</mark> with AI",es:"Cómo ser más <mark class=\"bx\">ambicioso</mark> con la IA"},
   "Seis regras da Pixar para contar uma <mark class=\"bx\">história</mark>":{en:"Six Pixar rules for telling a <mark class=\"bx\">story</mark>",es:"Seis reglas de Pixar para contar una <mark class=\"bx\">historia</mark>"},
-  "Marketing orgânico em quatro <mark class=\"bx\">formatos</mark>":{en:"Organic marketing in four <mark class=\"bx\">formats</mark>",es:"Marketing orgánico en cuatro <mark class=\"bx\">formatos</mark>"}
+  "Marketing orgânico em quatro <mark class=\"bx\">formatos</mark>":{en:"Organic marketing in four <mark class=\"bx\">formats</mark>",es:"Marketing orgánico en cuatro <mark class=\"bx\">formatos</mark>"},
+  "Kikubari: a atenção que chega <mark class=\"bx\">antes</mark>":{en:"Kikubari: attention that arrives <mark class=\"bx\">first</mark>",es:"Kikubari: la atención que llega <mark class=\"bx\">antes</mark>"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
