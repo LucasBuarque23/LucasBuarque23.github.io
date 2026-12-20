@@ -253,9 +253,9 @@ var TEXT={
   "Marca pesa menos de 1% para um agente. Os 35 slides e o debate de Bernardo Precht e Felipe Lourenço — com a minha leitura prática sobre agentes, SaaS, distribuição e Brasil.":{en:"Brand weighs less than 1% for an agent. The 35 slides and debate by Bernardo Precht and Felipe Lourenço — with my practical take on agents, SaaS, distribution and Brazil.",es:"La marca pesa menos del 1% para un agente. Los 35 slides y el debate de Bernardo Precht y Felipe Lourenço — con mi lectura práctica sobre agentes, SaaS, distribución y Brasil."},
   "Decisão":{en:"Decision",es:"Decisión"},
   "Ensaios · Substack":{en:"Essays · Substack",es:"Ensayos · Substack"},
-  "Estudo · Atendimento":{en:"Study · Service",es:"Estudio · Atención al cliente"},
-  "Quem percebe antes, cuida melhor":{en:"Whoever notices first, cares better",es:"Quien percibe antes, cuida mejor"},
-  "O que kikubari quer dizer, o caso do ryokan Kagaya e o que a pesquisa mostra sobre antecipar, em uma dedicatória a Célia e Rubens Buarque.":{en:"What kikubari means, the Kagaya ryokan case and what research shows about anticipating, in a dedication to Célia and Rubens Buarque.",es:"Qué significa kikubari, el caso del ryokan Kagaya y lo que muestra la investigación sobre anticipar, en una dedicatoria a Célia y Rubens Buarque."},
+  "Ensaio · Atendimento":{en:"Essay · Service",es:"Ensayo · Atención al cliente"},
+  "Entregue o combinado e mais um pouco":{en:"Deliver what was agreed, and a little more",es:"Entrega lo acordado, y un poco más"},
+  "A palavra japonesa que descreve o que aprendi com meus pais: servir além do que foi pedido, com leveza e sem se esgotar.":{en:"The Japanese word that describes what I learned from my parents: serving beyond what was asked, lightly and without burning out.",es:"La palabra japonesa que describe lo que aprendí de mis padres: servir más allá de lo pedido, con ligereza y sin agotarse."},
   "Reel · Marketing orgânico":{en:"Reel · Organic marketing",es:"Reel · Marketing orgánico"},
   "O seu valor cabe em 15 segundos?":{en:"Does your value fit in 15 seconds?",es:"¿Tu valor cabe en 15 segundos?"},
   "Reação com demo, parede de texto, cabeça falante e formato livre, na leitura de Oluwatobi Ogunleye.":{en:"Reaction with demo, wall of text, talking head and free format, as read by Oluwatobi Ogunleye.",es:"Reacción con demo, muro de texto, cabeza hablante y formato libre, en la lectura de Oluwatobi Ogunleye."},
@@ -336,7 +336,7 @@ var HTML={
   "Como ser mais <mark class=\"bx\">ambicioso</mark> com a IA":{en:"How to be more <mark class=\"bx\">ambitious</mark> with AI",es:"Cómo ser más <mark class=\"bx\">ambicioso</mark> con la IA"},
   "Seis regras da Pixar para contar uma <mark class=\"bx\">história</mark>":{en:"Six Pixar rules for telling a <mark class=\"bx\">story</mark>",es:"Seis reglas de Pixar para contar una <mark class=\"bx\">historia</mark>"},
   "Marketing orgânico em quatro <mark class=\"bx\">formatos</mark>":{en:"Organic marketing in four <mark class=\"bx\">formats</mark>",es:"Marketing orgánico en cuatro <mark class=\"bx\">formatos</mark>"},
-  "Kikubari: a atenção que chega <mark class=\"bx\">antes</mark>":{en:"Kikubari: attention that arrives <mark class=\"bx\">first</mark>",es:"Kikubari: la atención que llega <mark class=\"bx\">antes</mark>"}
+  "Kikubari: o capricho que <mark class=\"bx\">ninguém pediu</mark>":{en:"Kikubari: the extra touch nobody <mark class=\"bx\">asked for</mark>",es:"Kikubari: el detalle que <mark class=\"bx\">nadie pidió</mark>"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
