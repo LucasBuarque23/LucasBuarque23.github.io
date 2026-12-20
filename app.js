@@ -336,7 +336,7 @@ var HTML={
   "Como ser mais <mark class=\"bx\">ambicioso</mark> com a IA":{en:"How to be more <mark class=\"bx\">ambitious</mark> with AI",es:"Cómo ser más <mark class=\"bx\">ambicioso</mark> con la IA"},
   "Seis regras da Pixar para contar uma <mark class=\"bx\">história</mark>":{en:"Six Pixar rules for telling a <mark class=\"bx\">story</mark>",es:"Seis reglas de Pixar para contar una <mark class=\"bx\">historia</mark>"},
   "Marketing orgânico em quatro <mark class=\"bx\">formatos</mark>":{en:"Organic marketing in four <mark class=\"bx\">formats</mark>",es:"Marketing orgánico en cuatro <mark class=\"bx\">formatos</mark>"},
-  "Kikubari: o capricho que <mark class=\"bx\">ninguém pediu</mark>":{en:"Kikubari: the extra touch nobody <mark class=\"bx\">asked for</mark>",es:"Kikubari: el detalle que <mark class=\"bx\">nadie pidió</mark>"}
+  "Kikubari: a arte de <mark class=\"bx\">surpreender</mark>":{en:"Kikubari: the art of <mark class=\"bx\">surprising</mark>",es:"Kikubari: el arte de <mark class=\"bx\">sorprender</mark>"}
 };
 var TITLES={
   'Lucas Buarque — negócios e IA, um caso por semana':{en:'Lucas Buarque — business & AI, one case a week',es:'Lucas Buarque — negocios e IA, un caso por semana'},
