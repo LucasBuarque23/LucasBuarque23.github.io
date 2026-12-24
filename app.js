@@ -161,6 +161,39 @@ var TEXT={
   'McKinsey.org · dez. 2026':{en:'McKinsey.org · Dec 2026',es:'McKinsey.org · dic. 2026'},
   'SpaceXSI · dez. 2026':{en:'SpaceXSI · Dec 2026',es:'SpaceXSI · dic. 2026'},
   'Onde me encontrar':{en:'Where to find me',es:'Dónde encontrarme'},
+  'Na prática':{en:'In practice',es:'En la práctica'},
+  'Enviando kits do IndiqAI pelos Correios':{en:'Mailing IndiqAI kits',es:'Enviando kits de IndiqAI por correo'},
+  'Pitch de um minuto, no Festival de Macaíba':{en:'One-minute pitch at the Macaíba festival',es:'Pitch de un minuto en el festival de Macaíba'},
+  'Santa Cruz, RN, filmada de drone':{en:'Santa Cruz, Brazil, filmed by drone',es:'Santa Cruz, Brasil, filmada con dron'},
+  'Pesquisa e trabalho público':{en:'Research and public work',es:'Investigación y trabajo público'},
+  'Modelo aberto · 2026':{en:'Open model · 2026',es:'Modelo abierto · 2026'},
+  'Estuda o retorno do cliente na primeira semana, com código, pesos e limites publicados.':{en:'Studies customer return in week one, with code, weights and limits published.',es:'Estudia el regreso del cliente en la primera semana, con código, pesos y límites publicados.'},
+  'Série semanal':{en:'Weekly series',es:'Serie semanal'},
+  'Casos curtos de negócios e IA, cada um com uma ação para aplicar na semana.':{en:'Short business and AI cases, each with an action for the week.',es:'Casos cortos de negocios e IA, cada uno con una acción para la semana.'},
+  'Projeto pessoal':{en:'Personal project',es:'Proyecto personal'},
+  'Um jogo de prática para aprender saxofone alto, construído com o Codex.':{en:'A practice game for learning alto sax, built with Codex.',es:'Un juego de práctica para aprender saxofón alto, hecho con Codex.'},
+  'Reconhecimentos':{en:'Recognition',es:'Reconocimientos'},
+  '17º lugar entre mais de 340 startups':{en:'17th among 340+ startups',es:'Puesto 17 entre más de 340 startups'},
+  'Com o IndiqAI, entre as 50 selecionadas para bolsa de fomento.':{en:'With IndiqAI, among the 50 selected for funding.',es:'Con IndiqAI, entre las 50 seleccionadas para financiación.'},
+  '4º lugar':{en:'4th place',es:'4.º lugar'},
+  'Com destaque latino-americano.':{en:'With a Latin American highlight.',es:'Con mención latinoamericana.'},
+  'Catalisa ICT · Sebrae · fase 2':{en:'Catalisa ICT · Sebrae · phase 2',es:'Catalisa ICT · Sebrae · fase 2'},
+  'Entre 300 selecionados':{en:'Among 300 selected',es:'Entre 300 seleccionados'},
+  'De quase 2 mil inscritos.':{en:'Out of nearly 2,000 applicants.',es:'De casi 2.000 inscritos.'},
+  'Formação e além':{en:'Education and beyond',es:'Formación y más'},
+  'UFRN · 2026 a 2028':{en:'UFRN · 2026 to 2028',es:'UFRN · 2026 a 2028'},
+  'Mestrado em Ciência, Tecnologia e Inovação':{en:'Master\'s in Science, Technology and Innovation',es:'Maestría en Ciencia, Tecnología e Innovación'},
+  'IA aplicada à fidelização e à indicação de clientes.':{en:'AI applied to customer loyalty and referral.',es:'IA aplicada a la fidelización y recomendación de clientes.'},
+  'Tecnólogo.':{en:'Technologist degree.',es:'Título de tecnólogo.'},
+  'Engenharia de Analytics':{en:'Analytics Engineering',es:'Ingeniería de Analytics'},
+  'Pipelines de dados, modelagem e analytics.':{en:'Data pipelines, modelling and analytics.',es:'Pipelines de datos, modelado y analytics.'},
+  'Técnico em Eletrotécnica':{en:'Electrical technician',es:'Técnico en Electrotecnia'},
+  'Raciocínio lógico e resolução de problemas.':{en:'Logical reasoning and problem solving.',es:'Razonamiento lógico y resolución de problemas.'},
+  'Marinha do Brasil · 2026':{en:'Brazilian Navy · 2026',es:'Marina de Brasil · 2026'},
+  'Arrais amador e motonauta':{en:'Licensed boat skipper and personal watercraft',es:'Patrón amateur y moto de agua'},
+  'Habilitação para águas interiores.':{en:'License for inland waters.',es:'Habilitación para aguas interiores.'},
+  'Agência de marketing':{en:'Marketing agency',es:'Agencia de marketing'},
+  'Na Central Criativa, de estagiário a gerente de contas (2017 a 2022).':{en:'At Central Criativa, from intern to account manager (2017 to 2022).',es:'En Central Criativa, de becario a gerente de cuentas (2017 a 2022).'},
   'Gosto de tirar ideias do papel.':{en:'I like bringing ideas to life.',es:'Me gusta llevar las ideas del papel a la realidad.'},
   'Principalmente as que parecem difíceis demais para sair de lá.':{en:'Especially the ones that seem too hard to get off the ground.',es:'Especialmente las que parecen demasiado difíciles de concretar.'},
   'Escrevo aqui o que aprendo construindo negócios com inteligência artificial.':{en:'I write here about what I learn building businesses with artificial intelligence.',es:'Escribo aquí lo que aprendo construyendo negocios con inteligencia artificial.'},
@@ -308,6 +341,7 @@ var TEXT={
   "Todo mundo coleciona tática. O autor diz que o que falta é posição. Um lance de xadrez só funciona por causa de dezenas de lances “chatos” antes dele.":{en:"Everyone collects tactics. The author says what is missing is position. A chess move only works because of dozens of “boring” moves before it.",es:"Todos coleccionan tácticas. El autor dice que lo que falta es posición. Una jugada de ajedrez solo funciona por decenas de jugadas “aburridas” antes de ella."}
 };
 var HTML={
+  "Lucas Buarque, fundador da IndiqAI. Meus perfis: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a> e <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a>. A empresa está em <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>.":{en:"Lucas Buarque, founder of IndiqAI. My profiles: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a> and <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a>. The company is at <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>.",es:"Lucas Buarque, fundador de IndiqAI. Mis perfiles: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a> y <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a>. La empresa está en <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>."},
   "O e-mail que abriu a porta da <mark class=\"bx\">OpenAI</mark>":{en:"The email that opened the door to <mark class=\"bx\">OpenAI</mark>",es:"El correo que abrió la puerta de <mark class=\"bx\">OpenAI</mark>"},
   "Como trazer de volta quem <mark class=\"bx\">sumiu</mark>":{en:"How to win back the ones who <mark class=\"bx\">vanished</mark>",es:"Cómo recuperar a quienes se <mark class=\"bx\">alejaron</mark>"},
   '<mark class="bx">Pith</mark> · a série semanal':{en:'<mark class="bx">Pith</mark> · the weekly series',es:'<mark class="bx">Pith</mark> · la serie semanal'},
@@ -359,7 +393,7 @@ var ptTitle=document.title;
 var tracked=[];
 function collect(){
   if(tracked.length)return;
-  var sel='.tab span,.hz-pill,.hz-r,.hz-p,.hz-tags span,.hz-b1,.hz-b2,.hz-st span,.ps-k,.ps-h p,.vk,.vc-t,.hk-k,.hk-h,.hk-s,.vc-f span,.vg,.vgo,.vh2,.row-more,.dtile small,.dtile b,.qchip small,.sub-in .k,.subcard h3,.subcard p,.subcard .btn-w,.sub-act small,.legal-s,.h1,.hello,.bhint,.cite-l,.bdet h2,.bdet p,.cite,.eyebrow,.hero-l,.support,.bio p,.win small,.win b,.win span,.h-sm,.tl-y,.tl h3,.tl p,.beg summary,.beg b,.beg span,.plink b,.plink span,.p-meta .tag,.p-meta .mute,.p-main p,.back-b span,.vc-st,.cr-stats span,.cr-hero small,.cr-hero p,.cr-hero em,.cr-h small';
+  var sel='.tab span,.hz-pill,.hz-r,.hz-p,.hz-tags span,.hz-b1,.hz-b2,.hz-st span,.ps-k,.ps-h p,.vk,.vc-t,.hk-k,.hk-h,.hk-s,.vc-f span,.vg,.vgo,.vh2,.row-more,.dtile small,.dtile b,.qchip small,.sub-in .k,.subcard h3,.subcard p,.subcard .btn-w,.sub-act small,.legal-s,.h1,.hello,.bhint,.cite-l,.bdet h2,.bdet p,.cite,.eyebrow,.hero-l,.support,.bio p,.win small,.win b,.win span,.h-sm,.tl-y,.tl h3,.tl p,.beg summary,.beg b,.beg span,.plink b,.plink span,.p-meta .tag,.p-meta .mute,.p-main p,.back-b span,.vc-st,.cr-stats span,.cr-hero small,.cr-hero p,.cr-hero em,.cr-h small,.ph figcaption,.cv-list small,.cv-list b,.cv-list p';
   [].forEach.call(document.querySelectorAll(sel),function(el){
     var rawH=el.innerHTML.trim(),rawT=el.textContent.trim();
     if(HTML[rawH]){tracked.push({el:el,mode:'html',pt:el.innerHTML,en:HTML[rawH].en,es:HTML[rawH].es});return}
