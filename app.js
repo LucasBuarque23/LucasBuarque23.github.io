@@ -151,6 +151,16 @@ var TEXT={
   'Por que mirar um salto grande simplifica as decisões e tira o dono do operacional.':{en:'Why aiming for a big leap simplifies decisions and gets the founder out of daily operations.',es:'Por qué apuntar a un gran salto simplifica decisiones y saca al dueño de lo operativo.'},
   'O Almanaque de Naval Ravikant':{en:'The Almanack of Naval Ravikant',es:'El Almanaque de Naval Ravikant'},
   'Riqueza e felicidade em frases curtas. Um livro para ler e reler.':{en:'Wealth and happiness in short, sharp ideas. A book to read and reread.',es:'Riqueza y felicidad en frases cortas. Un libro para leer y releer.'},
+  'Badges e certificações':{en:'Badges and certifications',es:'Badges y certificaciones'},
+  'badges digitais':{en:'digital badges',es:'badges digitales'},
+  'certificados':{en:'certificates',es:'certificados'},
+  'lugar no mestrado':{en:"place in the master's program",es:'lugar en la maestría'},
+  '10 semanas sobre solução de problemas, comunicação e adaptabilidade.':{en:'10 weeks on problem solving, communication and adaptability.',es:'10 semanas sobre resolución de problemas, comunicación y adaptabilidad.'},
+  'Ver credencial':{en:'View credential',es:'Ver credencial'},
+  'Trilha · dez. 2026':{en:'Learning path · Dec 2026',es:'Ruta · dic. 2026'},
+  'McKinsey.org · dez. 2026':{en:'McKinsey.org · Dec 2026',es:'McKinsey.org · dic. 2026'},
+  'SpaceXSI · dez. 2026':{en:'SpaceXSI · Dec 2026',es:'SpaceXSI · dic. 2026'},
+  'Onde me encontrar':{en:'Where to find me',es:'Dónde encontrarme'},
   'Gosto de tirar ideias do papel.':{en:'I like bringing ideas to life.',es:'Me gusta llevar las ideas del papel a la realidad.'},
   'Principalmente as que parecem difíceis demais para sair de lá.':{en:'Especially the ones that seem too hard to get off the ground.',es:'Especialmente las que parecen demasiado difíciles de concretar.'},
   'Escrevo aqui o que aprendo construindo negócios com inteligência artificial.':{en:'I write here about what I learn building businesses with artificial intelligence.',es:'Escribo aquí lo que aprendo construyendo negocios con inteligencia artificial.'},
@@ -349,7 +359,7 @@ var ptTitle=document.title;
 var tracked=[];
 function collect(){
   if(tracked.length)return;
-  var sel='.tab span,.hz-pill,.hz-r,.hz-p,.hz-tags span,.hz-b1,.hz-b2,.hz-st span,.ps-k,.ps-h p,.vk,.vc-t,.hk-k,.hk-h,.hk-s,.vc-f span,.vg,.vgo,.vh2,.row-more,.dtile small,.dtile b,.qchip small,.sub-in .k,.subcard h3,.subcard p,.subcard .btn-w,.sub-act small,.legal-s,.h1,.hello,.bhint,.cite-l,.bdet h2,.bdet p,.cite,.eyebrow,.hero-l,.support,.bio p,.win small,.win b,.win span,.h-sm,.tl-y,.tl h3,.tl p,.beg summary,.beg b,.beg span,.plink b,.plink span,.p-meta .tag,.p-meta .mute,.p-main p,.back-b span,.vc-st';
+  var sel='.tab span,.hz-pill,.hz-r,.hz-p,.hz-tags span,.hz-b1,.hz-b2,.hz-st span,.ps-k,.ps-h p,.vk,.vc-t,.hk-k,.hk-h,.hk-s,.vc-f span,.vg,.vgo,.vh2,.row-more,.dtile small,.dtile b,.qchip small,.sub-in .k,.subcard h3,.subcard p,.subcard .btn-w,.sub-act small,.legal-s,.h1,.hello,.bhint,.cite-l,.bdet h2,.bdet p,.cite,.eyebrow,.hero-l,.support,.bio p,.win small,.win b,.win span,.h-sm,.tl-y,.tl h3,.tl p,.beg summary,.beg b,.beg span,.plink b,.plink span,.p-meta .tag,.p-meta .mute,.p-main p,.back-b span,.vc-st,.cr-stats span,.cr-hero small,.cr-hero p,.cr-hero em,.cr-h small';
   [].forEach.call(document.querySelectorAll(sel),function(el){
     var rawH=el.innerHTML.trim(),rawT=el.textContent.trim();
     if(HTML[rawH]){tracked.push({el:el,mode:'html',pt:el.innerHTML,en:HTML[rawH].en,es:HTML[rawH].es});return}
