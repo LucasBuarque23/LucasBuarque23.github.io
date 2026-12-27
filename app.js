@@ -85,6 +85,11 @@ var FLAGS={
   es:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#aa151b"/><rect y="6" width="24" height="12" fill="#f1bf00"/><rect x="6.5" y="9.5" width="3.2" height="4.8" rx=".8" fill="#aa151b"/><rect x="7.4" y="10.6" width="1.4" height="2.4" fill="#f1bf00"/></svg>'
 };
 var TEXT={
+  "Favor ou troca?":{en:"Favor or exchange?",es:"¿Favor o intercambio?"},
+  "O que três posts do Uber ensinam sobre pedir indicação.":{en:"What three Uber posts teach about asking for referrals.",es:"Lo que tres publicaciones de Uber enseñan sobre pedir recomendaciones."},
+  "Ler o Vol. 30":{en:"Read Vol. 30",es:"Leer el Vol. 30"},
+  "Indicação":{en:"Referrals",es:"Recomendación"},
+
   'Início':{en:'Home',es:'Inicio'},
   'Volumes':{en:'Volumes',es:'Volúmenes'},
   'Livros':{en:'Books',es:'Libros'},
@@ -344,6 +349,7 @@ var TEXT={
   "Todo mundo coleciona tática. O autor diz que o que falta é posição. Um lance de xadrez só funciona por causa de dezenas de lances “chatos” antes dele.":{en:"Everyone collects tactics. The author says what is missing is position. A chess move only works because of dozens of “boring” moves before it.",es:"Todos coleccionan tácticas. El autor dice que lo que falta es posición. Una jugada de ajedrez solo funciona por decenas de jugadas “aburridas” antes de ella."}
 };
 var HTML={
+  "O convite que premia os <mark class=\"bx\">dois</mark>":{en:"The invite that rewards <mark class=\"bx\">both</mark>",es:"La invitación que premia a los <mark class=\"bx\">dos</mark>"},
   "Lucas Buarque, fundador da IndiqAI. Meus perfis: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a> e <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a>. A empresa está em <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>.":{en:"Lucas Buarque, founder of IndiqAI. My profiles: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a> and <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a>. The company is at <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>.",es:"Lucas Buarque, fundador de IndiqAI. Mis perfiles: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a> y <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a>. La empresa está en <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>."},
   "O e-mail que abriu a porta da <mark class=\"bx\">OpenAI</mark>":{en:"The email that opened the door to <mark class=\"bx\">OpenAI</mark>",es:"El correo que abrió la puerta de <mark class=\"bx\">OpenAI</mark>"},
   "Como trazer de volta quem <mark class=\"bx\">sumiu</mark>":{en:"How to win back the ones who <mark class=\"bx\">vanished</mark>",es:"Cómo recuperar a quienes se <mark class=\"bx\">alejaron</mark>"},
