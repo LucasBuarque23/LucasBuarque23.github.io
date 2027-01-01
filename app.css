@@ -923,3 +923,14 @@ table{display:block;max-width:100%;overflow-x:auto}
 .cv-list b{display:block;font:800 17px/1.25 Inter,sans-serif;letter-spacing:-.03em;margin:3px 0 4px}
 .cv-list p{margin:0;font-size:14px;line-height:1.45;color:#555}
 .cv-list a b::after{content:" →";color:var(--blue)}
+/* v23 · blocos v4 nos artigos: comparação, número, pontos e regra */
+.art .xy{margin:6px 0 26px}.art .xy>div{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:13px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.4}
+.art .xy>.xy-h{border:0;padding:0 0 8px;font-size:13.5px;font-weight:600;color:#615d59}.art .xy>.xy-h+div{border-top:1.5px solid #0b0b0b}
+.art .xy>div>span{color:#615d59}.art .xy>div>b,.art .xy .xy-h span:last-child{color:var(--bp)}.art .xy b{font-weight:700;letter-spacing:-.01em}
+.bign{margin:10px 0 28px}.art .bign b{display:block;font:800 clamp(50px,15vw,84px)/.95 Inter,sans-serif;letter-spacing:-.06em;color:var(--bp)}.bign>span{display:block;margin-top:10px;font-size:16.5px;line-height:1.45;color:#1f1f1f;max-width:38ch}
+.pbar{height:30px;border-radius:3px;background:#b7c2d3;margin-bottom:16px;overflow:hidden}.pbar i{display:block;height:100%;background:var(--bp)}
+.dots{display:grid;grid-template-columns:repeat(10,1fr);gap:8px;max-width:420px;margin-bottom:18px}.dots i{aspect-ratio:1;border-radius:50%;background:#b7c2d3}.dots .on{background:var(--bp)}
+article.art .nums{list-style:none;counter-reset:n;padding:0}article.art .nums li{counter-increment:n;position:relative;padding:11px 0 11px 34px;margin:0;border-top:1px solid #efeff1}.nums li::before{content:counter(n);position:absolute;left:0;top:11px;font-weight:800;color:var(--bp)}
+.regra{margin:26px 0 0;padding:20px 22px;border-radius:16px;background-color:var(--bp);background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px);background-size:26px 26px}
+.regra small{display:block;font-size:13px;font-weight:600;color:#cfe4ff;margin-bottom:6px}article.art .regra p{margin:0;color:#fff;font-size:21px;font-weight:700;line-height:1.25;letter-spacing:-.025em;text-wrap:balance}
+article.art p.src{font-size:13px;color:#6b6b70;line-height:1.55;margin-top:26px}

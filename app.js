@@ -85,6 +85,8 @@ var FLAGS={
   es:'<svg viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#aa151b"/><rect y="6" width="24" height="12" fill="#f1bf00"/><rect x="6.5" y="9.5" width="3.2" height="4.8" rx=".8" fill="#aa151b"/><rect x="7.4" y="10.6" width="1.4" height="2.4" fill="#f1bf00"/></svg>'
 };
 var TEXT={
+  "Seu trabalho cabe em uma linha de prompt?":{en:"Does your job fit in one line of a prompt?",es:"¿Tu trabajo cabe en una línea de prompt?"},
+  "12 movimentos para 2027, cada um com uma regra para levar.":{en:"12 moves for 2027, each with one rule to keep.",es:"12 movimientos para 2027, cada uno con una regla para llevar."},
   "Favor ou troca?":{en:"Favor or exchange?",es:"¿Favor o intercambio?"},
   "O que três posts do Uber ensinam sobre pedir indicação.":{en:"What three Uber posts teach about asking for referrals.",es:"Lo que tres publicaciones de Uber enseñan sobre pedir recomendaciones."},
   "Ler o Vol. 30":{en:"Read Vol. 30",es:"Leer el Vol. 30"},
@@ -349,6 +351,7 @@ var TEXT={
   "Todo mundo coleciona tática. O autor diz que o que falta é posição. Um lance de xadrez só funciona por causa de dezenas de lances “chatos” antes dele.":{en:"Everyone collects tactics. The author says what is missing is position. A chess move only works because of dozens of “boring” moves before it.",es:"Todos coleccionan tácticas. El autor dice que lo que falta es posición. Una jugada de ajedrez solo funciona por decenas de jugadas “aburridas” antes de ella."}
 };
 var HTML={
+  "Como virar a pessoa que a IA não <mark class=\"bx\">substitui</mark>":{en:"How to become the person AI can’t <mark class=\"bx\">replace</mark>",es:"Cómo volverte la persona que la IA no <mark class=\"bx\">reemplaza</mark>"},
   "1º":{en:"1st",es:"1º"},
   "O convite que premia os <mark class=\"bx\">dois</mark>":{en:"The invite that rewards <mark class=\"bx\">both</mark>",es:"La invitación que premia a los <mark class=\"bx\">dos</mark>"},
   "Lucas Buarque, fundador da IndiqAI. Meus perfis: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a>, <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a> e <a rel=\"me noopener\" href=\"https://orcid.org/0009-0007-6455-2241\">ORCID</a>. A empresa está em <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>.":{en:"Lucas Buarque, founder of IndiqAI. My profiles: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a>, <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a> and <a rel=\"me noopener\" href=\"https://orcid.org/0009-0007-6455-2241\">ORCID</a>. The company is at <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>.",es:"Lucas Buarque, fundador de IndiqAI. Mis perfiles: <a rel=\"me noopener\" href=\"https://br.linkedin.com/in/lucas-buarque\">LinkedIn</a>, <a rel=\"me noopener\" href=\"https://github.com/LucasBuarque23\">GitHub</a> y <a rel=\"me noopener\" href=\"https://orcid.org/0009-0007-6455-2241\">ORCID</a>. La empresa está en <a rel=\"noopener\" href=\"https://indiqai.com\">indiqai.com</a>."},
@@ -422,6 +425,7 @@ function collect(){
       var svg=el.querySelector('svg').outerHTML;
       var mv=rawT.match(/^Ler o Vol\. (\d+)$/),mn=rawT.match(/^Ler agora · (\d+) telas$/);
       if(mv)tracked.push({el:el,mode:'html',pt:el.innerHTML,en:svg+' Read Vol. '+mv[1],es:svg+' Leer el Vol. '+mv[1]});
+      else if(rawT==='Ler agora')tracked.push({el:el,mode:'html',pt:el.innerHTML,en:svg+' Read now',es:svg+' Leer ahora'});
       else if(mn)tracked.push({el:el,mode:'html',pt:el.innerHTML,en:svg+' Read now · '+mn[1]+' screens',es:svg+' Leer ahora · '+mn[1]+' pantallas'});
       return;
     }
